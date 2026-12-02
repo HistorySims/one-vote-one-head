@@ -1,1 +1,1826 @@
- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4eedf">
+<title>One Vote, One Head — The French Revolution, 1789–1793</title>
+<style>
+:root{--paper:#f4eedf;--card:#fbf8ef;--ink:#1f1b16;--ink2:#5b5244;--ink3:#867b68;--rule:#d6caac;--blue:#24408e;--red:#a8263b;--gold:#b98410;--gold2:#e9b93a;--yes:#2f7a57;--no:#b3283d;--abs:#b9af9b;--pend:#d8cdb6;--band:rgba(36,64,142,.20);--bandEdge:rgba(36,64,142,.62);--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--hudh:64px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:var(--serif);font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+[hidden]{display:none!important}
+.tri{height:4px;background:linear-gradient(90deg,var(--blue) 0 33.33%,#fff 33.33% 66.66%,var(--red) 66.66% 100%)}
+.cy{color:var(--yes)}.cn{color:var(--no)}.cg{color:var(--gold)}
+#app{max-width:1140px;margin:0 auto;padding:0 12px 120px}
+#hud{position:sticky;top:0;z-index:30;background:var(--paper);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:8px 0 7px;border-bottom:1px solid var(--rule)}
+.hudl{min-width:0;flex:1 1 auto}
+.kicker{font:700 10.5px/1.35 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.hudt{font-size:14.5px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud{flex-wrap:nowrap}
+.menuchip{flex:none;padding:8px 11px;font-size:12px}
+#chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start;padding:7px 0 2px}
+.chip{font:600 11px/1 var(--sans);padding:6px 8px;border:1px solid var(--rule);border-radius:999px;background:var(--card);white-space:nowrap;color:var(--ink2)}
+.chip b{color:var(--ink)}
+button.chip{cursor:pointer}
+.pips{letter-spacing:1px;color:var(--gold);font-size:12px}
+.susbar{display:inline-block;width:54px;height:7px;border-radius:4px;background:#e4d9c2;vertical-align:middle;margin-left:5px;overflow:hidden}
+.susbar i{display:block;height:100%;background:var(--red);transition:width 1s ease}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:6px}
+.left{position:relative;background:var(--paper);padding:4px 0 4px;border-bottom:1px solid var(--rule)}
+@media (min-width:600px) and (min-height:1000px){.left{position:sticky;top:var(--hudh);z-index:10}}
+@media (min-width:900px){.main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start;padding-top:14px}.left{position:sticky;top:var(--hudh);z-index:10;border-bottom:0}}
+.hallbox{position:relative;padding-bottom:15px;max-width:640px;margin:0 auto}
+.hall{position:relative;width:100%;padding-top:52%;transition:padding-top .7s ease}
+.dot{position:absolute;width:var(--dw,4%);height:0;padding-top:var(--dw,4%);border-radius:50%;transform:translate(-50%,-50%);background:var(--pend);transition:left 1.2s cubic-bezier(.45,.05,.2,1),top 1.2s cubic-bezier(.45,.05,.2,1),background-color .25s ease,opacity .6s ease,box-shadow .25s ease;cursor:pointer}
+.dot.v-yes{background:var(--yes)}
+.dot.v-no{background:var(--no)}
+.dot.v-abs{background:#ebe4d3;box-shadow:inset 0 0 0 2px #8f8571}
+.dot.v-abs::before{content:'';position:absolute;left:30%;right:30%;top:50%;height:2px;margin-top:-1px;background:#8f8571}
+.dot.v-gone{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(110,95,70,.5);cursor:default}
+.dot.v-gone::before{content:'';position:absolute;left:12%;right:12%;top:50%;height:1.5px;margin-top:-.75px;background:rgba(110,95,70,.55);transform:rotate(-45deg)}
+.dot.leaving{opacity:0!important;transform:translate(-50%,-50%) translateY(-40px) scale(.5)!important;transition:opacity 1.1s ease,transform 1.1s ease!important}
+.dot.v-pend{background:var(--pend)}
+.hall{overflow:hidden}
+.courtbg{position:absolute;left:31%;top:12%;width:67%;height:86%;border:2px solid #9c8459;border-radius:6px;background:repeating-linear-gradient(90deg,#e9dcbf 0 14px,#e2d3b2 14px 28px);opacity:0;transition:opacity 1.2s ease 0.6s;pointer-events:none}
+.courtbg::after{content:'';position:absolute;left:50%;top:6%;bottom:6%;border-left:2px dashed rgba(90,70,40,.45)}
+.courtbg span{position:absolute;left:8px;top:6px;font:700 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#7a6440}
+.hall.court .courtbg{opacity:1}
+.hall.court .dot.v-pend{background:#4f5f99;opacity:1}
+.emo{position:absolute;transform:translate(-50%,-50%);font-size:20px;line-height:1;pointer-events:none;z-index:6;animation:emo 1.8s ease-out forwards;opacity:0}
+@keyframes emo{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-260%) scale(1.15)}}
+.bubble{margin:10px 0;background:#fffdf6;border:1.5px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font:600 11.5px/1.3 var(--sans);color:var(--ink2);min-height:4px;margin-top:2px}
+.legend b{color:var(--ink)}
+.lg{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;position:relative}
+.lg.ey{background:#d6eadc;box-shadow:inset 0 0 0 2px var(--yes)}
+.lg.abs{background:#ebe4d3;box-shadow:inset 0 0 0 2px #8f8571}
+.lg.abs::before{content:'';position:absolute;left:3px;right:3px;top:5px;height:1.5px;background:#8f8571}
+.lg.gone{box-shadow:inset 0 0 0 1.5px rgba(110,95,70,.55)}
+.lg.gone::before{content:'';position:absolute;left:1px;right:1px;top:5px;height:1.5px;background:rgba(110,95,70,.6);transform:rotate(-45deg)}
+.clause .tag.blue{background:#dfe6f4;color:var(--blue)}
+.floor{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:11px 12px}
+.floor .by{font-style:italic;color:var(--ink2);margin-top:3px}
+.floor .mname{font-size:19px;font-weight:700;line-height:1.25;margin:2px 0 3px}
+.floor small{display:block;font:500 12.5px/1.35 var(--sans);color:var(--ink3)}
+.stake{margin-top:8px;background:#fbe9d9;border-left:3px solid var(--red);padding:7px 9px;border-radius:4px;font-size:14.5px;line-height:1.38}
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media (min-width:520px){.faces{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.face .fe{font-size:26px}
+.face{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:8px 6px;border:1.5px solid var(--rule);border-radius:10px;background:var(--card)}
+.face.on{border-color:var(--ink);background:#fffdf6}
+.face .fe{font-size:30px;line-height:1.1}
+.face b{font-size:13.5px;line-height:1.2}
+.face small{font:500 11px/1.25 var(--sans);color:var(--ink3)}
+.fair{margin:6px 0 14px}
+.frow{margin:8px 0}
+.flab{font:700 11px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+.fbar{display:flex;height:24px;border-radius:5px;overflow:hidden;border:1px solid var(--rule)}
+.fbar i{display:flex;align-items:center;justify-content:center;font:700 11.5px/1 var(--sans);color:#fff;font-style:normal;min-width:2px}
+.f0{background:#9b7bb0}.f1{background:#7d6b58}.f2{background:#5c6fa8}
+.fkey{display:flex;gap:14px;flex-wrap:wrap;font:600 12px/1 var(--sans);color:var(--ink2);margin-top:8px}
+.fkey i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dot.v-u{background:var(--bc,#cfc5ae);opacity:.6}
+.dot.v-ey{background:#d6eadc;box-shadow:inset 0 0 0 2px var(--yes)}
+.dot.v-en{background:#f4d8db;box-shadow:inset 0 0 0 2px var(--no)}
+.cap{padding:9px 0;border-bottom:1px dashed var(--rule)}
+.caph{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.caph b{font-size:15px;font-weight:600}
+.caph small{display:block;font:500 12px/1.3 var(--sans);color:var(--ink3);margin-top:2px}
+.bsw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.capbtns{display:flex;gap:5px;flex:none}
+.capsay{margin-top:7px;font-size:14.5px;line-height:1.38;background:#fffdf6;border-left:3px solid var(--blue);padding:6px 9px;border-radius:4px}
+.capsay b{font:700 13px/1.3 var(--sans)}
+.capsay.stale{opacity:.55;border-left-color:var(--ink3)}
+.capsay .ask{margin-top:4px;font-style:italic;color:var(--ink2)}
+.capsay .stl{font:600 11px/1.3 var(--sans);color:var(--ink3);margin-top:3px}
+.tally .ct.need{color:var(--ink2)}
+.tally .ob.c{background:#ece4d1;color:var(--ink2)}
+.dot.prev{opacity:.86}
+.dot.me{z-index:3;opacity:1;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--gold)}
+.dot.me.v-abs,.dot.me.v-pend{box-shadow:inset 0 0 0 1.6px var(--abs),0 0 0 2px var(--paper),0 0 0 4px var(--gold)}
+.dot.me::after{content:'';position:absolute;left:50%;top:50%;width:280%;height:280%;border-radius:50%;border:2px solid var(--gold2);opacity:0;transform:translate(-50%,-50%) scale(.4);animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{opacity:.9;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+.dot.lob{box-shadow:0 0 0 1.5px var(--paper),0 0 0 3px var(--ink)}
+.dot.pop{animation:pop .3s ease}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(1.7)}100%{transform:translate(-50%,-50%) scale(1)}}
+#hallLabels{position:absolute;inset:0;pointer-events:none}
+.hl{position:absolute;transform:translateX(-50%);font:700 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+.hl span{letter-spacing:0;text-transform:none;margin-left:3px}
+.hl .ok{color:var(--yes)}.hl .bad{color:var(--no)}.hl .muted{color:var(--ink3);font-weight:600}
+.hl.lft{left:0;bottom:0;transform:none}.hl.rgt{right:0;left:auto;bottom:0;transform:none}.hl.ctr{left:50%;bottom:0;color:var(--ink3)}.hl.gal{left:50%;bottom:0;color:var(--red)}
+.wbar{font-family:var(--sans);margin:6px auto 0;max-width:640px;user-select:none;-webkit-user-select:none}
+.wplot{position:relative;padding:17px 0 15px}
+.wrow{display:flex;align-items:center;margin:4px 0}
+.wlab{flex:none;width:0;overflow:hidden;font:700 9.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.multi .wlab{width:60px}
+.wtrack{position:relative;flex:1;height:13px;border-radius:7px;background:linear-gradient(90deg,rgba(168,38,59,.14),rgba(200,190,170,.16) 50%,rgba(36,64,142,.12));border:1px solid var(--rule)}
+.multi .wtrack{height:10px}
+.wband{position:absolute;top:-2px;bottom:-2px;border-radius:7px;background:var(--band);border:1.5px solid var(--bandEdge);transition:left .9s ease,width .9s ease,opacity .3s ease;opacity:0}
+.wband.on{opacity:1}
+.wtick{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink2);transition:left .9s ease}
+.wover{position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:none}
+.multi .wover{left:60px}
+.wbill{position:absolute;top:13px;bottom:13px;width:0;border-left:2px dashed var(--ink);transition:left .45s ease}
+.wbill.edge-r span{transform:translate(-100%,-100%)!important}.wbill.edge-l span{transform:translate(0,-100%)!important}
+.wbill span{position:absolute;top:0;left:0;transform:translate(-50%,-100%);font:700 9.5px/1 var(--sans);background:var(--ink);color:var(--paper);padding:3px 5px;border-radius:3px;white-space:nowrap}
+.wyou{position:absolute;bottom:0;transform:translateX(-50%);transition:left 1s ease;font:800 10.5px/1 var(--sans);color:var(--gold);white-space:nowrap}
+.waxis{display:flex;justify-content:space-between;font:600 10px/1 var(--sans);color:var(--ink3);letter-spacing:.03em}
+.waxis.multi{margin-left:60px}
+.wlegend{font:500 11px/1.35 var(--sans);color:var(--ink3);margin-top:5px}
+.panel{padding-bottom:12px}
+.panel h2{font-size:23px;line-height:1.15;margin:3px 0 6px}
+.intro{margin:0 0 10px;color:var(--ink2);font-size:16px}
+.goal{margin:8px 0 12px;font:600 12.5px/1.3 var(--sans);color:var(--ink2)}
+.gbar{height:9px;border-radius:5px;background:#e4d9c2;overflow:hidden;margin-top:5px}
+.gbar i{display:block;height:100%;background:var(--blue);transition:width .35s ease}
+.goal.met .gbar i{background:var(--yes)}
+.clauses{display:flex;flex-direction:column;gap:7px;margin:6px 0 12px}
+.clause{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:10px 11px;transition:border-color .15s,background .15s}
+.clause .box{flex:none;width:20px;height:20px;border-radius:5px;border:2px solid var(--ink3);margin-top:1px;position:relative;background:#fff}
+.clause.radio .box{border-radius:50%}
+.clause.on{border-color:var(--ink);background:#fffdf6}
+.clause.on .box{background:var(--ink);border-color:var(--ink)}
+.clause.on .box::after{content:'';position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.clause.radio.on .box::after{left:4px;top:4px;width:8px;height:8px;border:0;background:#fff;border-radius:50%;transform:none}
+.clause .ct{flex:1;min-width:0}
+.clause b{display:block;font-size:15.5px;line-height:1.25}
+.clause small{display:block;font:500 12.5px/1.35 var(--sans);color:var(--ink3);margin-top:3px}
+.clause .tag{flex:none;font:700 11px/1 var(--sans);padding:5px 6px;border-radius:5px;background:#e3eee6;color:var(--yes);margin-top:1px}
+.clause .tag.neg{background:#f4e2e2;color:var(--no)}
+.clause.done{opacity:.55;cursor:default}
+.clause .st{flex:none;font:700 11px/1 var(--sans);color:var(--yes);margin-top:3px}
+.clause .st.f{color:var(--no)}
+.reach{border-top:1px solid var(--rule);padding-top:10px;margin-top:4px}
+.lbl{font:700 11px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--rule)}
+.sw b{display:block;font-size:14.5px;line-height:1.25;font-weight:600}
+.sw small{display:block;font:500 12px/1.3 var(--sans);color:var(--ink3);margin-top:2px}
+.hint{font:500 13px/1.4 var(--sans);color:var(--ink3);margin:6px 0}
+.yourvote{margin:8px 0 12px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:12px 6px;border-radius:9px;border:1.5px solid var(--rule);background:var(--card);font:700 14px/1 var(--sans)}
+.seg button.on.y{background:var(--yes);border-color:var(--yes);color:#fff}
+.seg button.on.n{background:var(--no);border-color:var(--no);color:#fff}
+.seg button.on.a{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.locked{font:600 14px/1.4 var(--sans);color:var(--ink2)}
+.clockrow{display:flex;gap:12px;align-items:center;margin:4px 0 10px;flex-wrap:wrap}
+.clock{background:var(--ink);color:var(--paper);padding:8px 10px;border-radius:7px;font:700 13px/1 var(--sans);letter-spacing:.04em}
+.mood{flex:1;min-width:160px}
+.mood .lbl{margin:0}
+.mood .gbar i{background:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--ink);background:var(--card);border-radius:10px;padding:11px 16px;font:700 15px/1 var(--sans)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.small{padding:8px 11px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.36;cursor:not-allowed}
+.caption{padding:12px 0;color:var(--ink2);text-align:center}
+.caption .kicker{font-size:12px}
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--rule);padding:9px 12px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(60,45,20,.08)}
+.abin{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.tally{display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center;font:600 12.5px/1.2 var(--sans);min-width:0}
+.tally .ct b{font-size:15px}
+.tally .ct.y{color:var(--yes)}.tally .ct.n{color:var(--no)}.tally .ct.a{color:var(--ink3)}
+.tally .ob{padding:4px 6px;border-radius:5px;font-weight:700}
+.tally .ob.y{background:#e1eee5;color:var(--yes)}.tally .ob.n{background:#f5e1e1;color:var(--no)}
+.tally .muted{color:var(--ink3)}
+.verdict{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:11px;padding:5px 7px;border-radius:5px;background:#e7dfcc;color:var(--ink2)}
+.verdict.y{background:var(--yes);color:#fff}.verdict.n{background:var(--no);color:#fff}
+.actionbar .btn{flex:none;padding:13px 18px}
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(31,27,22,.52);display:flex;align-items:center;justify-content:center;padding:14px}
+.overlay.titlemode{background:var(--paper)}
+#modal{z-index:75}
+.card{background:var(--card);width:100%;max-width:560px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;-webkit-overflow-scrolling:touch;border-radius:14px;padding:22px 20px 16px;box-shadow:0 18px 50px rgba(30,20,10,.35);border-top:5px solid var(--blue);animation:cardin .28s ease}
+@keyframes cardin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card h2{font-size:25px;line-height:1.15;margin:4px 0 10px}
+.card p{margin:0 0 12px}
+.cardnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.pg{font:600 12px/1 var(--sans);color:var(--ink3)}
+.card.act{border-top-color:var(--red);text-align:center;padding:44px 22px 20px}
+.actcard h1{font-size:44px;line-height:1.05;margin:8px 0 8px}
+.actsub{color:var(--ink2);font-style:italic;margin:0}
+.card.act .cardnav{justify-content:center}
+.card.act .pg{display:none}
+.card.titlecard{box-shadow:none;background:transparent;border:0;text-align:center;max-width:640px;animation:none}
+.titlecard .bigtri{height:6px;max-width:220px;margin:0 auto 18px}
+.titlecard h1{font-size:58px;line-height:1;margin:12px 0 8px;letter-spacing:-.01em}
+.titlecard .sub{font-style:italic;color:var(--ink2);margin-bottom:18px}
+.titlecard .lede{max-width:470px;margin:0 auto 22px}
+.tbtns{display:flex;flex-direction:column;gap:8px;align-items:center}
+.tbtns .btn{min-width:230px}
+details.teach{margin-top:26px;font:500 13px/1.4 var(--sans);color:var(--ink3)}
+details.teach summary{cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+blockquote{margin:6px 0 14px;padding:10px 14px;border-left:3px solid var(--gold);background:#f6eedb;font-style:italic}
+.nm{width:100%;font:600 20px/1.2 var(--serif);padding:12px;border:1.5px solid var(--ink3);border-radius:9px;background:#fff;color:var(--ink)}
+.sig{font:italic 36px/1.2 "Snell Roundhand","Apple Chancery","Zapfino","Brush Script MT","Segoe Script",cursive;color:#27306b;margin:4px 0 12px}
+.seats{display:flex;flex-direction:column;gap:8px}
+.seatbtn{text-align:left;background:#fff;border:1.5px solid var(--rule);border-radius:11px;padding:12px 14px}
+.seatbtn:hover,.seatbtn:focus{border-color:var(--ink)}
+.seatbtn .sl{display:block;font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:5px}
+.seatbtn b{display:block;font-size:17px}
+.seatbtn small{display:block;color:var(--ink2);font-size:14.5px;margin-top:3px;font-style:italic}
+ul.charges{list-style:none;padding:0;margin:8px 0 12px}
+ul.charges li{padding:9px 0 9px 22px;border-bottom:1px dashed var(--rule);position:relative;opacity:0;animation:fadein .6s ease forwards}
+ul.charges li::before{content:'—';position:absolute;left:0;color:var(--red)}
+@keyframes fadein{to{opacity:1}}
+.recline{font-style:italic;color:var(--red)}
+ol.names{columns:2;column-gap:20px;padding-left:24px;margin:8px 0 6px;font-size:16px}
+ol.names li.you{font-weight:700;color:var(--red)}
+ol.names li.dots{list-style:none}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--paper);font:600 13.5px/1.35 var(--sans);padding:10px 14px;border-radius:10px;width:max-content;max-width:min(92vw,460px);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:toastin .25s ease}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.tip{position:fixed;z-index:85;background:var(--ink);color:var(--paper);font:500 12.5px/1.35 var(--sans);padding:8px 10px;border-radius:8px;max-width:240px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tip b{display:block;font-weight:700}
+.ending{position:fixed;inset:0;z-index:90;background:#000;color:#e8e4dc;display:flex;align-items:center;justify-content:center;padding:28px;animation:blk 1.4s ease}
+@keyframes blk{from{opacity:0}to{opacity:1}}
+.endwrap{max-width:560px;text-align:center}
+.endwrap p{font:400 23px/1.45 var(--serif);margin:0 0 22px;opacity:0;transition:opacity 1.8s ease}
+.endwrap p.show{opacity:1}
+.endbtn{margin-top:28px;background:transparent;border:1px solid #555;color:#aaa;padding:10px 18px;border-radius:8px;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:0;transition:opacity 1.4s ease}
+.endbtn.show{opacity:1}
+.record{position:fixed;inset:0;z-index:95;background:var(--paper);overflow:auto;-webkit-overflow-scrolling:touch}
+.recwrap{max-width:760px;margin:0 auto;padding:22px 16px 70px}
+.recwrap h1{font-size:42px;line-height:1.05;margin:8px 0 8px}
+.recwrap h2{font-size:21px;margin:30px 0 8px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+.recwrap .lede{color:var(--ink2)}
+.chart{width:100%;height:auto;background:var(--card);border:1px solid var(--rule);border-radius:10px;display:block}
+ol.ledger{list-style:none;padding:0;margin:0}
+ol.ledger li{padding:10px 0;border-bottom:1px dashed var(--rule)}
+ol.ledger .when{font:700 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:4px}
+ol.ledger b{font-weight:600}
+ol.ledger small{display:block;font:500 12.5px/1.35 var(--sans);color:var(--ink3);margin-top:2px}
+ol.ledger em{display:block;color:var(--red);margin-top:5px}
+/* gallery live-stream: emojis rise up the side of the hall */
+.stream{position:absolute;right:-4px;bottom:12px;width:46px;height:calc(100% + 40px);pointer-events:none;z-index:8}
+.stream.l{right:auto;left:-4px}
+.stream span{position:absolute;bottom:0;left:50%;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;animation:streamUp 3.6s linear both}
+@keyframes streamUp{0%{opacity:0;transform:translate(-50%,0) scale(.4)}8%{opacity:1;transform:translate(calc(-50% + var(--dx)*.15),-12px) scale(1)}75%{opacity:.9}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(var(--h)*-1)) scale(1.08)}}
+.stream .sum{position:absolute;bottom:0;right:0;left:auto;white-space:nowrap;background:var(--card);border:1.5px solid var(--rule);border-radius:999px;padding:3px 8px;font:700 13px var(--sans);animation:none}
+/* the clerk's count: For fills from the left, Against from the right */
+.vbar{position:absolute;left:0;right:0;top:-6px;height:6px;background:#e6dcc6;overflow:hidden}
+.vbar i{position:absolute;top:0;bottom:0;transition:width .25s ease}
+.vbar .y{left:0;background:var(--yes)}.vbar .n{right:0;background:var(--no)}
+.vbar .need{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--ink)}
+.wghost{position:absolute;top:-3px;bottom:-3px;border-radius:7px;border:1.5px dashed rgba(36,64,142,.6);background:rgba(36,64,142,.06);transition:left .9s ease,width .9s ease;display:none}
+/* August 4: your list, the floor, the reactions */
+.golist{background:#fffdf6;border:1.5px solid var(--rule);border-radius:10px;padding:8px 11px;margin:0 0 10px}
+.golist .lbl{margin-bottom:3px}
+.gi{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:4px 0;font-size:14.5px;line-height:1.3;border-top:1px dashed var(--rule)}
+.gi:first-of-type{border-top:0}
+.gi.x>span:first-child{text-decoration:line-through;color:var(--ink3)}
+.gst{flex:none;font:700 10.5px/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:4px;background:#ece4d1;color:var(--ink2);text-align:right}
+.gst.won{background:#e1eee5;color:var(--yes)}.gst.risk{background:#f5e1e1;color:var(--no)}.gst.old{background:#ece4d1;color:var(--ink3)}
+.floor.mine{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,185,58,.35)}
+.clause .tier{flex:none;font:700 10.5px/1 var(--sans);color:var(--ink3);margin-top:3px}
+.face .fe{transition:transform .2s}
+.face.on .fe{transform:scale(1.12)}
+.rxh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:8px}
+.rxh b{font:800 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.rxh span{font:600 10.5px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
+.rx{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--rule);border-radius:10px;padding:8px 10px;margin-bottom:6px;background:#fffdf6;animation:slam .32s cubic-bezier(.18,.89,.32,1.28) both}
+@keyframes slam{0%{transform:scale(.88) translateY(12px);opacity:0}100%{transform:none;opacity:1}}
+.rx .fe{flex:none;font-size:32px;line-height:1.05;width:40px;text-align:center}
+.rx .bd{flex:1;min-width:0}
+.rx .rw{display:flex;justify-content:space-between;gap:6px;align-items:baseline;margin-bottom:2px}
+.rx .rxn{font:700 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.04em}
+.rx .bnd{font:800 10.5px/1 var(--sans);letter-spacing:.06em;white-space:nowrap}
+.rx q{display:block;font-size:14.5px;font-style:italic;line-height:1.38;quotes:none}
+.rx.hot{border-color:var(--no);background:#fbeeee}.rx.hot .bnd{color:var(--no)}
+.rx.up{border-color:var(--yes);background:#eef6f0}.rx.up .bnd{color:var(--yes)}
+.rx.flat .bnd{color:var(--ink3)}
+.rxrec{margin-top:8px;font-size:14px;color:var(--ink2);border-left:3px solid var(--gold);padding:4px 9px;background:#f6eedb}
+.newgoal .clause .box{border-radius:5px}
+.pile{background:#fffdf6;border:1.5px solid var(--rule);border-radius:10px;padding:8px 11px;margin:0 0 10px}
+.pile .lbl{margin-bottom:4px}.pile .pn{font:800 15px/1 var(--sans);color:var(--yes);letter-spacing:0}
+.pile ul{list-style:none;margin:0;padding:0}
+.pile li{display:flex;gap:7px;align-items:baseline;padding:3px 0;font-size:14px;line-height:1.3;border-top:1px dashed var(--rule)}
+.pile li:first-child{border-top:0}
+.pile li.new{animation:slam .35s cubic-bezier(.18,.89,.32,1.28) both}
+.pile li.you{color:#7a5a08}.pile li.you b{color:var(--gold)}
+.pile .hand{flex:none}
+.pmore{font:600 11.5px/1.2 var(--sans);color:var(--ink3);margin-top:3px}
+.minebox{border:1.5px solid var(--gold);background:#fdf6e3;border-radius:10px;padding:9px 11px;margin:12px 0 10px}
+.minebox.hot{border-color:var(--red);background:#fbeeee}
+.minebox.big{border-width:2px}
+.eyes{height:6px;border-radius:3px;background:#e9dcc0;overflow:hidden;margin:0 0 6px}
+.eyes i{display:block;height:100%;background:var(--red);transition:width .6s ease}
+.give{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--rule);border-radius:9px;padding:8px 10px;margin-top:6px}
+.give:hover{border-color:var(--ink)}
+.give b{display:block;font-size:15px;line-height:1.2}.give small{display:block;font:500 12px/1.3 var(--sans);color:var(--ink3);margin-top:2px}
+.give .ct{flex:1;min-width:0}
+.give .gv{flex:none;font:800 12px/1 var(--sans);padding:8px 10px;border-radius:7px;background:var(--ink);color:var(--paper)}
+.give.given{opacity:.65;cursor:default}.give.given .gv{background:var(--yes)}
+.gl{display:flex;flex-direction:column;gap:2px;margin-top:6px;font:600 12.5px/1.35 var(--sans)}
+.gl .lo{color:var(--no)}.gl .ga{color:var(--yes)}
+.f3{background:#a88d55}.f4{background:#6f9a7c}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}ul.charges li{opacity:1}}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<div id="app" hidden>
+  <header id="hud">
+    <div class="hudl"><div class="kicker" id="hudAct"></div><div class="hudt" id="hudDate"></div></div>
+    <button type="button" class="chip menuchip" data-menu>☰ Menu</button>
+  </header>
+  <div id="chips"></div>
+  <main class="main">
+    <section class="left">
+      <div class="hallbox"><div id="hall" class="hall"><div id="courtbg" class="courtbg"><span>The tennis court</span></div></div><div id="hallLabels"></div><div id="streamR" class="stream" aria-hidden="true"></div><div id="streamL" class="stream l" aria-hidden="true"></div></div><div id="legend" class="legend"></div>
+      <div id="wbar" class="wbar"></div>
+    </section>
+    <section class="right"><div id="panel" class="panel"></div></section>
+  </main>
+</div>
+<div id="actionbar" class="actionbar" hidden><div id="vbar" class="vbar" hidden><i class="y"></i><i class="n"></i><span class="need"></span></div><div class="abin"><div id="tally" class="tally"></div><button type="button" id="primary" class="btn primary">Call the vote</button></div></div>
+<div id="overlay" class="overlay" hidden><div id="card" class="card"></div></div>
+<div id="modal" class="overlay" hidden><div id="mcard" class="card"></div></div>
+<div id="tip" class="tip" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<div id="ending" class="ending" hidden></div>
+<div id="record" class="record" hidden></div>
+<noscript><p style="padding:20px">This game needs JavaScript.</p></noscript>
+
+<script id="logic">
+var WYS=(function(){
+"use strict";
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function pick(r,a){return a[Math.floor(r()*a.length)];}
+function frac(x){return x-Math.floor(x);}
+function val(m,g){if(!m)return 0;return Object.prototype.hasOwnProperty.call(m,g)?m[g]:(m.b||0);}
+function byP(a,b){return a.p-b.p;}
+function hashId(id){return ((id*2654435761)>>>0)%100;}
+
+var PROV=['Brittany','Normandy','Burgundy','Provence','Languedoc','Lorraine','Champagne','Picardy','Auvergne','Guyenne','the Dauphiné','Poitou','Anjou','Berry','the Limousin','Artois','Alsace','Franche-Comté','Paris','Flanders','Gascony','Touraine','the Orléanais','Béarn','Roussillon','Maine','the Nivernais','the Bourbonnais','Saintonge','Quercy'];
+var JOBS=['A lawyer','A lawyer','A lawyer','A merchant','A notary','A doctor','A magistrate','A landowner','A shipowner','A banker'];
+var DEPTS=['the Somme','the Oise','the Cantal','the Aisne','the Marne','the Nord','the Aube','the Yonne','the Loiret','the Sarthe','the Orne','the Manche','the Allier','the Lot','the Tarn','the Ain','the Isère','the Charente','the Dordogne','the Corrèze','the Creuse','the Indre','the Cher','the Nièvre','the Ardèche','the Aveyron','the Landes','the Gers','the Ariège','the Meuse','the Vosges','the Haute-Saône','the Doubs','Seine-et-Marne','the Hérault','the Haute-Vienne','the Vienne','the Deux-Sèvres','Loir-et-Cher','the Mayenne','the Haute-Loire','the Lozère','the Moselle'];
+var DEPTS_M=['Paris','Paris','Paris','Paris','the Pas-de-Calais','the Puy-de-Dôme','the Aisne','the Côte-d’Or','the Haute-Marne','the Bouches-du-Rhône','the Hautes-Pyrénées','the Aude','Seine-et-Oise','the Drôme','the Ardennes','Saône-et-Loire','Rhône-et-Loire'];
+var DEPTS_G=['the Gironde','the Gironde','the Calvados','the Eure','the Bouches-du-Rhône','the Finistère','Ille-et-Vilaine','the Var','the Gard','the Seine-Inférieure','the Côtes-du-Nord','the Jura','Eure-et-Loir','the Morbihan','the Haute-Garonne','Lot-et-Garonne','the Loire-Inférieure'];
+
+function spread(n,lo,hi,r){var out=[],w=(hi-lo)/n;for(var i=0;i<n;i++){out.push(lo+w*(i+0.5)+(r()-0.5)*w*0.9);}return out;}
+function round2(x){return Math.round(x*100)/100;}
+function makeGroup(spec,r,start,off){
+  var ps=spread(spec.n,spec.p[0],spec.p[1],r),out=[];
+  for(var i=0;i<spec.n;i++){
+    var ab=spec.above,bl=spec.below;
+    if(ab instanceof Array)ab=ab[0]+(ab[1]-ab[0])*frac(i*0.6180339+off);
+    if(bl instanceof Array)bl=bl[0]+(bl[1]-bl[0])*frac(i*0.7548776+off);
+    out.push({id:start+i,key:'d'+(start+i),g:spec.g,order:spec.order||null,p:round2(ps[i]),above:round2(ab),below:round2(bl),label:spec.label(r),present:true,gone:false});
+  }
+  return out;
+}
+
+var ESTATES=[
+ {g:'bishop',n:7,p:[4,16],above:8,below:40,order:'clergy',label:function(r){return 'A bishop from '+pick(r,PROV);}},
+ {g:'priest',n:18,p:[22,42],above:12,below:40,order:'clergy',label:function(r){return 'A parish priest from '+pick(r,PROV);}},
+ {g:'noble',n:17,p:[0,14],above:8,below:40,order:'nobility',label:function(r){return 'A noble from '+pick(r,PROV);}},
+ {g:'libnoble',n:8,p:[30,46],above:14,below:40,order:'nobility',label:function(r){return 'A liberal noble from '+pick(r,PROV);}},
+ {g:'third',n:49,p:[38,66],above:[6,20],below:50,order:'third',label:function(r){return pick(r,JOBS)+' from '+pick(r,PROV);}}
+];
+var CONST={right:{p:[6,30],above:10,below:30},center:{p:[30,44],above:12,below:30},left:{p:[44,58],above:14,below:30}};
+var CONVENTION=[
+ {g:'mountain',n:26,p:[80,98],above:8,below:16,label:function(r){return 'A Montagnard, deputy for '+pick(r,DEPTS_M);}},
+ {g:'plain',n:51,p:[58,80],above:10,below:24,label:function(r){return 'A deputy of the Plain, for '+pick(r,DEPTS);}},
+ {g:'gironde',n:22,p:[36,58],above:[10,26],below:22,label:function(r){return 'A Girondin, deputy for '+pick(r,DEPTS_G);}}
+];
+var SEATS={none:{p:56},susp:{p:46},abs:{p:28}};
+
+function makeEstates(seed){
+  var r=mulberry32(seed||1789),deps=[],id=1;
+  ESTATES.forEach(function(s,k){deps=deps.concat(makeGroup(s,r,id,0.137*k));id+=s.n;});
+  deps.push({id:0,key:'me',me:true,g:'third',order:'third',p:52,above:0,below:0,label:'You',present:true,gone:false});
+  return deps;
+}
+function makeConstituent(estates){
+  var npc=estates.filter(function(d){return !d.me;});
+  var cons=npc.filter(function(d){return d.g==='noble'||d.g==='bishop';}).sort(byP);
+  var pri=npc.filter(function(d){return d.g==='priest';}).sort(byP);
+  var lib=npc.filter(function(d){return d.g==='libnoble';});
+  var th=npc.filter(function(d){return d.g==='third';}).sort(byP);
+  var groups={right:cons.concat(pri.slice(0,6)),center:pri.slice(6).concat(th.slice(0,18)),left:lib.concat(th.slice(18))};
+  var out=[];
+  ['right','center','left'].forEach(function(gname){
+    var spec=CONST[gname],list=groups[gname].slice().sort(byP),n=list.length;
+    list.forEach(function(d,i){out.push({id:d.id,key:d.key,g:gname,order:null,p:round2(spec.p[0]+(spec.p[1]-spec.p[0])*(i+0.5)/n),above:spec.above,below:spec.below,label:d.label,present:true,gone:false});});
+  });
+  out.push({id:0,key:'me',me:true,g:'left',p:52,above:0,below:0,label:'You',present:true,gone:false});
+  return out;
+}
+function makeConvention(seed,constituent){
+  var r=mulberry32(seed||1792),deps=[],id=200;
+  CONVENTION.forEach(function(s,k){deps=deps.concat(makeGroup(s,r,id,0.29*k));id+=s.n;});
+  var gir=deps.filter(function(d){return d.g==='gironde';}).sort(byP);
+  gir[4].protest=true;gir[13].protest=true;
+  if(constituent){
+    var a=constituent.filter(function(d){return !d.me;}).sort(function(x,y){return y.p-x.p;});
+    var b=deps.slice().sort(function(x,y){return y.p-x.p;});
+    for(var i=0;i<b.length&&i<a.length;i++)b[i].key=a[i].key;
+  }
+  deps.push({id:0,key:'me',me:true,g:'gironde',p:46,above:0,below:0,label:'You',present:true,gone:false});
+  return deps;
+}
+
+function hemiSeats(N){
+  var rows=5,R0=0.40,R1=1.0,radii=[],tot=0,i;
+  for(i=0;i<rows;i++){radii.push(R0+(R1-R0)*i/(rows-1));tot+=radii[i];}
+  var counts=radii.map(function(r){return Math.floor(N*r/tot);});
+  var s=counts.reduce(function(a,b){return a+b;},0),k=rows-1;
+  while(s<N){counts[k]++;s++;k=(k-1+rows)%rows;}
+  var seats=[];
+  radii.forEach(function(r,ri){var c=counts[ri];for(var j=0;j<c;j++){var a=Math.PI*(1-(j+0.5)/c);seats.push({a:a,r:r,x:50+46*r*Math.cos(a),y:95-88*r*Math.sin(a)});}});
+  seats.sort(function(s1,s2){return (s2.a-s1.a)||(s1.r-s2.r);});
+  var inner=Math.PI*46*R0/counts[0],gap=46*(R1-R0)/(rows-1);
+  return {seats:seats,dot:0.8*Math.min(inner,gap)};
+}
+var HEMI=null;
+function layoutHemi(deps,mode,seed){
+  if(!HEMI)HEMI=hemiSeats(deps.length);
+  var seats=HEMI.seats,map={},order;
+  if(mode==='mixed'){
+    var r=mulberry32(seed||84);order=deps.slice().sort(function(a,b){return a.id-b.id;});
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+  } else order=deps.slice().sort(function(a,b){return (b.p-a.p)||(a.id-b.id);});
+  order.forEach(function(d,i){var st=seats[i];map[d.key]={x:st.x,y:st.y};});
+  return {map:map,aspect:52,dot:HEMI.dot};
+}
+function layoutOrders(deps){
+  var map={},cols=22,blocks={clergy:[0,5],nobility:[6,5],third:[12,10]};
+  ['clergy','nobility','third'].forEach(function(o){
+    var list=deps.filter(function(d){return d.order===o;}).sort(function(a,b){return (b.p-a.p)||(a.id-b.id);});
+    var c0=blocks[o][0],w=blocks[o][1];
+    list.forEach(function(d,i){var col=c0+(i%w),row=Math.floor(i/w);map[d.key]={x:(col+0.5)/cols*100,y:30+(row+0.5)*14};});
+  });
+  return {map:map,aspect:33,dot:100/cols*0.78,labels:[{x:(2.5/22)*100,o:'clergy',t:'Clergy'},{x:(8.5/22)*100,o:'nobility',t:'Nobility'},{x:(17/22)*100,o:'third',t:'Third Estate'}]};
+}
+
+function bounds(d,ctx){
+  var p=d.p;
+  if(ctx.gallery&&ctx.galleryGroups)p+=(ctx.galleryGroups[d.g]||0)*ctx.gallery;
+  var a=(ctx.adj&&ctx.adj[d.g])||{};
+  var lo=p-(d.below+(a.below||0));
+  var hi=p+d.above+(a.above||0)+((ctx.fear&&ctx.fear[d.g])||0)+(ctx.momentum||0);
+  var lb=ctx.lobby&&ctx.lobby[d.id];
+  if(lb){lo+=lb.dlo||0;hi+=lb.dhi||0;}
+  return [lo,hi];
+}
+function isAbsent(d,ctx){return !d.present||!!(ctx.absent&&ctx.absent(d))||!!(ctx.notVoting&&ctx.notVoting(d));}
+function voteOf(d,R,ctx){
+  if(d.gone)return 'gone';
+  if(d.me)return ctx.myVote||'abs';
+  if(isAbsent(d,ctx))return 'abs';
+  var b=bounds(d,ctx);return (R>=b[0]&&R<=b[1])?'yes':'no';
+}
+var ORDERS=['clergy','nobility','third'];
+function tally(deps,Rf,ctx,shift){
+  shift=shift||0;var res={yes:0,no:0,abs:0,votes:{}},i,d,v;
+  for(i=0;i<deps.length;i++){d=deps[i];v=voteOf(d,Rf(d)+shift,ctx);res.votes[d.id]=v;if(v==='yes')res.yes++;else if(v==='no')res.no++;else if(v==='abs')res.abs++;}
+  if(ctx.rule==='orders'){
+    res.orders={};var passed=0;
+    ORDERS.forEach(function(o){var y=0,n=0,a=0;for(var j=0;j<deps.length;j++){var dd=deps[j];if(dd.order!==o)continue;var vv=res.votes[dd.id];if(vv==='yes')y++;else if(vv==='no')n++;else a++;}res.orders[o]={yes:y,no:n,abs:a,pass:y>n};if(y>n)passed++;});
+    res.passedOrders=passed;res.pass=passed>=2;
+  } else res.pass=res.yes>res.no;
+  return res;
+}
+function bands(deps,Rf,ctx,baseR){
+  var keys=ctx.rule==='orders'?['all'].concat(ORDERS):['all'],out={},cur={};
+  keys.forEach(function(k){out[k]=[];cur[k]=null;});
+  for(var x=-6;x<=106;x+=1){
+    var res=tally(deps,Rf,ctx,x-baseR);
+    for(var q=0;q<keys.length;q++){var k=keys[q],ok=k==='all'?res.pass:res.orders[k].pass;if(ok){if(!cur[k])cur[k]=[x,x];else cur[k][1]=x;}else if(cur[k]){out[k].push(cur[k]);cur[k]=null;}}
+  }
+  keys.forEach(function(k){if(cur[k])out[k].push(cur[k]);});
+  return out;
+}
+function genericCtx(ctx){var c={};for(var k in ctx)c[k]=ctx[k];c.myVote='abs';c.lobby={};return c;}
+function genericBand(deps,ctx){return bands(deps,function(){return 0;},genericCtx(ctx),0);}
+function span(ints){if(!ints||!ints.length)return null;return [ints[0][0],ints[ints.length-1][1]];}
+function center(deps){var ps=deps.filter(function(d){return !d.me&&!d.gone;}).map(function(d){return d.p;}).sort(function(a,b){return a-b;});if(!ps.length)return null;var m=Math.floor(ps.length/2);return ps.length%2?ps[m]:(ps[m-1]+ps[m])/2;}
+function swing(deps,Rf,ctx,desired,reach,limit,prio){
+  var out=[];
+  deps.forEach(function(d){
+    if(d.me||d.gone||isAbsent(d,ctx)||(ctx.lobby&&ctx.lobby[d.id])||(ctx.firm&&ctx.firm[d.g]))return;
+    var R=Rf(d),b=bounds(d,ctx),inside=R>=b[0]&&R<=b[1];
+    if(desired==='yes'&&!inside){var gap=R<b[0]?b[0]-R:R-b[1];if(gap<=reach)out.push({d:d,gap:gap,why:R<b[0]?'short':'far'});}
+    else if(desired==='no'&&inside){var pe=d.p+((ctx.gallery&&ctx.galleryGroups)?(ctx.galleryGroups[d.g]||0)*ctx.gallery:0);var edge=R>=pe?'hi':'lo';var gp=edge==='hi'?b[1]-R:R-b[0];if(gp<=reach)out.push({d:d,gap:gp,why:'waver',edge:edge});}
+  });
+  out.sort(function(a,b){var pa=prio?prio(a.d):0,pb=prio?prio(b.d):0;return (pa-pb)||(a.gap-b.gap);});
+  return out.slice(0,limit||4);
+}
+function lobbyEffect(it,reach){var e=reach+0.5;if(it.why==='short')return {dlo:-e};if(it.why==='far')return {dhi:e};if(it.edge==='lo')return {dlo:e};return {dhi:-e};}
+
+var BLOCS={
+ estates:[{k:'bishop',name:'Bishops',cap:'Bishop Rochemaure',c:'#9b7bb0'},{k:'priest',name:'Parish priests',cap:'Father Thomas',c:'#c9a35a'},{k:'noble',name:'Court nobles',cap:'Count Vauclair',c:'#7d6b58'},{k:'libnoble',name:'Liberal nobles',cap:'the Marquis de Valcourt',c:'#8aa0b8'},{k:'thirdR',name:'Breton Club',cap:'Kerlégan',c:'#5c6fa8'},{k:'thirdC',name:'Cautious lawyers',cap:'Dufour',c:'#b39a6b'}],
+ constituent:[{k:'aristo',name:'Aristocrats',cap:'Count d’Arvieux',c:'#7d6b58'},{k:'monarch',name:'Monarchiens',cap:'Lacoste',c:'#c9a35a'},{k:'center',name:'Constitutionals',cap:'Garnier',c:'#8aa0b8'},{k:'left',name:'Patriots',cap:'Rivière',c:'#5c6fa8'}],
+ convention:[{k:'mountain',name:'The Mountain',cap:'Citizen Morel',c:'#7d6b58'},{k:'plainU',name:'Plain, Mountain side',cap:'Citizen Picard',c:'#c9a35a'},{k:'plainL',name:'Plain, your side',cap:'Citizen Bonnet',c:'#8aa0b8'},{k:'gironde',name:'The Gironde',cap:'Citizen Laroche, your friend',c:'#5c6fa8'}]
+};
+function blocOf(d,ch){if(d.me)return null;if(ch==='estates')return d.g==='third'?(d.p>=52?'thirdR':'thirdC'):d.g;if(ch==='constituent')return d.g==='right'?(d.p<18?'aristo':'monarch'):d.g;return d.g==='plain'?(d.p>=69?'plainU':'plainL'):d.g;}
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function estimate(deps,Rf,ctx,bk,desired,fog,seed){
+  var mem=deps.filter(function(d){return d.bloc===bk&&!d.gone;}),pres=mem.filter(function(d){return !isAbsent(d,ctx);});
+  var n=pres.length,yes=0;pres.forEach(function(d){var b=bounds(d,ctx),R=Rf(d);if(R>=b[0]&&R<=b[1])yes++;});
+  var w0=desired==='no'?n-yes:yes;
+  if(!n)return {lo:0,hi:0,n:0,away:mem.length,truth:0};
+  var r=mulberry32(hashStr(seed)),u=Math.max(1e-9,r()),v=r(),g=Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+  var noise=fog.noise||0,bias=(fog.bias&&fog.bias[bk])||0;
+  var mid=Math.max(0,Math.min(n,Math.round(w0+bias*n+g*noise*n*0.8)));
+  var w=noise?Math.max(1,Math.round(noise*n*0.6)):0;
+  return {lo:Math.max(0,mid-w),hi:Math.min(n,mid+w),n:n,away:mem.length-n,truth:w0};
+}
+
+var SESS={
+ budget:{id:'budget',kind:'build',act:'I',chamber:'estates',layout:'orders',rule:'orders',chart:'May ’89',chartNoYou:true,
+  date:'Versailles · May 1789',title:'A Budget for Necker',
+  intro:'Necker needs a budget that closes the deficit. Build one the Estates will pass.',
+  goal:{need:25,label:'Deficit closed'},base:{b:0},influence:3,reach:8,
+  clauses:[
+   {id:'borrow',name:'Borrow again from the bankers',note:'Buys time. The interest keeps piling up.',r:{b:2},fix:6},
+   {id:'pensions',name:'Cut the pensions paid to courtiers',note:'Many nobles at Versailles live on royal pensions.',r:{b:6,noble:14,libnoble:8},fix:6},
+   {id:'principle',name:'Equal taxes “in principle” — details later',note:'A promise, not a tax.',r:{b:4},fix:0},
+   {id:'noblestax',name:'Nobles pay the land tax, starting now',note:'Most nobles have never paid it.',r:{b:10,noble:36,libnoble:18},fix:12},
+   {id:'clergytax',name:'The Church pays the land tax, starting now',note:'The Church owns huge estates. It pays only a “free gift” that it sets itself.',r:{b:10,bishop:36,priest:34},fix:10},
+   {id:'salt',name:'Raise the gabelle, the salt tax',note:'Everyone needs salt. The poor pay the most.',r:{b:-4,third:-60,priest:-12,libnoble:-8},fix:14}
+  ]},
+ byhead:{id:'byhead',kind:'build',act:'I',chamber:'estates',layout:'orders',rule:'orders',requireClause:'byhead',
+  date:'Versailles · June 1789',title:'Count by Head?',
+  intro:'Every real reform dies the same way: two privileged Estates against one. Check the box to change the rule to voting <b>by head</b> — one deputy, one vote. Two Estates have to agree to give up the rule that protects them. Concessions can buy votes, but every one gives something away.',
+  base:{b:0},influence:3,reach:8,
+  clauses:[
+   {id:'byhead',name:'Change to voting by head',note:'All three Estates meet as one body. One deputy, one vote.',tag:'the change',tagc:'blue',r:{b:20,noble:44,libnoble:22,bishop:44,priest:44,third:20}},
+   {id:'honors',name:'Nobles and clergy keep their titles and honors',note:'Swords, coats of arms, the best pews in church.',tag:'concession',tagc:'neg',r:{b:-4,third:-6}},
+   {id:'religion',name:'Matters of religion still need the clergy’s consent',note:'A special veto for the Church.',tag:'concession',tagc:'neg',r:{b:-4,priest:-10,bishop:-14,third:-8}},
+   {id:'dues',name:'Peasants keep paying their lords',note:'What peasants owe their lords every year — called feudal dues — stays protected as property.',tag:'concession',tagc:'neg',r:{b:-6,noble:-14,libnoble:-6,third:-22,priest:-4}}
+  ]},
+ june17:{id:'june17',kind:'vote',act:'I',chamber:'estates',layout:'orders',rule:'head',lockVote:true,myVote:'yes',influence:0,absLabel:'Not in the room',
+  date:'Versailles · June 17, 1789',title:'We Are the National Assembly',
+  intro:'Motion: the deputies in this room are the National Assembly of France. The clergy and nobles are invited to join. Only the deputies present will vote, and each one counts the same.',
+  motion:{b:56,priest:40},
+  absent:function(d){return !(d.order==='third'||(d.g==='priest'&&d.p>34));}},
+ aug4:{id:'aug4',kind:'night',act:'II',chamber:'estates',layout:'mixed',rule:'head',influence:0,crowd:'cheer',
+  date:'Versailles · Night of August 4, 1789',title:'The Night of August 4',
+  intro:'Tonight you don’t write the bills. Other deputies stand up and propose things, one after another. Three times tonight the president will call on you. Watch the hall: what it will pass at midnight is not what it would pass at eight.',
+  fear:{noble:20,libnoble:10,bishop:14,priest:10,third:0},momUp:4,momDown:6,momSmall:4,momCap:30,
+  goals:[
+   {k:'tax',t:'Make nobles and the Church pay taxes like everyone else.'},
+   {k:'calm',t:'Calm the peasants down — without taking anything the lords own.'},
+   {k:'home',t:'Protect what’s yours: your family’s dues, your judge’s job, Bordeaux’s tax deal.'}],
+  seq:[
+   {t:'vote',time:1200,m:{id:'equaltax',g:'noble',by:'Noailles, a young noble',name:'Everyone pays the same taxes',note:'Until now, nobles and the Church paid little or no tax. Peasants paid the most.',lose:'Nobles and the Church: their tax breaks',gain:'Everyone else: a fairer share',r:{b:38,noble:50,bishop:50,priest:40}}},
+   {t:'vote',time:1230,m:{id:'dues',nopile:true,by:'Aiguillon, one of the richest lords in France',name:'Peasants can buy their way out of their dues',note:'Peasants could stop paying the lord every year — but only after paying him a lump sum, about 25 years’ worth. Few peasants have that kind of money.',lose:'Lords: nothing yet — they get paid off',gain:'Peasants: a way out, if they can afford it',stake:'Your family owns land outside Bordeaux. The peasants there pay your family dues every year. Under this motion they would have to pay your family a lump sum to stop.',r:{b:46,noble:56}}},
+   {t:'floor',time:1260,id:'f1',lead:'Aiguillon sits down to a standing ovation. The president looks straight at you. <b>It’s your turn to propose something.</b> What do you ask for?',
+    opts:[
+     {id:'lawtax',tier:'small',name:'Make tonight’s equal taxes official by January',note:'The first thing on your list. It already passed half an hour ago.',lose:'Nobody new',gain:'Nobody new',r:{b:30,noble:34,bishop:34}},
+     {id:'courts',g:'noble',tier:'fit',name:'Lords can no longer run the village courts',note:'In many villages the lord is also the judge. If you argue with him, he decides who wins.',lose:'Lords: the power to judge their peasants',gain:'Peasants: a judge who isn’t their landlord',r:{b:44,noble:54}},
+     {id:'serfdom',g:'noble',tier:'bold',name:'Free the last serfs and let anyone hunt — and the lords get nothing for it',note:'Serfs can’t move away or sell their land without the lord’s permission. And only lords may hunt, even when deer are eating the peasants’ crops.',lose:'Lords: their serfs and their hunting rights, with no payment',gain:'Peasants: freedom to move, and to protect their crops',r:{b:52,noble:62,libnoble:56}},
+     {id:'nobuyout',tier:'far',name:'End all the dues tonight — peasants pay the lords nothing',note:'No buyout. The yearly payments just stop.',lose:'Lords: a big part of their income, with no payment',gain:'Peasants: everything, for free',r:{b:84,noble:98,libnoble:96,bishop:96,priest:84,third:80}}]},
+   {t:'burst',time:1310,lead:'Now everyone wants a turn. Nobles, bishops, lawyers: they are standing up to give things away.',ms:[
+     {id:'courts',by:'A noble from the back benches',name:'Lords can no longer run the village courts',lose:'Lords: their village courts',g:'noble',r:{b:44,noble:54}},
+     {gift:true,who:'Count Vauclair',what:'my family’s village court. We’ve had it for three hundred years',pw:'his family’s village court, after 300 years',g:'noble',k:'vauclair',mood:'shaken'},
+     {id:'serfdom',by:'Another noble',name:'Free the last serfs — the lords get nothing for it',lose:'Lords: their serfs, for nothing',g:'noble',r:{b:50,noble:60}},
+     {gift:true,who:'A bishop',what:'my hunting grounds, and the fees from my mills',pw:'his hunting grounds and his mill fees',g:'bishop'},
+     {id:'pigeons',by:'A deputy of the Third Estate',name:'Only lords could keep pigeons, and the pigeons ate the peasants’ seed. Not anymore.',lose:'Lords: their pigeons',g:'noble',r:{b:30,noble:40}},
+     {gift:true,who:'Dufour, a lawyer like you',what:'the judge’s job I bought. Twenty years of payments',pw:'the judge’s job he bought',g:'third',k:'dufour',mood:'moved'},
+     {id:'hunting',by:'A bishop',name:'Anyone may hunt on their own land, not just lords',lose:'Lords: their hunting rights',g:'noble',r:{b:34,noble:46}},
+     {gift:true,who:'The deputies of Paris',what:'our city’s special tax deal',pw:'its special tax deal',g:'third'}]},
+   {t:'vote',time:1350,m:{id:'tithe',g:'priest',by:'A group of priests and bishops',name:'End the tithe',note:'The tithe: about one-tenth of every harvest goes to the Church. Tonight the clergy offer to give it up.',lose:'The Church: a tenth of every harvest',gain:'Peasants: a tenth more to keep',r:{b:58,bishop:74,priest:66}}},
+   {t:'floor',time:1410,id:'f2',lead:'Past eleven. The Church just gave up the tithe. The president calls on you again. <b>What do you propose?</b>',
+    opts:[
+     {id:'churchtax',tier:'small',name:'The Church pays the land tax',note:'Your goal from May. Tonight’s equal-taxes vote already covers it.',lose:'Nobody new',gain:'Nobody new',r:{b:34,bishop:40,priest:36}},
+     {id:'jobs',g:'noble',tier:'fit',name:'Any man can hold any job',note:'Army officer, bishop, top judge: today many jobs are for nobles only.',lose:'Nobles: the top jobs saved for them',gain:'Everyone else: a shot at those jobs',r:{b:46,noble:56}},
+     {id:'justice',g:'third',tier:'bold',name:'Free courts for everyone — judges paid by the government',note:'Today you pay fees to go to court. Many judges bought their jobs and live off those fees.',lose:'Judges who bought their jobs',gain:'Anyone who needs a court',r:{b:60,noble:66,third:62}},
+     {id:'churchland',tier:'far',name:'The government takes the Church’s land and sells it',note:'The Church owns huge amounts of land. Selling it could pay off the country’s debt.',lose:'The Church: its land',gain:'The government: money to pay its debts',r:{b:88,bishop:99,priest:92,noble:90,libnoble:88,third:88}}]},
+   {t:'sacrifice',time:1470,lead:'The deputies from Brittany stand up together. Brittany has always had its own deal with the King: it pays less tax than other places. Tonight they give it up. Provence does the same. Then Dauphiné. The whole hall turns to look at the deputies who haven’t stood up yet. Kerlégan turns around in his seat and looks at you.',
+    ms:{provinces:{id:'provinces',by:'The deputies of Brittany',name:'No more special tax deals for any province or city',r:{b:52,third:56}},venality:{id:'venality',by:'A judge from the Third Estate',name:'Government jobs can no longer be bought and sold',r:{b:46,noble:56,third:50}}}},
+   {t:'vote',time:1530,m:{id:'feudal',by:'The president of the Assembly, summing up the night',name:'“The National Assembly destroys the feudal system entirely.”',note:'The feudal system means the whole old setup: lords, their dues, their courts, their special rights over peasants. This vote says all of it is over.',lose:'Lords, all at once',gain:'Peasants — on paper, at least',r:{b:70,noble:80,libnoble:72,bishop:78,priest:72,third:70},capstone:true}}
+  ]},
+ veto:{id:'veto',kind:'vote',act:'III',chamber:'constituent',layout:'hemi',rule:'head',myVoteFromSeat:true,influence:2,reach:8,chart:'Sep ’89',
+  date:'Versailles · September 1789',title:'The King’s Veto',
+  intro:'Motion: the King may delay any new law for up to two legislatures — about four years — but he cannot block it forever. This is called a “suspensive” veto.',
+  motion:{b:42}},
+ church:{id:'church',kind:'build',act:'III',chamber:'constituent',layout:'hemi',rule:'head',chart:'Nov ’89',
+  date:'Paris · November 1789',title:'The Deficit, Again',
+  intro:'Six months later, the debt is still there. Necker is back in office, and he still needs the money. Find it.',
+  goal:{need:25,label:'Deficit closed'},base:{b:0},adj:{left:{below:-4},center:{below:-4}},influence:3,reach:8,
+  clauses:[
+   {id:'seize',name:'Put the Church’s lands at the nation’s disposal',note:'Sell them to pay the debt.',r:{b:26,right:40},fix:20},
+   {id:'assignats',name:'Print paper money backed by those lands',note:'Called assignats. Spend the land before it is sold.',r:{b:14,right:22},fix:8},
+   {id:'salaries',name:'The state pays the priests’ salaries',note:'If the Church loses its land, who pays the priests?',r:{b:4,right:-6},fix:-4},
+   {id:'borrow',name:'Borrow again from the bankers',note:'Interest on interest.',r:{b:2},fix:6},
+   {id:'salt',name:'Raise the gabelle, the salt tax',note:'Everyone needs salt. The poor pay the most.',r:{b:-4,left:-50,center:-30},fix:14}
+  ]},
+ varennes:{id:'varennes',kind:'build',act:'III',chamber:'constituent',layout:'hemi',rule:'head',exclusive:true,chart:'Jul ’91',
+  date:'Paris · July 1791',title:'The King Ran',
+  intro:'The King tried to escape France in disguise. He was caught at Varennes and brought back under guard. What should the Assembly do with him? Choose one motion.',
+  base:{b:0},adj:{left:{below:-10},center:{below:-8}},influence:3,reach:8,
+  clauses:[
+   {id:'restore',name:'Say he was “kidnapped.” Restore him once he accepts the constitution.',note:'Keep the King. Finish the constitution. Calm the country.',r:{b:32}},
+   {id:'trial',name:'Put the King on trial',note:'He broke his oath to the nation.',r:{b:56}},
+   {id:'republic',name:'Abolish the monarchy. Declare a republic.',note:'No more kings.',r:{b:68}}
+  ]},
+ guilt:{id:'guilt',kind:'vote',crowd:'yes',act:'IV',chamber:'convention',layout:'hemi',rule:'roll',gallery:8,galleryGroups:{plain:1,gironde:0.25},influence:0,noLobbyNote:'Nobody in this hall will be seen defending the King. There is no one to lobby on this one.',
+  date:'Paris · January 15, 1793',title:'Question 1: Guilty?',
+  intro:'Is Louis Capet guilty of conspiracy against the liberty of the nation?',
+  motion:{b:70,mountain:88,plain:70,gironde:46}},
+ appeal:{id:'appeal',kind:'vote',crowd:'no',act:'IV',chamber:'convention',layout:'hemi',rule:'roll',gallery:8,galleryGroups:{plain:1,gironde:0.25},firm:{mountain:1},influence:2,reach:8,lobbyFail:0.5,
+  date:'Paris · January 15, 1793',title:'Question 2: Appeal to the People?',
+  intro:'Should the Convention’s verdict be sent to the people of France to approve? Your friends from Bordeaux say yes: let the whole nation decide, not just Paris.',
+  motion:{b:48,mountain:40}},
+ death:{id:'death',kind:'vote',crowd:'yes',act:'IV',chamber:'convention',layout:'hemi',rule:'roll',gallery:8,galleryGroups:{plain:1,gironde:0.25},firm:{mountain:1},influence:2,reach:8,lobbyFail:0.5,chart:'Jan ’93',
+  date:'Paris · January 16–17, 1793',title:'Question 3: The Penalty',
+  intro:'What punishment for Louis Capet? The motion on the floor is death.',
+  motion:{b:84}},
+ reprieve:{id:'reprieve',kind:'vote',crowd:'no',act:'IV',chamber:'convention',layout:'hemi',rule:'roll',gallery:8,galleryGroups:{plain:1,gironde:0.25},firm:{mountain:1},influence:2,reach:8,lobbyFail:0.5,
+  date:'Paris · January 19–20, 1793',title:'Question 4: A Reprieve?',
+  intro:'Should the execution be put off?',
+  motion:{b:50,mountain:40}},
+ marat:{id:'marat',kind:'vote',crowd:'no',act:'V',chamber:'convention',layout:'hemi',rule:'roll',gallery:6,galleryGroups:{plain:1,gironde:0.25},firm:{mountain:1},influence:2,reach:8,lobbyFail:0.5,chart:'Apr ’93',absLabel:'Away or not voting',
+  date:'Paris · April 13, 1793',title:'Put Marat on Trial?',
+  intro:'Marat’s club has called on Paris to rise up against “traitors” in the Convention — meaning your friends. Your friend Guadet moves to send Marat before the Revolutionary Tribunal.',
+  motion:{b:46,plain:52,mountain:30},
+  absent:function(d){var h=hashId(d.id);return (d.g==='mountain'&&h<60)||(d.g==='plain'&&h<40);}},
+ arrest:{id:'arrest',kind:'vote',crowd:'yes',act:'V',final:true,chamber:'convention',layout:'hemi',rule:'roll',gallery:40,galleryGroups:{plain:1},firm:{mountain:1},influence:3,reach:8,lobbyFail:1,allowAbstain:true,defaultVote:'no',chart:'Jun ’93',absLabel:'Not voting',
+  date:'Paris · June 2, 1793',title:'Decree of Arrest',
+  intro:'Motion: the deputies named on the list are placed under arrest in their homes. There will be no amendments. The galleries are full, and the doors are guarded.',
+  motion:{b:96,mountain:86},
+  notVoting:function(d){return d.g==='gironde'&&!d.protest;}}
+};
+
+return {BLOCS:BLOCS,blocOf:blocOf,estimate:estimate,mulberry32:mulberry32,val:val,byP:byP,hashId:hashId,makeEstates:makeEstates,makeConstituent:makeConstituent,makeConvention:makeConvention,SEATS:SEATS,layoutOrders:layoutOrders,layoutHemi:layoutHemi,bounds:bounds,voteOf:voteOf,tally:tally,bands:bands,genericBand:genericBand,span:span,center:center,swing:swing,lobbyEffect:lobbyEffect,isAbsent:isAbsent,SESS:SESS};
+})();
+</script>
+
+<script id="ui">
+(function(){
+"use strict";
+var L=WYS,SESS=L.SESS;
+var FAST=/[?&]fast\b/.test(location.search);
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function pickR(a){return a[Math.floor(Math.random()*a.length)];}
+function T(ms){return FAST?1:ms;}
+
+var ACTS={I:'By Estate',II:'By Head',III:'Where You Sit',IV:'Out Loud',V:'The List'};
+var SEATTXT={
+ none:{label:'Far left',motto:'No veto at all.',why:'“The nation makes the law. A king who can block it stands above the nation.”'},
+ susp:{label:'Left',motto:'A veto that can only delay.',why:'“The King may slow a law down. He may not kill it.”'},
+ abs:{label:'Right',motto:'An absolute veto.',why:'“Without a strong King, an assembly can become a tyrant too.”'}
+};
+var HOWTO='You won’t know the count until the roll is called. Each colored group of dots is a bloc. Meet its captain to hear how many are with you, and what would bring more of them over. Meetings are limited, and a captain’s count goes stale the moment you change the bill. Captains can be wrong, and some will tell you what you want to hear. Spend influence to press a captain for a vote or two. When you think you have enough, call the vote. Your own seat has a <b class="cg">gold ring</b>. The bar under the hall shows what the hall will really pass, but only after the vote.';
+var QUIPS={
+ ok:['He nods. You have his vote.','“Fine. But you owe me.”','After a long talk in the corridor, he comes around.','He shrugs. “Why not?”','“For you, this once.”'],
+ roll:['“Not in front of the galleries, citizen.”','He glances up at the galleries and shakes his head.','“They print every vote in the papers. I can’t.”','“Ask me after the vote.”'],
+ final:['He looks up at the galleries and says nothing.','“I have a family, citizen.”','He pretends not to hear you.','“If I vote no, I’m next.”','He gets up and moves to another bench.','“I’m not voting. Don’t ask me again.”','He won’t meet your eyes.','“Look at the doors. Then ask me again.”']
+};
+
+var W={},S=fresh(),R=null,VIEW={deps:null,layout:null,votes:null,preview:false,ctx:null};
+var HUD={act:'I',date:'',rule:''};
+function fresh(){return {step:0,name:'',seat:null,ledger:[],passed:0,hist:[],departed:0,susp:null,goals:null,aug4:null};}
+function buildWorld(){W.estates=L.makeEstates(1789);W.constituent=L.makeConstituent(W.estates);W.convention=L.makeConvention(1792,W.constituent);
+  ['estates','constituent','convention'].forEach(function(ch){var cols={};L.BLOCS[ch].forEach(function(b){cols[b.k]=b.c;});W[ch].forEach(function(d){d.bloc=L.blocOf(d,ch);d.bc=cols[d.bloc]||'#cfc5ae';});});}
+function meOf(deps){for(var i=0;i<deps.length;i++)if(deps[i].me)return deps[i];return null;}
+function setSeat(k){S.seat=k;var p=L.SEATS[k].p;meOf(W.constituent).p=p;meOf(W.convention).p=p;}
+function departTo(total){var gone=W.constituent.filter(function(d){return d.gone;}).length;var list=W.constituent.filter(function(d){return !d.me&&!d.gone;}).sort(L.byP);for(var i=0;gone<total&&i<list.length;i++){list[i].gone=true;list[i].present=false;gone++;}S.departed=total;}
+function restoreWorld(){buildWorld();if(S.seat)setSeat(S.seat);if(S.departed)departTo(S.departed);}
+
+var SAVEKEY='where-you-sat-v1';
+function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify(S));}catch(e){}}
+function loadSave(){try{var s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');return (s&&typeof s.step==='number'&&s.step>0&&s.ledger)?s:null;}catch(e){return null;}}
+function clearSave(){try{localStorage.removeItem(SAVEKEY);}catch(e){}}
+
+/* ---------- steps ---------- */
+var STEPS=[
+ {t:'title'},
+ {t:'cards',act:'I',jump:'I',cards:[
+  {act:true,kicker:'Act I',title:'By Estate',body:'Versailles, spring 1789'},
+  {kicker:'Versailles · May 1789',title:'France is broke.',body:'The King’s government spends about half of its money just paying interest on old loans. The bankers don’t want to lend much more. Someone is going to have to pay more taxes.'},
+  {kicker:'The Estates-General',title:'Three Estates',body:'For the first time since 1614, the King has called the Estates-General. The First Estate is the clergy. The Second Estate is the nobility. The Third Estate is everyone else — about 98 of every 100 people in France.'},
+  {kicker:'You',title:'Deputy for Bordeaux',body:'You are a lawyer from Bordeaux, elected to speak for the Third Estate. The King’s finance minister, Jacques Necker, is a reformer. He needs the Estates to approve a budget.'},
+  {kicker:'How votes are counted',title:'By Estate',body:'Each Estate votes on its own. Each Estate’s majority counts as one vote. Two Estates out of three wins. The Third Estate has as many deputies as the other two put together — but it still counts as one vote.'},
+  {kicker:'How to play',title:'Build the bill. Count the votes.',body:HOWTO}
+ ]},
+ {t:'session',id:'budget'},
+ {t:'cards',cards:[{kicker:'Count it up',title:'How unfair is this?',html:'<div class="fair">'+[['The people of France',[0.5,1.5,98]],['Votes, counted by Estate',[33.3,33.3,33.4]],['Votes, counted by head',[25,25,50]]].map(function(r){return '<div class="frow"><div class="flab">'+r[0]+'</div><div class="fbar">'+r[1].map(function(v,i){return '<i class="f'+i+'" style="width:'+v+'%">'+(v>=8?Math.round(v)+'%':'')+'</i>';}).join('')+'</div></div>';}).join('')+'<div class="fkey"><span><i class="f0"></i>Clergy</span><span><i class="f1"></i>Nobles</span><span><i class="f2"></i>Third Estate</span></div></div><p>Clergy and nobles together are about 2 out of every 100 people in France. Counted by Estate, they control two votes out of three. Counted by head, they would still have half the seats.</p><p><b>Voting by head is less unfair. It is not fair.</b> It is still the thing you are fighting for next.</p>'}]},
+ {t:'session',id:'byhead'},
+ {t:'session',id:'june17'},
+ {t:'court'},
+ {t:'cards',act:'II',jump:'II',rule:'By head',cards:[
+  {act:true,kicker:'Act II',title:'By Head',body:'Summer 1789'},
+  {kicker:'June 27, 1789',title:'The King gives in.',body:'He orders the clergy and the nobles to sit with the National Assembly. From now on, every deputy’s vote counts the same.'},
+  {kicker:'July 11–14, 1789',title:'Necker is out. The Bastille falls.',body:'The King fires Necker and moves troops toward Paris. Paris explodes. On July 14, crowds storm the Bastille, a royal fortress and prison. The King backs down and calls Necker back.'},
+  {kicker:'Late July 1789',title:'The Great Fear',body:'In the countryside, rumors spread that nobles are hiring bandits to attack the peasants. The peasants attack the lords’ manor houses instead, and burn the papers that record what each family owes its lord.'},
+  {kicker:'Before tonight',title:'What a peasant owes',html:'<p>Most French people are peasants who farm. Here is roughly where a peasant family’s harvest goes:</p><div class="fair"><div class="fbar">'+[['The lord',12,'f1'],['The Church',8,'f0'],['The King',20,'f2'],['Seed',20,'f3'],['Left for the family',40,'f4']].map(function(x){return '<i class="'+x[2]+'" style="width:'+x[1]+'%">'+(x[1]>=12?x[1]+'%':'')+'</i>';}).join('')+'</div><div class="fkey"><span><i class="f1"></i>The lord</span><span><i class="f0"></i>The Church</span><span><i class="f2"></i>The King’s taxes</span><span><i class="f3"></i>Seed for next year</span><span><i class="f4"></i>Left for the family</span></div><p class="hint">A rough picture. It varied a lot from village to village.</p></div><p><b>The lord</b> is usually a noble. Even when peasants own their fields, they still owe him. These payments are called <b>feudal dues</b>: a share of the crop, cash fees, days of unpaid work on his land.</p><p>The lord has <b>special rights</b> too. Only he may hunt, even when deer eat the crops. In many villages he runs the court, so if you argue with him, he is also your judge.</p><p><b>The tithe</b> is the Church’s share: about a tenth of every harvest.</p><p>Tonight all of it is up for a vote. Every one of these is money or power that someone has, and someone else pays for.</p>'},
+  {kicker:'August 4, 1789 · 8 p.m.',title:'A frightened Assembly',body:'The deputies have to calm the countryside. That evening, a young noble named Noailles stands up with an idea: give the peasants what they want — before they take it.'},
+  {kicker:'August 4, 1789',title:'Your list',body:'You walk in with three things you want tonight. They are the right size for the Assembly you have known since May, where the nobles wouldn’t even agree to pay taxes. You are about to find out that it is not that Assembly anymore.'}
+ ]},
+ {t:'session',id:'aug4'},
+ {t:'cards',act:'III',jump:'III',cards:[
+  {act:true,kicker:'Act III',title:'Where You Sit',body:'1789–1791'},
+  {kicker:'Versailles · September 1789',title:'Left and right',body:'The Assembly is writing a constitution. The big fight now: should the King be able to veto the laws it passes? Deputies who want a strong King have started sitting together on the right side of the hall. Those who don’t sit on the left. That is where “left” and “right” in politics come from.'}
+ ]},
+ {t:'seat'},
+ {t:'session',id:'veto'},
+ {t:'cards',cards:[{kicker:'October 1789',title:'To Paris',body:'Thousands of Paris women march to Versailles and bring the royal family back to Paris. The Assembly follows. Some deputies on the right resign and go home.'}]},
+ {t:'depart',total:6,msg:'Six seats on the right are empty.'},
+ {t:'session',id:'church'},
+ {t:'cards',cards:[
+  {kicker:'1790',title:'An oath for priests',body:'The Assembly turns priests into elected officials paid by the state. Every priest must swear an oath to the constitution. About half refuse. Many Catholics turn against the Revolution.'},
+  {kicker:'May 1791',title:'You’re out.',body:'On a motion by Robespierre, the Assembly bars all of its own members from the next assembly. When this one ends, you go home.'},
+  {kicker:'June 1791',title:'The King runs.',body:'Disguised as a servant, the King slips out of Paris with his family. He is recognized and stopped at Varennes, near the border, and brought back under guard.'}
+ ]},
+ {t:'depart',total:10,msg:'More deputies from the right have left France.'},
+ {t:'session',id:'varennes'},
+ {t:'cards',act:'IV',jump:'IV',cards:[
+  {act:true,kicker:'Act IV',title:'Out Loud',body:'1791–1793'},
+  {kicker:'October 1791',title:'A new assembly',body:'A new Legislative Assembly meets in the same hall in Paris. None of its members sat in the old one. Your friends from the Bordeaux bar — Vergniaud, Guadet and Gensonné — are deputies now. They sit on the left.'},
+  {kicker:'April 1792',title:'War',body:'Led by Brissot and your friends, the Assembly declares war on Austria.'},
+  {kicker:'August 10, 1792',title:'The fall of the King',body:'Armed crowds storm the Tuileries palace. Hundreds are killed. The Assembly suspends the King.'},
+  {kicker:'September 1792',title:'The prisons',body:'Afraid of traitors behind the lines, mobs break into the Paris prisons and kill more than a thousand prisoners.'},
+  {kicker:'September 1792',title:'You’re back.',body:'France elects a new National Convention. You are elected deputy for the Gironde. One of the Convention’s first acts: it abolishes the monarchy. France is a republic.'}
+ ]},
+ {t:'drift'},
+ {t:'cards',cards:[{kicker:'December 1792 – January 1793',title:'The trial of Louis Capet',body:'The former King — now just “Citizen Louis Capet” — is tried by the Convention for treason. There will be four votes, all by roll call.'}]},
+ {t:'session',id:'guilt'},
+ {t:'session',id:'appeal'},
+ {t:'session',id:'death'},
+ {t:'session',id:'reprieve'},
+ {t:'cards',act:'V',jump:'V',cards:[
+  {act:true,kicker:'Act V',title:'The List',body:'Spring 1793',susp:8},
+  {kicker:'Spring 1793',title:'Everything goes wrong',body:'France is at war with Austria, Prussia, Britain, the Dutch Republic and Spain. In the west, the Vendée rises in revolt. Bread is expensive, and paper money is losing its value.',susp:15},
+  {kicker:'April 1793',title:'A traitor general',body:'General Dumouriez, a friend of your faction, goes over to the Austrians. In the Jacobin club, your friends are called traitors too.',susp:25}
+ ]},
+ {t:'session',id:'marat'},
+ {t:'cards',cards:[
+  {kicker:'April 15, 1793',title:'A petition',body:'Most of the sections of Paris sign a petition demanding that 22 Girondin deputies be thrown out of the Convention. Your name is not on it. Yet.',susp:40},
+  {kicker:'April 24, 1793',title:'Marat comes back',body:'The Revolutionary Tribunal finds Marat not guilty. A cheering crowd crowns him with laurel and carries him back into the Convention on its shoulders.',susp:55},
+  {kicker:'May 1793',title:'The Twelve',body:'Your friends set up a Commission of Twelve to investigate the Paris Commune. It arrests the radical journalist Hébert. Paris explodes.',susp:70},
+  {kicker:'May 31, 1793',title:'The alarm bells',body:'The alarm bells ring across Paris. The sections march on the Convention.',susp:84},
+  {kicker:'June 2, 1793',title:'The hall is surrounded.',body:'About 80,000 armed National Guards surround the Tuileries palace, where the Convention now meets. Cannon are aimed at the building.',susp:92},
+  {kicker:'June 2, 1793',title:'No way out',body:'The deputies try to walk out together, led by their president. At the gate, the Guard’s commander, Hanriot, refuses to let them pass. They go back inside.',susp:96}
+ ]},
+ {t:'charges'},
+ {t:'list'},
+ {t:'session',id:'arrest'},
+ {t:'ending'}
+];
+
+/* ---------- flow ---------- */
+function go(i){
+  S.step=i;var st=STEPS[i];if(!st)return;
+  if(st.t!=='title')save();
+  if(st.t!=='session'){R=null;$('actionbar').hidden=true;}
+  if(st.act)HUD.act=st.act;
+  if(st.rule)HUD.rule=st.rule;
+  run(st);
+}
+function next(){go(S.step+1);}
+function run(st){
+  switch(st.t){
+   case 'title':showTitle();break;
+   case 'cards':ensureView();showApp();hud();showCards(st.cards,next);break;
+   case 'session':startSession(st.id);break;
+   case 'oath':ensureView();showApp();showOath(next);break;
+   case 'court':doCourt();break;
+   case 'seat':ensureView();showApp();showSeat();break;
+   case 'depart':doDepart(st.total,st.msg);break;
+   case 'drift':doDrift();break;
+   case 'charges':ensureView();showApp();showCharges();break;
+   case 'list':ensureView();showApp();showList();break;
+   case 'ending':showEnding();break;
+  }
+}
+function ensureView(){
+  if(VIEW.deps)return;
+  var a=HUD.act;
+  if(a==='IV'||a==='V')setView(W.convention,'hemi');
+  else if(a==='III')setView(S.seat?W.constituent:W.estates,S.seat?'hemi':'mixed');
+  else if(a==='II')setView(W.estates,'mixed');
+  else setView(W.estates,'orders');
+  renderHall();renderWbar();panelCaption('');
+}
+function setView(deps,layout){VIEW={deps:deps,layout:layout,votes:null,preview:false,ctx:{rule:layout==='orders'?'orders':'head'}};}
+function showApp(){$('app').hidden=false;$('overlay').classList.remove('titlemode');measureHud();}
+function panelCaption(t){$('panel').innerHTML=t?'<div class="caption"><div class="kicker">'+esc(t)+'</div></div>':'';}
+
+/* ---------- cards ---------- */
+function openCard(html,cls){$('toast').hidden=true;var c=$('card');c.className='card'+(cls?' '+cls:'');c.innerHTML=html;$('overlay').hidden=false;c.scrollTop=0;setTimeout(function(){var b=c.querySelector('[data-go]');if(b){try{b.focus({preventScroll:true});}catch(e){}}},40);}
+function closeCard(){$('overlay').hidden=true;}
+function showCards(list,done){
+  var i=0;
+  function render(){
+    var c=list[i];
+    if(c.susp!=null){S.susp=c.susp;hud();}
+    var h='';
+    if(c.act)h+='<div class="actcard"><div class="kicker">'+esc(c.kicker)+'</div><h1>'+esc(c.title)+'</h1>'+(c.body?'<p class="actsub">'+esc(c.body)+'</p>':'')+'</div>';
+    else{if(c.kicker)h+='<div class="kicker">'+esc(c.kicker)+'</div>';if(c.title)h+='<h2>'+esc(c.title)+'</h2>';if(c.body)h+='<p>'+c.body+'</p>';if(c.html)h+=c.html;}
+    h+='<div class="cardnav"><span class="pg">'+(list.length>1?(i+1)+' / '+list.length:'')+'</span><button type="button" class="btn primary" data-go>'+esc(c.btn||'Continue')+'</button></div>';
+    openCard(h,c.act?'act':'');
+    $('card').querySelector('[data-go]').onclick=function(){i++;if(i<list.length)render();else{closeCard();if(done)done();}};
+  }
+  if(!list||!list.length){if(done)done();return;}
+  render();
+}
+
+/* ---------- HUD ---------- */
+function pips(n,max){var s='';for(var i=0;i<max;i++)s+=i<n?'●':'○';return s;}
+function ruleText(def){if(def.rule==='orders')return 'by Estate, 2 of 3';if(def.id==='june17')return 'by head, those present';if(def.rule==='roll')return def.final?'roll call, under guard':'roll call';return 'by head';}
+function hud(){
+  $('hudAct').textContent='Act '+HUD.act+' · '+ACTS[HUD.act];
+  $('hudDate').textContent=HUD.date||'';
+  var h='';
+  if(HUD.rule)h+='<span class="chip">Counting: <b>'+esc(HUD.rule)+'</b></span>';
+  if(R&&R.def.gallery)h+='<span class="chip">Galleries: <b>'+(R.def.gallery>=40?'armed':'roaring')+'</b></span>';else if(R&&R.def.crowd==='cheer')h+='<span class="chip">Galleries: <b>cheering</b></span>';
+  if(R&&R.def.influence)h+='<span class="chip">Influence <span class="pips">'+pips(R.inf,R.def.influence)+'</span></span>';
+  h+=S.susp==null?'<span class="chip">Passed <b>'+S.passed+'</b></span>':'<span class="chip">Suspicion<span class="susbar"><i style="width:'+S.susp+'%"></i></span></span>';
+  $('chips').innerHTML=h;
+  measureHud();
+}
+function measureHud(){var hh=$('hud').offsetHeight;if(hh)document.documentElement.style.setProperty('--hudh',hh+'px');}
+window.addEventListener('resize',function(){measureHud();});
+
+/* ---------- sessions ---------- */
+var FOG={budget:{meetings:5,noise:.10},byhead:{meetings:4,noise:.10},aug4:{noise:.14},veto:{meetings:2,noise:.10},church:{meetings:4,noise:.12},varennes:{meetings:3,noise:.14},
+ appeal:{meetings:3,noise:.22,bias:{plainL:.28,plainU:.2}},death:{meetings:3,noise:.22,bias:{plainL:.22,plainU:.15}},reprieve:{meetings:2,noise:.22,bias:{plainL:.28,plainU:.2}},marat:{meetings:3,noise:.25,bias:{plainL:.3,plainU:.22}},arrest:{meetings:3,refuse:true}};
+function startSession(id){
+  var def=SESS[id],deps=W[def.chamber];
+  var ctx={rule:def.rule==='orders'?'orders':'head',gallery:def.gallery||0,galleryGroups:def.galleryGroups||null,adj:def.adj||null,fear:def.fear||null,momentum:0,lobby:{},absent:def.absent||null,notVoting:def.notVoting||null,firm:def.firm||null,myVote:'yes'};
+  R={id:id,def:def,deps:deps,ctx:ctx,sel:[],inf:def.influence||0,reach:def.reach||8,busy:false,rolling:false,cas:null,res:null,_swing:[],fog:FOG[id]||{},est:{},revealed:false,meetN:0};R.meet=R.fog.meetings||0;
+  if(def.kind==='vote')ctx.myVote=def.lockVote?(def.myVote||'yes'):def.myVoteFromSeat?(S.seat==='susp'?'yes':'no'):(def.defaultVote||null);
+  if(def.kind==='cascade')R.cas={time:def.start,mom:0,done:{},failed:{},cur:null,lob:{}};
+  if(def.kind==='night'){R.night={i:0,mom:0,time:def.seq[0].time,passed:0,votes:{},picks:{},said:null,pick:null,goals:{},moods:{},bq:[],bi:0,sq:null,si:0,ghost:null,pile:[],mine:{},press:0};ctx.myVote=null;}
+  HUD.act=def.act;HUD.date=def.date;HUD.rule=ruleText(def);
+  showApp();render();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function curMotion(){if(!R||!R.cas||!R.cas.cur)return null;var ms=R.def.motions;for(var i=0;i<ms.length;i++)if(ms[i].id===R.cas.cur)return ms[i];return null;}
+function Rf(){
+  var def=R.def;
+  if(def.kind==='build'){var cl=def.clauses.filter(function(c){return R.sel.indexOf(c.id)>=0;});return function(d){var x=L.val(def.base,d.g);for(var i=0;i<cl.length;i++)x+=L.val(cl[i].r,d.g);return x;};}
+  if(def.kind==='cascade'){var m=curMotion();return function(d){return m?L.val(m.r,d.g):0;};}
+  if(def.kind==='night'){var nm=nightMotion();return function(d){return nm?L.val(nm.r,d.g):0;};}
+  return function(d){return L.val(def.motion,d.g);};
+}
+function baseR(){
+  var def=R.def;
+  if(def.kind==='build'){var x=(def.base&&def.base.b)||0;def.clauses.forEach(function(c){if(R.sel.indexOf(c.id)>=0)x+=(c.r.b||0);});return x;}
+  if(def.kind==='cascade'){var m=curMotion();return m?m.r.b:null;}
+  if(def.kind==='night'){var nm2=nightMotion();return nm2?nm2.r.b:null;}
+  return def.motion.b;
+}
+function noBill(){if(!R)return true;return (R.def.kind==='night'&&!nightMotion())||(R.def.kind==='cascade'&&!R.cas.cur)||(R.def.exclusive&&R.sel.length===0)||(R.def.requireClause&&R.sel.indexOf(R.def.requireClause)<0);}
+function render(){
+  if(!R)return;
+  var nb=noBill(),res=nb?null:L.tally(R.deps,Rf(),R.ctx);
+  R.res=res;
+  if(!R.revealed&&!R.rolling)$('vbar').hidden=true;
+  var votes={};
+  R.deps.forEach(function(d){if(d.gone){votes[d.id]='gone';return;}if(R.revealed&&res){votes[d.id]=res.votes[d.id];return;}if(d.me){votes[d.id]=R.ctx.myVote||'pend';return;}if(L.isAbsent(d,R.ctx)){votes[d.id]='abs';return;}votes[d.id]='u';});
+  if(!R.revealed&&!nb)applyEstimates(votes);
+  VIEW={deps:R.deps,layout:R.def.layout,votes:votes,preview:false,ctx:R.ctx};
+  renderHall();renderWbar();renderPanel();renderAction();hud();
+}
+function blocsHere(){return L.BLOCS[R.def.chamber].filter(function(b){return R.deps.some(function(d){return d.bloc===b.k&&!d.gone;});});}
+function blocDef(k){var a=L.BLOCS[R.def.chamber];for(var i=0;i<a.length;i++)if(a[i].k===k)return a[i];return null;}
+function desiredSide(){return R.def.kind==='vote'&&R.ctx.myVote==='no'?'no':'yes';}
+function billSig(){var d=R.def;if(d.kind==='build')return R.sel.slice().sort().join(',');if(d.kind==='cascade')return (R.cas.cur||'')+'|'+R.cas.mom;return 'v|'+desiredSide();}
+function isFresh(e){return !!e&&e.sig===billSig();}
+function isFirm(k){var d=R.deps.filter(function(x){return x.bloc===k;})[0];return !!(d&&R.ctx.firm&&R.ctx.firm[d.g]);}
+function presentIn(k){return R.deps.filter(function(d){return d.bloc===k&&!d.gone&&!L.isAbsent(d,R.ctx);});}
+function applyEstimates(votes){
+  var des=desiredSide();
+  blocsHere().forEach(function(b){var e=R.est[b.k];if(!isFresh(e)||e.refuse)return;var mem=presentIn(b.k).sort(function(a,c){return a.id-c.id;});var mid=Math.round((e.lo+e.hi)/2);mem.forEach(function(d,i){votes[d.id]=((i<mid)===(des==='yes'))?'ey':'en';});});
+}
+function rfFor(sel){var def=R.def,cl=def.clauses.filter(function(c){return sel.indexOf(c.id)>=0;});return function(d){var x=L.val(def.base,d.g);for(var i=0;i<cl.length;i++)x+=L.val(cl[i].r,d.g);return x;};}
+function withCount(k,rf){var n=0;presentIn(k).forEach(function(d){var b=L.bounds(d,R.ctx),x=rf(d);if(x>=b[0]&&x<=b[1])n++;});return n;}
+function computeAsk(k){
+  var def=R.def;if(def.kind!=='build')return null;
+  var base=withCount(k,rfFor(R.sel)),best=null,n=presentIn(k).length;
+  def.clauses.forEach(function(c){if(c.id===def.requireClause)return;var sel=R.sel.slice(),i=sel.indexOf(c.id);if(def.exclusive){if(i>=0)return;sel=[c.id];}else if(i>=0)sel.splice(i,1);else sel.push(c.id);var dlt=withCount(k,rfFor(sel))-base;if(dlt>0&&(!best||dlt>best.d))best={c:c,add:i<0,d:dlt};});
+  if(!best||best.d<Math.max(1,Math.round(n*0.15)))return null;
+  var nm='“'+best.c.name.replace(/\.$/,'')+'”';
+  return def.exclusive?'Switch to '+nm+' and I can bring you more.':(best.add?'Add '+nm+' and I can bring you more.':'Drop '+nm+' and I can bring you more.');
+}
+var REFUSE=['“I can’t tell you anything. Not today.”','“Don’t ask me that with the doors guarded.”','He looks at the galleries and says nothing.','“Every man votes for himself today, citizen.”'];
+function captainLine(e,k){
+  if(isFirm(k))return pickR(['“Don’t waste your breath, citizen.”','“You know where we stand.”']);
+  var f=e.n?((e.lo+e.hi)/2)/e.n:0;
+  var t=f>=.8?'“You have us.”':f>=.55?'“Most of us, I think.”':f>=.35?'“We’re split.”':f>=.15?'“Not many of us.”':'“Not on this. Not as it stands.”';
+  if(R.def.rule==='roll')t+=' '+pickR(['“That’s what they tell me.”','“So they say.”','“If they mean what they tell me.”']);
+  return t;
+}
+function meet(k){
+  var def=R.def;
+  if(def.kind==='cascade'){if(!R.cas.cur)return;R.cas.time+=15;}else{if(R.meet<=0)return;R.meet--;}
+  var e;
+  if(R.fog.refuse)e={refuse:true,line:pickR(REFUSE)};
+  else{R.meetN++;e=L.estimate(R.deps,Rf(),R.ctx,k,desiredSide(),isFirm(k)?{noise:0}:R.fog,R.id+'|'+k+'|'+billSig()+'|'+R.meetN);e.line=captainLine(e,k);e.ask=isFirm(k)?null:computeAsk(k);}
+  e.sig=billSig();R.est[k]=e;render();
+  if(def.kind==='cascade'&&R.cas.time>=def.end){R.busy=true;$('primary').disabled=true;toast('The clock strikes two. The session is over.');setTimeout(cascadeEnd,T(1200));}
+}
+function press(k){
+  var def=R.def,e=R.est[k],b=blocDef(k);if(R.inf<=0||!isFresh(e))return;
+  var cands=L.swing(R.deps.filter(function(d){return d.bloc===k;}),Rf(),R.ctx,desiredSide(),R.reach,2,null);
+  if(!def.final&&!cands.length){toast(b.cap+': “Nobody in my bloc will move on this as it stands.”');return;}
+  R.inf--;
+  var fp=def.lobbyFail||0,fail=fp>=1||(fp>0&&Math.random()<fp);
+  if(fail){e.pressed='fail';toast(pickR(def.final?QUIPS.final:QUIPS.roll));}
+  else{cands.forEach(function(it){R.ctx.lobby[it.d.id]=L.lobbyEffect(it,R.reach);});e.lo=Math.min(e.n,e.lo+cands.length);e.hi=Math.min(e.n,e.hi+cands.length);toast(b.cap+': '+(cands.length>1?'“I can bring you two more.”':'“One more. That’s all I’ve got.”'));}
+  render();
+}
+function has(id){return R.sel.indexOf(id)>=0;}
+function fixSum(){var f=0;R.def.clauses.forEach(function(c){if(R.sel.indexOf(c.id)>=0)f+=(c.fix||0);});return f;}
+function selNames(){var def=R.def;return R.sel.map(function(id){for(var i=0;i<def.clauses.length;i++)if(def.clauses[i].id===id)return def.clauses[i].name.replace(/\.$/,'');return id;}).join('; ');}
+
+/* ---------- hall ---------- */
+var dotEls={};
+function inCourt(d){return d.order==='third'||(d.g==='priest'&&d.p>34);}
+function layoutCourt(deps){
+  var mem=deps.filter(inCourt).sort(function(a,b){return (b.p-a.p)||(a.id-b.id);}),oth=deps.filter(function(d){return !inCourt(d);}),cols=11,rows=Math.ceil(mem.length/cols),map={};
+  mem.forEach(function(d,i){var c=i%cols,r=Math.floor(i/cols);map[d.key]={x:35+(c+0.5)*(60/cols),y:26+(r+0.5)*(64/rows)};});
+  oth.forEach(function(d,i){map[d.key]={x:-14-(i%6)*3,y:30+(i%8)*8};});
+  return {map:map,aspect:52,dot:Math.min(60/cols,64*0.52/rows)*0.72,labels:[]};
+}
+function layoutFor(deps,layout){if(layout==='court')return layoutCourt(deps);if(layout==='orders')return L.layoutOrders(deps);return L.layoutHemi(deps,layout==='mixed'?'mixed':'sorted',84);}
+function setDot(e,d,v,prev){
+  e.className='dot v-'+(v||'pend')+(d.me?' me':'');
+  if(v==='u')e.style.setProperty('--bc',d.bc||'#cfc5ae');
+}
+function renderHall(){
+  var deps=VIEW.deps;if(!deps)return;
+  var lay=layoutFor(deps,VIEW.layout),hall=$('hall');hall.classList.toggle('court',VIEW.layout==='court');$('wbar').style.display=VIEW.layout==='court'?'none':'';
+  hall.style.paddingTop=lay.aspect+'%';hall.style.setProperty('--dw',lay.dot+'%');
+  var seen={};
+  deps.forEach(function(d){
+    var k=d.key;seen[k]=1;var e=dotEls[k];
+    if(!e){e=document.createElement('div');e.className='dot';hall.appendChild(e);dotEls[k]=e;e.addEventListener('click',onDot);}
+    var p=lay.map[k];if(p){e.style.left=p.x+'%';e.style.top=p.y+'%';}
+    e._d=d;
+    if(!(R&&R.rolling))setDot(e,d,d.gone?'gone':(VIEW.votes?VIEW.votes[d.id]:'pend'),VIEW.preview);
+  });
+  Object.keys(dotEls).forEach(function(k){if(!seen[k]){dotEls[k].remove();delete dotEls[k];}});
+  renderHallLabels(lay);renderLegend();
+}
+function renderLegend(){
+  var el=$('legend');if(!el)return;if(!VIEW.deps||VIEW.layout==='court'){el.innerHTML='';return;}
+  var v=VIEW.votes||{},abs=0,gone=0,est=0;VIEW.deps.forEach(function(d){var x=d.gone?'gone':v[d.id];if(x==='abs')abs++;else if(x==='gone')gone++;else if(x==='ey'||x==='en')est++;});
+  var h='';
+  if(est)h+='<span><i class="lg ey"></i>Captain’s guess</span>';
+  if(abs)h+='<span><i class="lg abs"></i>'+esc(R&&R.def.absLabel?R.def.absLabel:'Not voting')+' <b>'+abs+'</b></span>';
+  if(gone)h+='<span><i class="lg gone"></i>Empty seats <b>'+gone+'</b></span>';
+  el.innerHTML=h;
+}
+function renderHallLabels(lay){
+  var h='';
+  if(VIEW.layout==='orders'){
+    lay.labels.forEach(function(l){
+      var t='';var o=R&&R.revealed&&R.res&&R.res.orders?R.res.orders[l.o]:null;
+      if(o)t=' <span class="'+(o.pass?'ok':'bad')+'">'+o.yes+'–'+o.no+(o.pass?' ✓':' ✗')+'</span>';
+      else if(R&&R.def.absent){var any=VIEW.deps.some(function(d){return d.order===l.o&&!L.isAbsent(d,R.ctx);});if(!any)t=' <span class="muted">not in the room</span>';}
+      h+='<div class="hl" style="left:'+l.x+'%;top:1%">'+esc(l.t)+t+'</div>';
+    });
+  } else if(VIEW.layout==='court'){
+    h='';
+  } else if(VIEW.layout==='mixed'){
+    h='<div class="hl ctr">No sides yet: everyone sits together</div>';
+  } else {
+    h='<div class="hl lft">◀ Left</div><div class="hl rgt">Right ▶</div>';
+    if(R&&R.def.gallery)h+='<div class="hl gal">'+(R.def.gallery>=40?'The doors are guarded':'The galleries are watching')+'</div>';
+  }
+  $('hallLabels').innerHTML=h;
+}
+function onDot(ev){
+  ev.stopPropagation();var d=this._d;if(!d)return;
+  var title=d.me?'You':esc(d.label),sub='';
+  if(d.gone)sub='Empty seat: resigned or left France.';
+  else if(d.me)sub=S.name?'Citizen '+S.name:'';
+  else if(R&&R.revealed&&R.res&&!R.rolling){var v=R.res.votes[d.id];sub=v==='yes'?'Voted for.':v==='no'?'Voted against.':(R.def.absLabel||'Not voting')+'.';}
+  else if(R&&d.bloc){var b=blocDef(d.bloc);if(b)sub=b.name+'. Captain: '+b.cap+'.';}
+  showTip(this,title,sub);
+}
+function showTip(el,title,sub){
+  var t=$('tip');t.innerHTML='<b>'+title+'</b>'+(sub?esc(sub):'');t.hidden=false;
+  var r=el.getBoundingClientRect(),tw=t.offsetWidth,th=t.offsetHeight;
+  var x=Math.min(window.innerWidth-tw-8,Math.max(8,r.left+r.width/2-tw/2)),y=r.top-th-10;if(y<8)y=r.bottom+10;
+  t.style.left=x+'px';t.style.top=y+'px';
+  clearTimeout(showTip._t);showTip._t=setTimeout(function(){t.hidden=true;},2600);
+}
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.dot'))$('tip').hidden=true;});
+
+/* ---------- window bar ---------- */
+var WB={mode:null,els:null};
+function xp(v){return Math.max(0,Math.min(100,100-v));}
+function ensureWbar(mode){
+  if(WB.mode===mode)return;WB.mode=mode;
+  var tracks=mode==='orders'?[['clergy','Clergy'],['nobility','Nobility'],['third','Third']]:[['all','']];
+  var h='<div class="wplot'+(mode==='orders'?' multi':'')+'">';
+  tracks.forEach(function(t){h+='<div class="wrow"><span class="wlab">'+t[1]+'</span><div class="wtrack" data-k="'+t[0]+'"><div class="wghost"></div><div class="wband"></div><div class="wband"></div><div class="wband"></div>'+(mode==='orders'?'':'<div class="wtick"></div>')+'</div></div>';});
+  h+='<div class="wover"><div class="wbill"><span>bill</span></div><div class="wyou">★ you</div></div></div>';
+  h+='<div class="waxis'+(mode==='orders'?' multi':'')+'"><span>◀ more radical</span><span>more conservative ▶</span></div><div class="wlegend"></div>';
+  var wb=$('wbar');wb.innerHTML=h;
+  WB.els={tracks:{},bill:wb.querySelector('.wbill'),you:wb.querySelector('.wyou'),legend:wb.querySelector('.wlegend')};
+  tracks.forEach(function(t){var tr=wb.querySelector('.wtrack[data-k="'+t[0]+'"]');WB.els.tracks[t[0]]={bands:tr.querySelectorAll('.wband'),tick:tr.querySelector('.wtick'),ghost:tr.querySelector('.wghost')};});
+}
+function renderWbar(){
+  var deps=VIEW.deps;if(!deps)return;
+  var ctx=VIEW.ctx||{rule:'head'},mode=ctx.rule==='orders'?'orders':'single';
+  ensureWbar(mode);
+  var live=R&&VIEW.ctx===R.ctx&&R.res;
+  var bill=live?baseR():null,hide=live&&!R.revealed;
+  var bs=bill==null?L.genericBand(deps,ctx):L.bands(deps,Rf(),ctx,bill);
+  Object.keys(WB.els.tracks).forEach(function(k){
+    var ints=bs[k]||[],els=WB.els.tracks[k].bands;
+    for(var j=0;j<els.length;j++){var it=hide?null:ints[j];if(it){var l=Math.max(0,100-it[1]-0.5),r=Math.min(100,100-it[0]+0.5);els[j].style.left=l+'%';els[j].style.width=Math.max(0,r-l)+'%';els[j].classList.add('on');}else els[j].classList.remove('on');}
+    var tk=WB.els.tracks[k].tick;if(tk){var c=L.center(deps);if(c!=null)tk.style.left=xp(c)+'%';}
+    var gh=WB.els.tracks[k].ghost,gs=(R&&R.def.kind==='night'&&VIEW.ctx===R.ctx&&R.night.ghost&&!R.revealed)?R.night.ghost:null;
+    if(gh){if(gs){var gl=Math.max(0,100-gs[1]-0.5),gr=Math.min(100,100-gs[0]+0.5);gh.style.left=gl+'%';gh.style.width=Math.max(0,gr-gl)+'%';gh.style.display='block';}else gh.style.display='none';}
+  });
+  var b=WB.els.bill;
+  if(bill==null)b.style.display='none';
+  else{var bx=xp(bill);b.style.display='';b.style.left=bx+'%';b.className='wbill'+(bx>86?' edge-r':bx<14?' edge-l':'');b.firstChild.textContent=R.def.kind==='build'?'your bill':(R.def.kind==='night'&&nItem().t==='floor')?'your motion':'motion';}
+  var me=meOf(deps);if(me)WB.els.you.style.left=xp(me.p)+'%';
+  var ngh=R&&R.def.kind==='night'&&R.night.ghost&&!R.revealed&&VIEW.ctx===R.ctx;
+  WB.els.legend.textContent=ngh?'Dashed: the most the hall would pass at '+R.night.ghostAt+' — and it keeps moving. The real zone shows after the vote.':hide?'The shaded zone, what this hall will really pass, shows after the vote.':live&&R.revealed?'Shaded: what this hall would really have passed.':mode==='orders'?'Shaded: what each Estate would pass. You need two of the three.':(bill==null?'Shaded: what this hall would pass. The dark tick marks the center of the hall.':'Shaded: what this hall would pass right now. The dark tick marks the center of the hall.');
+}
+
+/* ---------- panel ---------- */
+function introOf(def){
+  var x='',tried=S.aug4&&S.aug4.picks&&S.aug4.picks.f2;
+  if(def.id==='church'&&hasGoal('churchland'))x=' <b>Your list from August 4 says: take the Church’s land.</b>'+(tried&&tried.id==='churchland'?' You asked for it that night, and it failed. It is November now.':'');
+  else if(def.id==='church'&&tried&&tried.id==='churchland')x=' <b>On August 4 you moved to take the Church’s land. It failed. It is November now.</b>';
+  else if(def.id==='veto'&&hasGoal('noveto'))x=' <b>Your list from August 4 says: no veto.</b>';
+  return def.intro+x;
+}
+function renderPanel(){
+  var def=R.def,h='<div class="kicker">'+esc(def.date)+'</div><h2>'+esc(def.title)+'</h2><p class="intro">'+introOf(def)+'</p>';
+  if(def.kind==='build')h+=panelBuild();else if(def.kind==='cascade')h+=panelCascade();else if(def.kind==='night')h+=panelNight();else h+=panelVote();
+  $('panel').innerHTML=h;
+}
+function panelBuild(){
+  var def=R.def,h='';
+  if(def.goal){var f=fixSum(),pct=Math.max(0,Math.min(100,f/def.goal.need*100)),met=f>=def.goal.need;h+='<div class="goal'+(met?' met':'')+'">'+esc(def.goal.label)+': <b>'+f+' of '+def.goal.need+'</b>'+(met?' ✓':'')+'<div class="gbar"><i style="width:'+pct+'%"></i></div></div>';}
+  h+='<div class="clauses">';
+  def.clauses.forEach(function(c){var on=R.sel.indexOf(c.id)>=0;h+='<button type="button" class="clause'+(def.exclusive?' radio':'')+(on?' on':'')+'" data-c="'+c.id+'" aria-pressed="'+on+'"><span class="box"></span><span class="ct"><b>'+esc(c.name)+'</b><small>'+esc(c.note)+'</small></span>'+(c.fix?'<span class="tag'+(c.fix<0?' neg':'')+'">'+(c.fix>0?'+':'−')+Math.abs(c.fix)+'</span>':'')+(c.tag?'<span class="tag '+(c.tagc||'')+'">'+esc(c.tag)+'</span>':'')+'</button>';});
+  h+='</div>';
+  if(def.requireClause&&!has(def.requireClause))return h+'<p class="hint">Check “Change to voting by head.” Without it there is nothing to vote on.</p>';
+  return h+captainsHtml();
+}
+function fmtClock(m){var hh=Math.floor(m/60)%24,mm=m%60;if(hh===0&&mm===0)return 'Midnight';var ap=hh>=12?'p.m.':'a.m.',h12=hh%12===0?12:hh%12;return h12+':'+(mm<10?'0':'')+mm+' '+ap;}
+function moodName(m){return m<4?'frightened':m<12?'hopeful':m<20?'excited':m<28?'giddy':'euphoric';}
+function panelCascade(){
+  var def=R.def,c=R.cas,h='';
+  h+='<div class="clockrow"><span class="clock">'+fmtClock(c.time)+'</span><div class="mood"><div class="lbl">Mood of the hall: '+moodName(c.mom)+'</div><div class="gbar"><i style="width:'+Math.min(100,c.mom/36*100)+'%"></i></div></div></div>';
+  h+='<div class="clauses">';
+  def.motions.forEach(function(m){var done=c.done[m.id],on=c.cur===m.id;h+='<button type="button" class="clause radio'+(on?' on':'')+(done?' done':'')+'" data-m="'+m.id+'"'+(done?' disabled':'')+'><span class="box"></span><span class="ct"><b>'+esc(m.name)+'</b><small>'+esc(m.note)+'</small></span>'+(done?'<span class="st">✓ passed</span>':c.failed[m.id]?'<span class="st f">failed once</span>':'')+'</button>';});
+  h+='</div>';
+  h+=c.cur?captainsHtml():'<p class="hint">Pick a motion to put to the floor.</p>';
+  return h;
+}
+function vw(v){return v==='yes'?'For':v==='no'?'Against':'Abstain';}
+function segBtn(k,t,v){return '<button type="button" class="'+({yes:'y',no:'n',abs:'a'})[k]+(v===k?' on':'')+'" data-v="'+k+'">'+t+'</button>';}
+function panelVote(){
+  var def=R.def,v=R.ctx.myVote,h='';
+  if(def.lockVote||def.myVoteFromSeat)h+='<div class="yourvote locked">Your vote: <b>'+vw(v)+'</b>'+(def.myVoteFromSeat?' — you vote with your seat.':'')+'</div>';
+  else h+='<div class="yourvote"><div class="lbl">Your vote</div><div class="seg">'+segBtn('yes','For',v)+segBtn('no','Against',v)+(def.allowAbstain?segBtn('abs','Abstain',v):'')+'</div></div>';
+  if(def.noLobbyNote)h+='<p class="hint">'+esc(def.noLobbyNote)+'</p>';
+  else if(v&&v!=='abs')h+=captainsHtml();else if(!v)h+='<p class="hint">Choose your vote. Then go count heads.</p>';
+  return h;
+}
+function prio(){if(R.ctx.rule!=='orders'||!R.res)return null;var o=R.res.orders;return function(d){return o[d.order].pass?1:0;};}
+function finalSwing(){return R.deps.filter(function(d){return d.g==='plain'&&!R.ctx.lobby[d.id];}).sort(L.byP).slice(0,4).map(function(d){return {d:d,gap:0,why:'final'};});}
+function whyText(it){if(it.why==='final')return 'might listen';if(it.why==='short')return R.def.rule==='roll'?'won’t be seen voting with you':'says it doesn’t go far enough';if(it.why==='far')return 'says it goes too far';return 'is wavering';}
+function rangeTxt(e){return (e.lo===e.hi?e.lo:e.lo+'–'+e.hi)+' of '+e.n+' with you'+(e.away?' · '+e.away+' away':'');}
+function captainsHtml(){
+  var def=R.def;if(R.fog.meetings==null&&def.kind!=='cascade')return '';
+  var h='<div class="reach"><div class="lbl"><span>Bloc captains</span><span>'+(def.kind==='cascade'?'15 min a meeting':'Meetings left <b>'+R.meet+'</b>')+(def.influence?' · <span class="pips" title="influence">'+pips(R.inf,def.influence)+'</span>':'')+'</span></div>';
+  blocsHere().forEach(function(b){
+    var e=R.est[b.k],fr=isFresh(e),n=presentIn(b.k).length,away=R.deps.filter(function(d){return d.bloc===b.k&&!d.gone;}).length-n;
+    var canMeet=def.kind==='cascade'?true:R.meet>0;
+    h+='<div class="cap"><div class="caph"><div><b><i class="bsw" style="background:'+b.c+'"></i>'+esc(b.name)+'</b><small>'+n+' seats'+(away?', '+away+' away':'')+' · '+esc(b.cap)+'</small></div><div class="capbtns"><button type="button" class="btn small" data-meet="'+b.k+'"'+(canMeet?'':' disabled')+'>'+(e?'Ask again':'Meet')+'</button>'+(fr&&(!e.refuse||def.final)&&def.influence&&!isFirm(b.k)?'<button type="button" class="btn small" data-press="'+b.k+'"'+(R.inf<=0?' disabled':'')+'>Press</button>':'')+'</div></div>';
+    if(e)h+='<div class="capsay'+(fr?'':' stale')+'">'+(e.refuse?esc(e.line):'<b>'+rangeTxt(e)+'.</b> '+esc(e.line))+(fr&&e.ask?'<div class="ask">'+esc(e.ask)+'</div>':'')+(fr?'':'<div class="stl">That was before your changes. Ask again.</div>')+'</div>';
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+function reachHtml(){
+  var def=R.def;if(!def.influence||!R.res)return '';
+  var desired=def.kind==='vote'?R.ctx.myVote:'yes';if(!desired||desired==='abs')return '';
+  var list=def.final?finalSwing():L.swing(R.deps,Rf(),R.ctx,desired,R.reach,4,prio());
+  R._swing=list;
+  var h='<div class="reach"><div class="lbl"><span>Within reach</span><span class="pips">'+pips(R.inf,def.influence)+'</span></div>';
+  if(!list.length)h+='<p class="hint">No one is close enough to win over.</p>';
+  list.forEach(function(it,i){h+='<div class="sw"><div><b>'+esc(it.d.label)+'</b><small>'+whyText(it)+'</small></div><button type="button" class="btn small" data-lob="'+i+'"'+(R.inf<=0?' disabled':'')+'>Lobby</button></div>';});
+  if(R.inf<=0)h+='<p class="hint">You’re out of influence for this vote.</p>';
+  return h+'</div>';
+}
+$('panel').addEventListener('click',function(ev){
+  if(!R||R.busy)return;
+  var t=ev.target.closest('[data-c],[data-m],[data-v],[data-meet],[data-press],[data-talk],[data-fo],[data-give]');if(!t||t.disabled)return;
+  if(t.hasAttribute('data-c'))toggleClause(t.getAttribute('data-c'));
+  else if(t.hasAttribute('data-m'))selectMotion(t.getAttribute('data-m'));
+  else if(t.hasAttribute('data-v')){var nv=t.getAttribute('data-v');if(crowdLean()&&nv!==R.ctx.myVote&&nv!=='abs')crowdBurst(crowdLikes(nv),crowdLikes(nv)?5:9);R.ctx.myVote=nv;render();}
+  else if(t.hasAttribute('data-fo'))pickFloor(t.getAttribute('data-fo'));
+  else if(t.hasAttribute('data-give'))giveMine(t.getAttribute('data-give'));
+  else if(t.hasAttribute('data-meet'))meet(t.getAttribute('data-meet'));
+  else if(t.hasAttribute('data-press'))press(t.getAttribute('data-press'));
+  else if(t.hasAttribute('data-talk')){R.night.said=t.getAttribute('data-talk');render();}
+});
+function toggleClause(id){R.revealed=false;var i=R.sel.indexOf(id);if(R.def.exclusive)R.sel=i>=0?[]:[id];else if(i>=0)R.sel.splice(i,1);else R.sel.push(id);render();}
+function selectMotion(id){var c=R.cas;if(c.done[id])return;R.revealed=false;c.cur=id;if(!c.lob[id])c.lob[id]={};R.ctx.lobby=c.lob[id];render();}
+function doLobby(i){
+  var it=R._swing&&R._swing[i];if(!it||R.inf<=0)return;
+  R.inf--;
+  var fp=R.def.lobbyFail||0,fail=fp>=1||(fp>0&&Math.random()<fp);
+  if(fail){R.ctx.lobby[it.d.id]={failed:true};toast(pickR(R.def.final?QUIPS.final:QUIPS.roll));}
+  else{R.ctx.lobby[it.d.id]=L.lobbyEffect(it,R.reach);toast(pickR(QUIPS.ok));}
+  render();
+}
+
+/* ---------- action bar & voting ---------- */
+function verdictHtml(res,final){return '<span class="verdict '+(res.pass?'y':'n')+'">'+(final?(res.pass?'Passed':'Failed'):(res.pass?'Would pass':'Would fail'))+'</span>';}
+function tallyHtml(res,final){
+  if(R.ctx.rule==='orders'){var h='';[['clergy','Clergy'],['nobility','Nobles'],['third','Third']].forEach(function(o){var x=res.orders[o[0]];h+='<span class="ob '+(x.pass?'y':'n')+'">'+o[1]+' '+(x.pass?'✓':'✗')+'</span>';});return h+verdictHtml(res,final);}
+  return '<span class="ct y">For <b>'+res.yes+'</b></span><span class="ct n">Against <b>'+res.no+'</b></span>'+(res.abs?'<span class="ct a">'+esc(R.def.absLabel||'Not voting')+' <b>'+res.abs+'</b></span>':'')+verdictHtml(res,final);
+}
+function countHtml(){
+  var def=R.def;
+  if(def.kind==='night')return nightCount();if(noBill())return '<span class="muted">Pick a motion.</span>';
+  if(R.fog.meetings==null&&def.kind!=='cascade')return '<span class="muted">'+(def.id==='june17'?'Only the deputies in this room will vote.':'No one will tell you how they’ll vote.')+'</span>';
+  var des=desiredSide(),groups=R.ctx.rule==='orders'?[['clergy','Clergy'],['nobility','Nobles'],['third','Third']]:[['all','With you']],h='';
+  groups.forEach(function(g){
+    var lo=0,hi=0,unk=0,tot=0;
+    R.deps.forEach(function(d){if(d.gone||(g[0]!=='all'&&d.order!==g[0]))return;if(d.me){if(R.ctx.myVote==='abs'||!R.ctx.myVote)return;tot++;if(R.ctx.myVote===des){lo++;hi++;}return;}if(L.isAbsent(d,R.ctx))return;tot++;});
+    blocsHere().forEach(function(b){var mem=presentIn(b.k).filter(function(d){return g[0]==='all'||d.order===g[0];});if(!mem.length)return;var e=R.est[b.k];if(isFresh(e)&&!e.refuse){lo+=e.lo;hi+=e.hi;}else unk+=mem.length;});
+    var need=des==='yes'?Math.floor(tot/2)+1:Math.ceil(tot/2);
+    if(g[0]==='all')h+='<span class="ct">With you <b>'+(lo===hi?lo:lo+'–'+hi)+'</b></span>'+(unk?'<span class="ct a">Not counted <b>'+unk+'</b></span>':'')+'<span class="ct need">Need <b>'+need+'</b></span>';
+    else h+='<span class="ob c">'+g[1]+' <b>'+(lo===hi?lo:lo+'–'+hi)+(unk?'+?':'')+'</b>/'+tot+'</span>';
+  });
+  if(R.ctx.rule==='orders')h+='<span class="ct need">Need 13 in 2 of 3</span>';
+  return h;
+}
+function renderAction(){
+  var def=R.def,b=$('primary');
+  $('actionbar').hidden=false;
+  if(def.kind==='build'){b.textContent='Call the vote';b.disabled=R.busy||noBill()||(!def.baseOnly&&R.sel.length===0);}
+  else if(def.kind==='night')nightButton(b);
+  else if(def.kind==='cascade'){b.textContent='Propose';b.disabled=R.busy||!R.cas.cur;}
+  else{b.textContent=def.rule==='roll'?'Call the roll':'Call the vote';b.disabled=R.busy||!R.ctx.myVote;}
+  if(!R.rolling&&!R.revealed)$('tally').innerHTML=countHtml();
+}
+$('primary').addEventListener('click',function(){if(!R||R.busy||$('primary').disabled)return;if(R.def.kind==='night'){var it=nItem();if(it.t==='sacrifice')startSacrifice();if(it.t==='floor')R.ctx.myVote='yes';}callVote();});
+function callVote(){
+  R.busy=true;$('primary').disabled=true;
+  var res=L.tally(R.deps,Rf(),R.ctx);R.res=res;
+  try{window.scrollTo({top:0,behavior:FAST?'auto':'smooth'});}catch(e){}
+  roll(res,function(){R.busy=false;if(R.def.kind==='cascade')cascadeResult(res);else if(R.def.kind==='night')nightResult(res);else finish(res);});
+}
+function roll(res,done){
+  R.rolling=true;
+  var list=R.deps.filter(function(d){return !d.gone;});
+  if(R.def.layout==='orders'){var oi={clergy:0,nobility:1,third:2};list.sort(function(a,b){return (oi[a.order]-oi[b.order])||(b.p-a.p);});}
+  else for(var i=list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t0=list[i];list[i]=list[j];list[j]=t0;}
+  list.forEach(function(d){var e=dotEls[d.key];if(e)setDot(e,d,'pend',false);});
+  var y=0,n=0,a=0,k=0,total=list.length,timer=null,finished=false;
+  var burst=R.def.kind==='night'&&nItem().t!=='vote'&&nItem().t!=='floor';
+  var dur=burst?650:(R.def.kind==='cascade'||R.def.kind==='night')?1000:(R.def.final?2800:2100),per=FAST?0:Math.max(6,dur/total);
+  var tl=$('tally'),vb=$('vbar'),lean=crowdLean(),vy=vb.querySelector('.y'),vn=vb.querySelector('.n');
+  vb.hidden=R.ctx.rule==='orders';vy.style.width='0';vn.style.width='0';vb.querySelector('.need').style.left=((Math.floor((res.yes+res.no)/2)+1)/total*100)+'%';
+  function tick(){
+    if(k>=total){end();return;}
+    var batch=FAST?total:1;
+    for(var q=0;q<batch&&k<total;q++){var d=list[k++],v=res.votes[d.id],e=dotEls[d.key];if(e){setDot(e,d,v,false);if(!FAST){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');}}if(v==='yes')y++;else if(v==='no')n++;else a++;
+      if(lean&&!FAST&&(v==='yes'||v==='no')){if(d.me)crowdBurst(crowdLikes(v),crowdLikes(v)?10:16);else if(lean!=='cheer'&&Math.random()<0.3)streamOne(crowdLikes(v),false,0,'r');}}
+    vy.style.width=(y/total*100)+'%';vn.style.width=(n/total*100)+'%';
+    tl.innerHTML=R.ctx.rule==='orders'?'<span class="verdict">Counting…</span>':'<span class="ct y">For <b>'+y+'</b></span><span class="ct n">Against <b>'+n+'</b></span>'+(a?'<span class="ct a">'+esc(R.def.absLabel||'Not voting')+' <b>'+a+'</b></span>':'')+'<span class="verdict">Counting…</span>';
+    timer=setTimeout(tick,per);
+  }
+  function end(){
+    if(finished)return;finished=true;clearTimeout(timer);document.removeEventListener('click',skip,true);
+    list.forEach(function(d){var e=dotEls[d.key];if(e)setDot(e,d,res.votes[d.id],false);});
+    vy.style.width=(res.yes/total*100)+'%';vn.style.width=(res.no/total*100)+'%';
+    if(lean&&lean!=='cheer')crowdBurst(res.pass===(lean==='yes'),26);
+    R.rolling=false;R.revealed=true;tl.innerHTML=tallyHtml(res,true);renderWbar();renderHallLabels(layoutFor(R.deps,R.def.layout));
+    setTimeout(done,T(R.def.final?1700:(R.def.kind==='cascade'||R.def.kind==='night')?1300:1700));
+  }
+  function skip(ev){if(ev.target.closest&&ev.target.closest('#overlay,#modal,[data-menu]'))return;end();}
+  setTimeout(function(){if(!finished)document.addEventListener('click',skip,true);},60);
+  tick();
+}
+function resultLine(res){
+  if(R.ctx.rule==='orders')return ['clergy','nobility','third'].map(function(o){return ({clergy:'Clergy',nobility:'Nobility',third:'Third Estate'})[o]+' '+(res.orders[o].pass?'yes':'no');}).join(' · ');
+  return (res.pass?'Passed ':'Failed ')+res.yes+'–'+res.no+(res.abs?' · '+res.abs+' '+(R.def.absLabel||'not voting').toLowerCase():'');
+}
+function entry(o){S.ledger.push(o);}
+function pushHist(label,deps,ctx,noYou){var sp=L.span(L.genericBand(deps,ctx).all);var me=meOf(deps);S.hist.push({label:label,lo:sp?sp[0]:null,hi:sp?sp[1]:null,c:L.center(deps),you:(me&&!noYou)?me.p:null});}
+function finish(res){
+  var def=R.def,cards=(RESULT[R.id]&&RESULT[R.id](res))||[];
+  if(def.chart)pushHist(def.chart,R.deps,R.ctx,def.chartNoYou);
+  save();hud();
+  if(def.final){setTimeout(next,T(300));return;}
+  if(cards.length&&!cards[0].kicker)cards[0].kicker=resultLine(res);
+  showCards(cards,next);
+}
+function cascadeResult(res){
+  var c=R.cas,def=R.def,m=curMotion(),id=m.id;
+  if(res.pass){
+    c.done[id]=true;S.passed++;c.mom+=def.momUp;
+    toast(id==='equaltax'?'Passed '+res.yes+'–'+res.no+'. In May, the nobility voted this down.':'Passed '+res.yes+'–'+res.no+'. '+pickR(['The hall is on its feet.','Deputies are hugging in the aisles.','Another noble asks for the floor.','The applause won’t stop.']));
+  } else {c.failed[id]=true;c.mom=Math.max(0,c.mom-def.momDown);toast('Failed '+res.yes+'–'+res.no+'. The mood sours.');}
+  R.ctx.momentum=c.mom;c.time+=def.step;c.cur=null;R.ctx.lobby={};R.revealed=false;
+  var left=def.motions.filter(function(mm){return !c.done[mm.id];}).length;
+  render();
+  if(c.time>=def.end||left===0){R.busy=true;$('primary').disabled=true;setTimeout(cascadeEnd,T(1100));}
+}
+function cascadeEnd(){
+  var c=R.cas,n=Object.keys(c.done).length,feudal=!!c.done.feudal,dues=!!c.done.dues;
+  entry({id:'aug4',when:'August 1789',what:'The night of August 4: passed '+n+' of 12 motions'+(feudal?', including the end of the feudal system':'')+'.',result:n+' passed',now:dues?'On the night of August 4, you made peasants pay their lords to be free of feudal dues.':'You were there the night feudalism died. That was four years ago.',dam:dues});
+  save();hud();
+  var cards=[];
+  if(feudal)cards.push({kicker:'2:00 a.m.',title:'“Entirely.”',body:'By 2 a.m. the Assembly had voted to abolish the feudal system “entirely.” In May you couldn’t get the nobility to pay a land tax. Tonight nobles stood up, one after another, to give away their own privileges.'});
+  else cards.push({kicker:'2:00 a.m.',title:'The session ends.',body:'You passed '+n+' motions before 2 a.m. The real Assembly went all the way that night. It voted that it “abolishes the feudal system entirely.”'});
+  cards.push({kicker:'August 26, 1789',title:'The Rights of Man',body:'The Assembly adopts the Declaration of the Rights of Man and of the Citizen. Article 1: “Men are born and remain free and equal in rights.”'});
+  showCards(cards,next);
+}
+
+
+/* ---------- the night of August 4: your list stops making sense ---------- */
+var NB=[
+ {k:'dufour',name:'Dufour',who:'a careful lawyer',faces:['😨','😳','🤯'],lines:['“They’re just giving it away. Is this some kind of trick?”','“Is this really happening? I keep waiting for someone to stop it.”','“What’s next? My own job? …Fine. Fine! Take it!”'],
+  on:{dues:'“Good. The lords get paid. If they lost their income for nothing, any of us who owns something could be next.”',equaltax:'“Nobles paying taxes. My father would not believe it.”',tithe:'“The Church is giving up the tithe. I need to sit down.”'},
+  tier:{small:'“Safe. Very safe. I like it.”',fit:'“It will pass. Everything passes tonight. That’s what scares me.”',bold:'“The lords get nothing? Tonight… maybe tonight they’d even vote for that.”',far:'“That’s not a special right. That’s the lords’ income. If you can take it for nothing, you can take my house. Half this room will vote no.”'},
+  sac:'“Keep your head, friend. Somebody from Bordeaux has to.” He doesn’t sound sure anymore.',push:['“Don’t get carried away. …Although.”','“They’re all looking at the lawyers now. At us.”','“I gave up my job. I feel lighter. Your turn, friend.”']},
+ {k:'thomas',name:'Father Thomas',who:'a village priest',faces:['😟','😲','🥹'],lines:['“Look at the bishops. I have never seen them look like that.”','“Is this really happening? Will they really touch the tithe?”','“What else can we give? I feel drunk, and I haven’t had a drop.”'],
+  on:{tithe:'“The tithe pays for the bishop’s carriage, not my church roof. Let it go.”',feudal:'“All of it. They’re ending all of it. Write down the time.”',dues:'“Pay the lord 25 years at once? My parishioners can barely pay this year.”'},
+  tier:{small:'“We are past that, my friend. Look around you.”',fit:'“Yes. The people in my village have waited their whole lives for that.”',bold:'“Ask for it. Ask! I think they’d give it to you.”',far:'“The bishops would never… although an hour ago I said that about the tithe.”'},
+  sac:'“Everyone is giving something up. What will you give?”',push:['“It’s catching, isn’t it? Everybody wants to give.”','“What will you give? There must be something.”','“My friend, everyone is looking at you.”']},
+ {k:'kerlegan',name:'Kerlégan',who:'a hothead from Brittany',faces:['😤','🤩','🥳'],lines:['“Don’t let them sit down. Keep them standing!”','“Is this really happening?! A year ago they’d have hanged us for saying this.”','“What’s next?! Tonight we can get anything!”'],
+  on:{provinces:'“Brittany is giving up its tax deal. Will Bordeaux be the one city that won’t?”',dues:'“Peasants paying for their own freedom? Fine, for now. We’ll come back for the rest.”',equaltax:'“There goes your whole plan from May. Passed in ten minutes — by a noble.”'},
+  tier:{small:'“That already passed! The lords are giving away their courts and you want a receipt?”',fit:'“Good. Good! But somebody will go further. Why not you?”',bold:'“YES. That’s tonight. Say that.”',far:'“I’d vote for it. I’m not sure the man next to me would. He owns three farms.”'},
+  sac:'“Brittany gave up its deal. Bordeaux? Stand up, friend.”',push:['“Did you see that? Another one. Your turn’s coming.”','“Everyone’s giving something. What about you? Your job? Your family’s dues?”','“People are asking me what Bordeaux gave tonight. I don’t know what to tell them.”']},
+ {k:'vauclair',name:'Count Vauclair',who:'a noble, a lord',faces:['😰','😰','😶'],lines:['“If we don’t give it away, the peasants will burn it — and our houses with it.”','“My grandfather’s court. Gone. And I clapped. Why did I clap?”','“Is there anything left to give? Ask me tomorrow.”'],
+  on:{dues:'“At least they’ll pay us for the dues. At least that much.”',courts:'He stares at his hands. “My family has been the judge in that village for three hundred years.”'},
+  tier:{small:'“Is that all you want from us? We came ready to give more.”',fit:'“Take it. It’s already gone.”',bold:'“Take it. Take it all. I’d rather give it away than watch it burn.”',far:'“My courts, my hunting — fine. But the dues are what my peasants pay me every year. That’s how my family lives. You want it for nothing?”'},
+  sac:'“I gave up my courts tonight. What does Bordeaux give up?”',push:['“I gave up my court. My family had it for three hundred years.”','“And you, sir? I hear your family takes dues from its peasants too.”','He looks straight at you. “I’ve given everything. What have you given?”']},
+ {k:'gallery',name:'The galleries',who:'the public, upstairs',faces:['👀','👏','🎉'],lines:['Upstairs, the public seats are packed and very quiet.','The crowd upstairs cheers every motion.','The crowd upstairs is stamping its feet. Nobody can hear the president.'],
+  on:{},
+  tier:{small:'Someone upstairs yawns, loudly.',fit:'“Yes! Yes!”',bold:'“YES! YES!”',far:'The crowd upstairs roars for it. But the crowd doesn’t vote.'},
+  sac:'The crowd upstairs chants: “Bor-deaux! Bor-deaux!”',push:['Someone upstairs shouts: “What about the lawyers?”','The crowd upstairs is chanting the names of every city that gave up its deal.','Someone upstairs is pointing at you.']}
+];
+var BANDS={euphoric:{e:'🤩',t:'Thrilled',c:'up',r:9},cheering:{e:'🥳',t:'Cheering',c:'up',r:8},moved:{e:'🥹',t:'Moved',c:'up',r:7},approving:{e:'🙂',t:'Pleased',c:'up',r:6},uneasy:{e:'😬',t:'Uneasy',c:'flat',r:4},shaken:{e:'😰',t:'Shaken',c:'flat',r:3},unimpressed:{e:'😒',t:'Unimpressed',c:'flat',r:2},angry:{e:'😠',t:'Angry',c:'hot',r:1},furious:{e:'😡',t:'Furious',c:'hot',r:0}};
+var RX={
+ small:{rec:'It passes, and it changes nothing: it already passed. You asked the hall for less than it was already giving.',
+  dufour:['approving','“Sensible. Safe. Nobody will remember it.”'],thomas:['unimpressed','“We were past that at eight o’clock, my friend.”'],kerlegan:['unimpressed','“The lords are giving away their courts, and you asked for a receipt.”'],vauclair:['unimpressed','He looks almost disappointed. “That’s all?”'],gallery:['unimpressed','Someone upstairs laughs. The hall cools down.']},
+ fit:{rec:'It passes easily. Tonight it would have passed no matter who proposed it.',
+  dufour:['uneasy','“It passed. Everything passes tonight. That’s what scares me.”'],thomas:['moved','“My village thanks you.”'],kerlegan:['approving','“Good! Now don’t sit down. Somebody will go further.”'],vauclair:['shaken','“My family has been the judge in that village for three hundred years.” He claps anyway.'],gallery:['cheering','The crowd upstairs is on its feet.']},
+ bold:{rec:'It passes. At eight o’clock this would have been unthinkable. By now it was just inside what the hall would give.',
+  dufour:['shaken','“The lords get nothing for it. Nothing. …And they voted yes. They actually voted yes.”'],thomas:['moved','He is crying, and doesn’t seem to notice.'],kerlegan:['euphoric','“YES! That’s it! That’s tonight!” He is hugging a stranger.'],vauclair:['shaken','“My grandfather’s rights. Gone, and I raised my hand. Why did I raise my hand?”'],gallery:['euphoric','The crowd upstairs explodes. People are throwing their hats.']},
+ far:{rec:'It fails. Even tonight the hall had a limit. Taking away a lord’s special rights was one thing. Taking his income and paying him nothing was another — and almost everyone in this room owns land or property that could be next.',
+  dufour:['angry','“If they can take a lord’s income for nothing, they can take your house for nothing. You scared them.”'],thomas:['uneasy','“Did you hear the hall go quiet? I heard it go quiet.”'],kerlegan:['uneasy','“Too far, friend. Tonight they’ll give up their special rights. Not their money.”'],vauclair:['furious','“Those dues feed my family. You wanted to take them and give me nothing.”'],gallery:['cheering','The crowd upstairs loved it. But the crowd doesn’t vote.']},
+ flop:{rec:'It fails. The mood cools.',
+  dufour:['uneasy','“Not that one. Not tonight.”'],thomas:['uneasy','“Strange. Everything else passed.”'],kerlegan:['angry','“How did we lose that one?”'],vauclair:['approving','He looks relieved.'],gallery:['angry','The crowd upstairs boos.']},
+ g_dues:{rec:'You stand up and give up your family’s dues. No buyout. The peasants on your family’s land owe you nothing, starting tonight.',
+  dufour:['shaken','“Your family’s income. Just like that?”'],thomas:['moved','“Those families will hear about this by Sunday. They will never forget your name.”'],kerlegan:['euphoric','“A lawyer giving up his own family’s dues! Write that down!”'],vauclair:['moved','“Welcome, sir. Now you know what it costs. It feels better than I expected.”'],gallery:['euphoric','The crowd upstairs is on its feet for you.']},
+ g_job:{rec:'You stand up and give up your judge’s job. Your father paid a fortune for it. It’s gone.',
+  dufour:['moved','“Now there are two of us. Strange — I feel lighter.”'],thomas:['moved','“That wasn’t easy. I saw your face.”'],kerlegan:['cheering','“His own job! That’s a patriot!”'],vauclair:['approving','“Now you know how it feels.”'],gallery:['cheering','The crowd upstairs cheers.']},
+ g_city:{rec:'You stand up for Bordeaux. Your city will pay the same taxes as everywhere else.',
+  dufour:['uneasy','“Not everyone back home will thank you.”'],thomas:['moved','“One France. No more special deals for this town or that one.”'],kerlegan:['cheering','“Bordeaux! I knew it!”'],vauclair:['approving','“It gets easier, doesn’t it?”'],gallery:['cheering','“Long live Bordeaux!” from upstairs.']},
+ stay:{rec:'All night, nobles, bishops, cities and lawyers gave things up. You gave up nothing. You stay in your seat, and you vote no.',
+  dufour:['approving','He squeezes your arm, but he doesn’t look at you. “Someone has to keep his head.”'],thomas:['unimpressed','“Tonight, of all nights.”'],kerlegan:['furious','“Brittany gave up everything. Bordeaux gave up nothing. People will remember who stayed in his seat.”'],vauclair:['angry','“I gave up three hundred years. You couldn’t give up anything?”'],gallery:['angry','Someone upstairs points at you. The booing starts.']},
+ some:{rec:'You sit down with something still in your pocket. Everyone saw what you gave. Everyone saw what you kept.',
+  dufour:['approving','“Something is better than nothing. Keep the rest.”'],thomas:['unimpressed','“Almost.”'],kerlegan:['angry','“Half a patriot. Bordeaux will hear about that too.”'],vauclair:['unimpressed','“I gave everything. You gave what was easy.”'],gallery:['angry','Someone upstairs shouts at you. They know exactly what you kept.']},
+ all:{rec:'You came here to protect your family’s dues, your job and your city’s deal. You gave all of it away. Tonight it felt like the only thing to do.',
+  dufour:['shaken','“What will you tell your father?”'],thomas:['moved','“You came here to protect all of it. Look at you.”'],kerlegan:['euphoric','“Everything! Bordeaux gave up everything!”'],vauclair:['moved','He stands up and bows to you across the aisle.'],gallery:['euphoric','The crowd upstairs chants your city’s name.']}
+};
+var NEWGOALS=[
+ {k:'rights',t:'Write down the rights of every citizen',n:'Rights no king or lord can take away.',out:'Done: the Declaration of the Rights of Man, August 26, 1789.'},
+ {k:'noveto',t:'No veto: the King can’t block the Assembly’s laws',n:'The next big fight.',out:'Lost: in September 1789 the King got a veto that could delay laws for years.'},
+ {k:'churchland',t:'Take the Church’s land and sell it to pay the debt',n:'The country is still broke tomorrow morning.',out:'Done: November 2, 1789.'},
+ {k:'onefrance',t:'One France: the same laws and taxes everywhere',n:'No more special deals for any province.',out:'Done: in 1790, 83 new departments replaced the old provinces.'},
+ {k:'nobuyout',t:'No buyout: peasants owe their lords nothing',n:'Tonight’s vote makes peasants pay to be free.',out:'Done in July 1793 — six weeks after your arrest.'}
+];
+function glHtml(m){if(!m.lose&&!m.gain)return '';return '<div class="gl">'+(m.lose?'<span class="lo">▼ Loses: '+esc(m.lose)+'</span>':'')+(m.gain?'<span class="ga">▲ Gains: '+esc(m.gain)+'</span>':'')+'</div>';}
+function nItem(){return R.def.seq[R.night.i];}
+function optOf(it,id){for(var i=0;i<it.opts.length;i++)if(it.opts[i].id===id)return it.opts[i];return null;}
+function nightMotion(){
+  var n=R.night,it=nItem();if(!it)return null;
+  if(it.t==='vote')return it.m;
+  if(it.t==='floor')return n.pick?optOf(it,n.pick):null;
+  if(it.t==='burst'){var bx=n.bq[n.bi];return bx&&!bx.gift?bx:null;}
+  if(it.t==='sacrifice')return n.sq?n.sq[n.si]:null;
+  return null;
+}
+function nStage(){var p=R.night.passed;return p<3?0:p<7?1:2;}
+function faceOf(b){var n=R.night;return n.moods[b.k]?BANDS[n.moods[b.k]].e:b.faces[nStage()];}
+/* what's yours to give: the player's own stakes */
+var MINE=[
+ {k:'dues',t:'Your family’s dues',what:'your family’s dues, with no buyout',note:'The peasants on your family’s land outside Bordeaux would owe you nothing. Starting tonight.'},
+ {k:'job',t:'Your judge’s job',what:'the judge’s job your father bought',note:'It cost your father a fortune. It pays your family every year.'},
+ {k:'city',t:'Bordeaux’s tax deal',what:'Bordeaux’s special tax deal',note:'Your city pays less tax than most. It would pay the same as everyone else.'}];
+function mineLeft(){var n=R.night;return MINE.filter(function(x){return !n.mine[x.k];});}
+function mineGiven(){var n=R.night;return MINE.filter(function(x){return n.mine[x.k];});}
+function eyesLevel(){var p=R.night.press;return p<2?0:p<5?1:p<8?2:3;}
+var EYES=['Nobody is looking at you yet','A few people glance your way','People are looking at you','Everyone is looking at you'];
+function goalsHtml(){
+  var n=R.night,h='<div class="golist"><div class="lbl"><span>Your list for tonight</span></div>';
+  R.def.goals.forEach(function(g){var st=n.goals[g.k];h+='<div class="gi'+(st&&st.x?' x':'')+'"><span>'+esc(g.t)+'</span>'+(st?'<span class="gst '+st.s+'">'+esc(st.t)+'</span>':'')+'</div>';});
+  return h+'</div>';
+}
+function pileHtml(){
+  var n=R.night;if(!n.pile.length)return '';
+  var show=n.pile.slice(-4).reverse(),more=n.pile.length-show.length;
+  return '<div class="pile"><div class="lbl"><span>Given up tonight</span><span class="pn">'+n.pile.length+'</span></div><ul>'+show.map(function(p,i){return '<li class="'+(p.you?'you':'')+(i===0&&p.fresh?' new':'')+'"><span class="hand">🙋</span><span><b>'+esc(p.who)+'</b> — '+esc(p.what)+'</span></li>';}).join('')+'</ul>'+(more?'<div class="pmore">…and '+more+' more</div>':'')+'</div>';
+}
+function mineHtml(big){
+  var n=R.night,left=mineLeft(),lv=eyesLevel();
+  if(!left.length)return '<div class="minebox done"><div class="lbl"><span>What’s yours to give</span></div><p class="hint" style="margin:2px 0 0">You’ve given all of it.</p></div>';
+  var h='<div class="minebox'+(big?' big':'')+(lv>=2?' hot':'')+'"><div class="lbl"><span>What’s yours to give</span><span>'+EYES[lv]+'</span></div><div class="eyes"><i style="width:'+Math.min(100,n.press*10)+'%"></i></div>';
+  h+=MINE.map(function(x){var g=n.mine[x.k];return '<button type="button" class="give'+(g?' given':'')+'" data-give="'+x.k+'"'+(g?' disabled':'')+'><span class="ct"><b>'+esc(x.t)+'</b><small>'+esc(g?'Given up.':x.note)+'</small></span><span class="gv">'+(g?'✓ given':'Give it up')+'</span></button>';}).join('');
+  return h+'</div>';
+}
+function facesHtml(){
+  var n=R.night;
+  return '<div class="lbl" style="margin-top:12px"><span>Your neighbors</span><span>tap a face</span></div><div class="faces">'+NB.map(function(b){return '<button type="button" class="face'+(n.said===b.k?' on':'')+'" data-talk="'+b.k+'"><span class="fe">'+faceOf(b)+'</span><b>'+esc(b.name)+'</b><small>'+esc(b.who)+'</small></button>';}).join('')+'</div>';
+}
+function pushLine(b){var lv=eyesLevel();return (mineLeft().length&&lv>=1&&b.push)?b.push[lv-1]:null;}
+function sayHtml(line){var n=R.night;if(!n.said)return '';var b=NB.filter(function(x){return x.k===n.said;})[0];return '<div class="bubble"><b>'+esc(b.name)+':</b> '+esc(line(b))+'</div>';}
+function panelNight(){
+  var def=R.def,n=R.night,it=nItem(),v=R.ctx.myVote,h='';
+  h+='<div class="clockrow"><span class="clock">'+fmtClock(n.time)+'</span><div class="mood"><div class="lbl">Mood of the hall: '+moodName(n.mom)+'</div><div class="gbar"><i style="width:'+Math.min(100,n.mom/40*100)+'%"></i></div></div></div>';
+  h+=pileHtml();
+  var canGive=n.i>=1&&(it.t==='vote'||it.t==='floor')&&!(it.m&&it.m.capstone);
+  if(it.t==='vote'){
+    var m=it.m;
+    h+='<div class="floor"><div class="kicker">From the floor</div><div class="by">'+esc(m.by)+' moves:</div><div class="mname">'+esc(m.name)+'</div><small>'+esc(m.note)+'</small>'+glHtml(m)+(m.stake?'<div class="stake"><b>This one costs you.</b> '+esc(m.stake)+'</div>':'')+'</div>';
+    h+='<div class="yourvote"><div class="lbl">Your vote</div><div class="seg">'+segBtn('yes','For',v)+segBtn('no','Against',v)+'</div></div>';
+    h+=facesHtml()+sayHtml(function(b){return (b.on&&b.on[m.id])||pushLine(b)||b.lines[nStage()];});
+  } else if(it.t==='floor'){
+    h+='<div class="floor mine"><div class="kicker">You have the floor</div><p style="margin:4px 0 0;font-size:15.5px">'+it.lead+'</p></div>';
+    h+='<div class="clauses" style="margin-top:10px">'+it.opts.map(function(o){var on=n.pick===o.id;return '<button type="button" class="clause radio'+(on?' on':'')+'" data-fo="'+o.id+'"><span class="box"></span><span class="ct"><b>'+esc(o.name)+'</b><small>'+esc(o.note)+'</small>'+glHtml(o)+'</span></button>';}).join('')+'</div>';
+    if(!n.pick)h+='<p class="hint">Pick one. The dashed band under the hall shows how far the last motion could have gone. It keeps moving.</p>';
+    var po=n.pick?optOf(it,n.pick):null;
+    h+=facesHtml()+sayHtml(function(b){if(po)return b.tier[po.tier];return pushLine(b)||b.lines[nStage()];});
+  } else if(it.t==='sacrifice'){
+    h+='<div class="floor mine"><div class="kicker">Brittany has stood up</div><p style="margin:4px 0 0;font-size:15.5px">'+it.lead+'</p></div>';
+    h+=mineHtml(true);
+    h+=facesHtml()+sayHtml(function(b){return mineLeft().length?b.sac:'“Sit down, friend. You’ve done enough tonight.”';});
+  } else if(it.t==='burst'){
+    var bm=n.bq[n.bi];
+    h+='<div class="floor"><div class="kicker">'+esc(it.lead)+'</div>'+(bm?(bm.gift?'<div class="by">'+esc(bm.who)+' stands up:</div><div class="mname">“I give up '+esc(bm.what)+'.”</div>':'<div class="by">'+esc(bm.by)+' moves:</div><div class="mname">'+esc(bm.name)+'</div>'):'')+'</div>';
+    h+=facesHtml();
+  }
+  if(canGive)h+=mineHtml(false);
+  h+=goalsHtml();
+  return h;
+}
+function nightButton(b){
+  var it=nItem(),n=R.night;
+  if(it.t==='vote'){b.textContent='Cast your vote';b.disabled=R.busy||!R.ctx.myVote;}
+  else if(it.t==='floor'){b.textContent='Propose it';b.disabled=R.busy||!n.pick;}
+  else if(it.t==='sacrifice'){b.textContent=mineLeft().length?(mineGiven().length?'Keep the rest':'Stay in your seat'):'Sit down';b.disabled=R.busy;}
+  else{b.textContent='…';b.disabled=true;}
+}
+function nightCount(){var n=R.night,it=nItem();return '<span class="ct">'+(it.t==='floor'?'<b>Your motion</b>':it.t==='burst'?'Everyone wants a turn':'Given up tonight: <b>'+n.pile.length+'</b>')+'</span>';}
+function setGoal(k,s,t,x){R.night.goals[k]={s:s,t:t,x:!!x};}
+function bumpMood(d){var n=R.night;n.mom=Math.max(0,n.mom+d);R.ctx.momentum=Math.min(R.def.momCap,n.mom);}
+function snapGhost(){var n=R.night,sp=L.span(L.bands(R.deps,Rf(),R.ctx,baseR()).all);if(sp){n.ghost=sp;n.ghostAt=fmtClock(n.time);}}
+/* someone gives something up: it lands on the pile, hands go up in the hall, and the eyes turn to you */
+function addPile(who,what,g,you){
+  var n=R.night;n.pile.forEach(function(p){p.fresh=false;});n.pile.push({who:who,what:what,you:!!you,fresh:true});
+  floatEmojis('🙋',you?1:4,you?function(d){return d.me;}:function(d){return !d.me&&(!g||d.g===g);});
+  if(!you&&mineLeft().length)n.press++;
+}
+function pileFrom(m){if(!m.lose||m.capstone||m.nopile)return;var i=m.lose.indexOf(': ');if(i<0)return;var who=m.lose.slice(0,i),what=m.lose.slice(i+2);if(/^Nobody/.test(who))return;addPile(who,what,m.g||null);}
+function nudge(){ // after someone else gives, a neighbor leans on you
+  if(!mineLeft().length||eyesLevel()<1)return;
+  var b=pickR(NB.filter(function(x){return x.push;})),l=pushLine(b);if(!l)return;
+  setTimeout(function(){if(R&&R.def.kind==='night')toast(b.k==='gallery'?l:b.name+': '+l);},T(2300));
+}
+function giveMine(k){
+  var n=R.night,x=MINE.filter(function(y){return y.k===k;})[0];if(!x||n.mine[k]||R.busy)return;
+  n.mine[k]=true;n.press=Math.max(0,n.press-4);
+  addPile('You',x.what,null,true);bumpMood(3);crowdBurst(true,34);
+  var gv=mineGiven().length;setGoal('home',gv===3?'old':'risk',gv===3?'All given up':gv+' of 3 given up',gv===3);
+  R.busy=true;render();
+  reactions('g_'+k,'You stand up: “I give up '+x.what+'.”',function(){R.busy=false;render();});
+}
+function nightResult(res){
+  var def=R.def,n=R.night,it=nItem(),m=nightMotion(),my=R.ctx.myVote;
+  snapGhost();
+  if(res.pass)n.passed++;
+  if(it.t==='vote'){
+    n.votes[m.id]=my;
+    if(res.pass){bumpMood(def.momUp);crowdBurst(true,22);pileFrom(m);}else{bumpMood(-def.momDown);crowdBurst(false,14);}
+    var msg=res.pass?'Passed '+res.yes+'–'+res.no+'. ':'Failed '+res.yes+'–'+res.no+'. ';
+    if(m.id==='equaltax'&&res.pass){setGoal('tax','won','Won without you');msg+='The first thing on your list: done. By a noble, in ten minutes.';}
+    else if(m.id==='dues'&&res.pass){setGoal('calm','risk','Lords’ income is on the table');msg+='Peasants can now buy their way out of their dues — if they can pay.';}
+    else if(res.pass&&my==='no')msg+=pickR(['Kerlégan: “You voted no? Tonight? People are watching, friend.”','Dufour stares at you. “Are you sure about that?”']);
+    else msg+=res.pass?pickR(['The hall is on its feet.','Deputies are hugging in the aisles.','Another noble asks for the floor.','The applause won’t stop.']):'The mood sours.';
+    toast(msg);
+    if(m.capstone){R.busy=true;$('primary').disabled=true;setTimeout(nightEnd,T(1600));return;}
+    if(res.pass&&!m.capstone)nudge();
+    setTimeout(advanceNight,T(500));return;
+  }
+  if(it.t==='floor'){
+    var o=optOf(it,n.pick),key=o.tier==='far'?(res.pass?'bold':'far'):(res.pass?o.tier:'flop');
+    n.picks[it.id]={id:o.id,name:o.name,tier:o.tier,pass:res.pass};
+    if(res.pass){bumpMood(o.tier==='small'?-def.momSmall:o.tier==='bold'?def.momUp+3:def.momUp);crowdBurst(o.tier!=='small',o.tier==='bold'?40:o.tier==='fit'?26:6);if(o.tier==='small')crowdBurst(false,6);pileFrom(o);}
+    else{bumpMood(-def.momDown);crowdBurst(true,18);}
+    if(it.id==='f1')setGoal('calm','old','Overtaken',true);
+    reactions(key,(res.pass?'Passed ':'Failed ')+res.yes+'–'+res.no+' · '+o.name,advanceNight);return;
+  }
+  if(it.t==='burst'){
+    if(res.pass){bumpMood(def.momUp);crowdBurst(true,16);pileFrom(m);}
+    n.bi++;render();setTimeout(burstStep,T(450));
+    return;
+  }
+  if(it.t==='sacrifice'){
+    n.votes[m.id]=my;
+    if(res.pass){bumpMood(def.momUp);crowdBurst(my==='yes',my==='yes'?24:10);if(my!=='yes')crowdBurst(false,14);}
+    n.si++;
+    if(n.si<n.sq.length){R.ctx.myVote=n.sq[n.si].my;R.revealed=false;render();R.busy=true;setTimeout(callVote,T(500));return;}
+    var g=mineGiven().length,key2=g===3?'all':g===0?'stay':'some';
+    if(g===0)setGoal('home','won','Kept it all');else if(g<3)setGoal('home','risk','Kept '+mineLeft().map(function(x){return x.t.replace(/^Your /,'your ');}).join(', '));
+    reactions(key2,g===3?'You gave everything':g===0?'You stayed in your seat':'You kept something',advanceNight);return;
+  }
+}
+function burstStep(){
+  var n=R.night,it=nItem();if(it.t!=='burst')return;
+  var x=n.bq[n.bi];
+  if(!x){R.busy=false;setTimeout(advanceNight,T(300));return;}
+  R.busy=true;$('primary').disabled=true;
+  if(x.gift){
+    addPile(x.who,x.pw||x.what,x.g);bumpMood(1);crowdBurst(true,14);
+    if(x.k)n.moods[x.k]=x.mood||'moved';
+    render();toast(x.who+': “I give up '+x.what+'.”');nudge();
+    n.bi++;setTimeout(function(){render();burstStep();},T(2000));return;
+  }
+  render();callVote();
+}
+function advanceNight(){
+  var def=R.def,n=R.night;
+  n.i++;var it=nItem();if(!it)return;
+  n.time=it.time;n.said=null;n.pick=null;R.revealed=false;R.ctx.lobby={};R.busy=false;
+  R.ctx.myVote=(it.t==='vote')?null:'yes';
+  if(it.t==='burst'){
+    var mine=n.picks.f1&&n.picks.f1.pass?n.picks.f1.id:null,skip=mine==='courts'?['courts']:mine==='serfdom'?['serfdom','hunting']:[];
+    n.bq=it.ms.filter(function(m){return skip.indexOf(m.id)<0;});n.bi=0;render();R.busy=true;$('primary').disabled=true;setTimeout(burstStep,T(900));return;
+  }
+  if(it.t==='sacrifice'){addPile('Brittany','its special tax deal','third');addPile('Provence','its special tax deal','third');addPile('Dauphiné','its special tax deal','third');n.press+=2;if(mineLeft().length)setGoal('home','risk','Kerlégan is watching');}
+  render();
+}
+function pickFloor(id){
+  var n=R.night,it=nItem();if(it.t!=='floor')return;
+  n.pick=id;
+  if(R.def.crowd){var o=optOf(it,id);crowdBurst(o.tier!=='small',o.tier==='small'?2:o.tier==='far'?8:4);}
+  render();
+}
+function startSacrifice(){
+  var n=R.night,it=nItem();
+  n.sq=[{m:it.ms.provinces,my:n.mine.city?'yes':'no'},{m:it.ms.venality,my:n.mine.job?'yes':'no'}].map(function(x){var m={};for(var k in x.m)m[k]=x.m[k];m.my=x.my;return m;});
+  n.si=0;R.ctx.myVote=n.sq[0].my;
+}
+function reactions(key,head,done){
+  var set=RX[key],n=R.night;
+  NB.forEach(function(b){if(set[b.k])n.moods[b.k]=set[b.k][0];});
+  render();
+  var ord=NB.slice().sort(function(a,b){return BANDS[set[a.k][0]].r-BANDS[set[b.k][0]].r;});
+  var h='<div class="rxh"><b>Incoming reactions</b><span>angriest first ↓</span></div><div class="kicker" style="margin-bottom:8px">'+esc(head)+'</div>';
+  ord.forEach(function(b,i){var bd=BANDS[set[b.k][0]];h+='<div class="rx '+bd.c+'" style="animation-delay:'+(FAST?0:i*0.16)+'s"><span class="fe">'+bd.e+'</span><div class="bd"><div class="rw"><span class="rxn">'+esc(b.name)+'</span><span class="bnd">'+bd.t.toUpperCase()+'</span></div><q>'+esc(set[b.k][1])+'</q></div></div>';});
+  h+='<div class="rxrec">'+esc(set.rec)+'</div><div class="cardnav"><span></span><button type="button" class="btn primary" data-go>Back to the floor</button></div>';
+  setTimeout(function(){openCard(h);$('card').querySelector('[data-go]').onclick=function(){closeCard();done();};},T(900));
+}
+function nightEnd(){
+  var n=R.night,v=n.votes,mn=n.mine,now,dam=true;
+  if(!mn.city)now='On the night of August 4, while everyone gave something up, you kept Bordeaux’s special tax deal. Bordeaux first, then and now.';
+  else if(!mn.job)now='On the night of August 4, you kept the judge’s job your father bought you.';
+  else if(v.dues==='yes'&&!mn.dues)now='On the night of August 4, you voted to make peasants pay their lords to be free — and kept your own family’s dues.';
+  else{now='You were there the night feudalism died, and you gave up everything you had. That was four years ago.';dam=false;}
+  var said=['f1','f2'].filter(function(k){return n.picks[k];}).map(function(k){var p=n.picks[k];return 'you moved “'+p.name+'” ('+(p.pass?'passed':'failed')+')';});
+  var gave=mineGiven().map(function(x){return x.what;}),kept=mineLeft().map(function(x){return x.what;});
+  S.aug4={picks:n.picks,mine:n.mine};
+  entry({id:'aug4',when:'August 1789',what:'The night of August 4: '+said.join('; ')+'. '+(gave.length?'You gave up '+gave.join(', ')+'.':'You gave up nothing of your own.')+(kept.length&&gave.length?' You kept '+kept.join(', ')+'.':''),result:n.pile.length+' things given up before 2 a.m.',now:now,dam:dam});
+  save();hud();
+  var gone=gave.length>0;
+  showCards([{kicker:'2:00 a.m.',title:'“Entirely.”',body:'By 2 a.m. the Assembly had voted that it “destroys the feudal system entirely.” In May you couldn’t get the nobles to pay a land tax. Tonight '+n.pile.length+' things were given up, one after another'+(gone?' — and some of them were yours.':', and none of them were yours.')}],function(){rewriteList(function(){
+    showCards([{kicker:'August 11, 1789',title:'The fine print',body:'A week later the night’s votes are written up as laws. The lords’ courts, serfdom, the hunting and the pigeons: gone. But the yearly dues stay — until a peasant pays his lord the buyout, about 25 years’ worth at once. Almost no peasant can. Many simply stop paying, and wait to see what happens.'+(n.mine.dues?' On your family’s land, they don’t have to. You saw to that.':'')},
+     {kicker:'August 26, 1789',title:'The Rights of Man',body:'The Assembly adopts the Declaration of the Rights of Man and of the Citizen. Article 1: “Men are born and remain free and equal in rights.”'}],next);
+  });});
+}
+function rewriteList(done){
+  var picked=[],tried=(S.aug4&&S.aug4.picks)||{};
+  function draw(){
+    var h='<div class="kicker">2:00 a.m. · Your list</div><h2>Tear it up. Write a new one.</h2><div class="golist">'+R.def.goals.map(function(g){var st=R.night.goals[g.k];return '<div class="gi x"><span>'+esc(g.t)+'</span>'+(st?'<span class="gst '+st.s+'">'+esc(st.t)+'</span>':'')+'</div>';}).join('')+'</div>';
+    h+='<p>You walked in at eight o’clock with a list sized to what seemed possible. By two in the morning it’s all done, overtaken, or given away. What is possible now? <b>Pick two things to fight for next.</b></p><div class="clauses newgoal">'+NEWGOALS.map(function(g){var on=picked.indexOf(g.k)>=0,note=g.n;if(g.k==='churchland'&&tried.f2&&tried.f2.id==='churchland')note='You asked for it tonight. It failed. Tonight.';if(g.k==='nobuyout'&&tried.f1&&tried.f1.id==='nobuyout')note='You asked for it tonight. It failed.';return '<button type="button" class="clause'+(on?' on':'')+'" data-ng="'+g.k+'"><span class="box"></span><span class="ct"><b>'+esc(g.t)+'</b><small>'+esc(note)+'</small></span></button>';}).join('')+'</div><div class="cardnav"><span class="pg">'+picked.length+' of 2</span><button type="button" class="btn primary" data-go'+(picked.length===2?'':' disabled')+'>Write it down</button></div>';
+    openCard(h);
+    Array.prototype.forEach.call($('card').querySelectorAll('[data-ng]'),function(b){b.onclick=function(){var k=b.getAttribute('data-ng'),i=picked.indexOf(k);if(i>=0)picked.splice(i,1);else{if(picked.length>=2)picked.shift();picked.push(k);}var sc=$('card').scrollTop;draw();$('card').scrollTop=sc;};});
+    $('card').querySelector('[data-go]').onclick=function(){if(picked.length!==2)return;S.goals=picked.slice();save();closeCard();done();};
+  }
+  draw();
+}
+function goalText(k){for(var i=0;i<NEWGOALS.length;i++)if(NEWGOALS[i].k===k)return NEWGOALS[i];return null;}
+function hasGoal(k){return !!(S.goals&&S.goals.indexOf(k)>=0);}
+
+/* ---------- the galleries: a live stream of faces up the side of the hall ---------- */
+var CHEER=['👏','👏','🎉','❤️','🥳','👍'],CHEER2=['🤩','🎉','🔥','👏'],JEER=['😠','👎','😠','😤'],JEER2=['😡','👎','😤','😡'];
+var REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+function streamOne(good,big,delay,side){
+  var box=$(side==='l'?'streamL':'streamR');if(!box)return;
+  var t=document.createElement('span');t.textContent=pickR(good?(big?CHEER2:CHEER):(big?JEER2:JEER));
+  t.style.fontSize=(big?24:18)+Math.round(Math.random()*3)+'px';
+  t.style.setProperty('--dx',Math.round((Math.random()-.5)*30)+'px');t.style.setProperty('--h',(box.clientHeight||300)+'px');
+  t.style.animationDelay=Math.round(delay||0)+'ms';box.appendChild(t);
+  setTimeout(function(){t.remove();},(delay||0)+3800);
+}
+function crowdBurst(good,n){
+  if(!n||!$('streamR'))return;
+  if(REDUCED&&REDUCED.matches){var box=$('streamR'),s=document.createElement('span');s.className='sum';s.textContent=(good?'👏 ':'😠 ')+n;box.appendChild(s);setTimeout(function(){s.remove();},2200);return;}
+  if(FAST)return;
+  var flow=Math.min(3200,500+n*110);
+  for(var k=0;k<n;k++)streamOne(good,Math.random()<0.25,(k+Math.random()*.6)*flow/n,n>=14&&k%2?'l':'r');
+}
+/* which way the galleries lean on this vote: 'yes', 'no', or 'cheer' (cheer anything that passes) */
+function crowdLean(){return R&&R.def?(R.def.crowd||null):null;}
+function crowdLikes(v){var c=crowdLean();if(c==='cheer')return v==='yes';return v===c;}
+
+/* ---------- results ---------- */
+var RESULT={
+ budget:function(res){
+  var salt=has('salt'),priv=has('noblestax')||has('clergytax'),met=fixSum()>=25,now,dam;
+  if(res.pass)S.passed++;
+  if(salt){now='You raised the tax on the people’s salt — with the votes of bishops and nobles.';dam=true;}
+  else if(has('borrow')){now='You borrowed from bankers to pay the tyrant’s debts.';dam=true;}
+  else if(has('principle')&&!priv){now='You offered the privileged a promise instead of a law.';dam=true;}
+  else if(priv){now='You asked the rich to pay their share. Nobody remembers that part.';dam=false;}
+  else{now='You cut the courtiers’ pensions. Nobody remembers that part.';dam=false;}
+  entry({id:'budget',when:'May 1789',what:'Proposed a budget: '+selNames()+'.',result:resultLine(res),now:now,dam:dam});
+  var c=[];
+  if(res.pass&&salt)c.push({title:'Passed — over your own Estate.',body:'The clergy and the nobility voted yes. The Third Estate voted no. Two votes to one. The salt tax was the most hated tax in France, and you just raised it.'+(met?' Necker has his budget.':'')});
+  else if(res.pass&&met)c.push({title:'Passed.',body:'Necker has his budget.'});
+  else if(res.pass)c.push({title:'Passed — and the deficit is still open.',body:'Everything that would raise real money touched somebody’s privileges. Two of the three Estates had privileges to protect.'});
+  else c.push({title:'Failed.',body:'Two Estates out of three said no. The deficit is still open.'});
+  c.push({kicker:'What really happened',title:'They never got this far.',body:'The real Estates-General never voted on a budget. For six weeks the deputies fought over the question underneath every bill: should votes be counted by Estate, or by head?'});
+  return c;
+ },
+ byhead:function(res){
+  var now,dam=true;
+  if(res.pass)S.passed++;
+  if(has('dues'))now='You offered to protect what peasants pay their lords as “property.”';
+  else if(has('honors')&&has('religion'))now='You bargained to let bishops and nobles keep their honors — and gave the Church a veto.';
+  else if(has('honors'))now='You bargained to let bishops and nobles keep their titles and honors.';
+  else if(has('religion'))now='You offered the bishops a veto over religion.';
+  else{now='You asked the privileged for permission.';dam=false;}
+  var conc=R.sel.filter(function(x){return x!=='byhead';}).map(function(id){for(var i=0;i<R.def.clauses.length;i++)if(R.def.clauses[i].id===id)return R.def.clauses[i].name;}).join('; ');
+  entry({id:'byhead',when:'June 1789',what:'Proposed voting by head'+(conc?', giving away: '+conc:', with no concessions')+'.',result:resultLine(res),now:now,dam:dam});
+  var c=[];
+  if(res.pass)c.push({title:'Passed — the parish priests came over.',body:'The clergy voted with the Third Estate, two Estates to one. But the nobles refused to accept the result, and the King backed them.'});
+  else c.push({title:'Failed.',body:'The bishops and the nobles held. Two votes to one, again.'});
+  c.push({kicker:'June 17, 1789',title:'The Third Estate stops asking.',body:'Your Estate decides it doesn’t need permission. It will call itself the National Assembly — and invite the other deputies to join it.'});
+  return c;
+ },
+ june17:function(res){
+  entry({id:'june17',when:'June 1789',what:'Voted to declare the National Assembly.',result:resultLine(res),now:'Everyone in that room voted yes. It saves no one.',dam:false});
+  return [{title:'Passed.',body:'The counting rule just changed — because the people who kept losing decided to change it.'}];
+ },
+ veto:function(res){
+  var s=S.seat;
+  entry({id:'veto',when:'September 1789',what:'Took a seat on the '+SEATTXT[s].label.toLowerCase()+': '+SEATTXT[s].motto.charAt(0).toLowerCase()+SEATTXT[s].motto.slice(1),result:resultLine(res),now:{none:'You sat on the far left beside Pétion and Buzot. Both are on today’s list.',susp:'You voted to give the King a veto over the nation’s laws.',abs:'You demanded an absolute veto for the tyrant.'}[s],dam:true});
+  return [{none:{title:'The suspensive veto passes. You lost.',body:'You wanted no veto at all. So did the most radical men in the Assembly. Your neighbors on the far left include Robespierre, Pétion and Buzot.'},
+   susp:{title:'The suspensive veto passes. You won.',body:'The left has its compromise: the King can slow the Revolution down, but he can’t stop it. You sit on the left, with the patriots.'},
+   abs:{title:'The suspensive veto passes. You lost.',body:'You and the right wanted a strong King. Within weeks, some of the right’s leaders give up and go home.'}}[s]];
+ },
+ church:function(res){
+  var met=fixSum()>=25;if(res.pass)S.passed++;
+  entry({id:'church',when:'November 1789',what:'Proposed: '+selNames()+'.',result:resultLine(res),now:has('salt')?'You tried to tax the people’s salt — again.':'You helped take the Church’s land. Nobody remembers that part.',dam:has('salt')});
+  if(res.pass&&met)return [{title:'Passed.',body:'In May you couldn’t get the clergy to pay a land tax. In November, the Assembly took the Church’s land. Same deficit. Mostly the same deputies. What changed was what they could vote for.'}];
+  if(res.pass)return [{title:'Passed — but the deficit is still open.',body:'The real Assembly voted on November 2, 1789, to put the Church’s lands at the nation’s disposal. In May you couldn’t get the clergy to pay a land tax. Now taking the land itself is on the table.'}];
+  return [{title:'Failed.',body:'The real Assembly voted on November 2, 1789, to put the Church’s lands at the nation’s disposal. In May you couldn’t get the clergy to pay a land tax. Six months later, taking the land itself could pass.'}];
+ },
+ varennes:function(res){
+  var ch=R.sel[0];if(res.pass)S.passed++;
+  entry({id:'varennes',when:'July 1791',what:{restore:'Voted to restore the King.',trial:'Proposed putting the King on trial.',republic:'Proposed a republic.'}[ch],result:resultLine(res),now:{restore:'When the King ran for the border, you voted to put him back on the throne.',trial:'You wanted the King on trial in 1791 — two years early. Nobody remembers that part.',republic:'You called for a republic in 1791, when it was dangerous. Nobody remembers that part.'}[ch],dam:ch==='restore'});
+  var c=[];
+  if(ch==='restore'&&res.pass)c.push({title:'The King was “kidnapped.”',body:'The Assembly declares that the King was carried off against his will. He will get his throne back once he accepts the constitution.'});
+  else if(res.pass)c.push({title:'Passed — off the real timeline.',body:'That isn’t what happened. The real Assembly declared that the King had been “kidnapped” and kept him on the throne. What might have changed if it hadn’t?'});
+  else c.push({title:'Failed.',body:'The Assembly instead declares that the King was “kidnapped,” and keeps him on the throne.'});
+  c.push({kicker:'July 17, 1791',title:'The Champ de Mars',body:'A crowd gathers in Paris to sign a petition to remove the King. The National Guard opens fire. Dozens are killed.'});
+  c.push({kicker:'September 1791',title:'Home to Bordeaux',body:'The King accepts the constitution. The Assembly’s work is done, and so is your term. You go home.'});
+  return c;
+ },
+ guilt:function(res){
+  var v=R.ctx.myVote;
+  entry({id:'guilt',when:'January 1793',what:v==='yes'?'Voted guilty.':'Voted not guilty.',result:resultLine(res),now:v==='yes'?'Everyone voted guilty. It saves no one.':'You would not even say that Louis was guilty.',dam:v!=='yes'});
+  return [{title:'Guilty.',body:v==='yes'?'Not one deputy votes that Louis is innocent.':'Not one deputy votes that Louis is innocent — except you. Everyone noticed.'}];
+ },
+ appeal:function(res){
+  var v=R.ctx.myVote;
+  entry({id:'appeal',when:'January 1793',what:v==='yes'?'Voted for the appeal to the people.':'Voted against the appeal to the people.',result:resultLine(res),now:v==='yes'?'You voted to hand the tyrant’s fate to the provinces — to the priests and royalists of the Vendée. You are an appelant.':'You voted against the appeal. Your friends voted for it. Nobody makes the distinction.',dam:v==='yes'});
+  if(res.pass)return [{title:'Passed — off the real timeline.',body:'That isn’t what happened. The real appeal lost by about three votes to two. What might a national vote on the King have done to France?'}];
+  return [{title:'The appeal fails.',body:(v==='yes'?'Your side’s best idea — let the whole nation decide, not just Paris — has lost.':'You voted against it. Most of your friends voted for it.')+' Paris has a name for the deputies who voted yes: <i>appelants</i>.'}];
+ },
+ death:function(res){
+  var v=R.ctx.myVote;
+  entry({id:'death',when:'January 1793',what:v==='yes'?'Voted for death.':'Voted against death.',result:resultLine(res),now:v==='yes'?'You voted for death. It doesn’t matter now.':'You voted to spare Louis Capet.',dam:v!=='yes'});
+  if(!res.pass)return [{title:'Failed — off the real timeline.',body:'That isn’t what happened. The real Convention voted for death, 387 to 334.'}];
+  return [{title:'Death.',body:'The motion passes. Louis Capet is sentenced to death.'+(v==='no'?' Your “no” will be printed in tomorrow’s papers.':'')}];
+ },
+ reprieve:function(res){
+  var v=R.ctx.myVote,c=[];
+  entry({id:'reprieve',when:'January 1793',what:v==='yes'?'Voted for a reprieve.':'Voted against a reprieve.',result:resultLine(res),now:v==='yes'?'You voted to delay the tyrant’s execution.':'You voted against the reprieve. It doesn’t matter now.',dam:v==='yes'});
+  if(res.pass)c.push({title:'Passed — off the real timeline.',body:'That isn’t what happened. The real reprieve failed, 380 to 310.'});
+  else c.push({title:'No reprieve.',body:'The sentence stands.'});
+  c.push({kicker:'January 21, 1793',title:'The execution',body:'Louis is guillotined in the Place de la Révolution, in front of a huge crowd.'});
+  return c;
+ },
+ marat:function(res){
+  var v=R.ctx.myVote;
+  entry({id:'marat',when:'April 1793',what:v==='yes'?'Voted to put Marat on trial.':'Voted against putting Marat on trial.',result:resultLine(res),now:v==='yes'?'You voted to drag Marat, the Friend of the People, before the Tribunal.':'You voted against putting Marat on trial — while your friends wrote the charges.',dam:true});
+  if(res.pass)return [{title:'You won the vote.',body:'Many deputies of the Mountain were away on missions, or chose not to vote. Marat is sent to the Revolutionary Tribunal.'}];
+  return [{title:'Failed — off the real timeline.',body:'That isn’t what happened. The real Convention voted to send Marat to trial. It didn’t matter.'}];
+ },
+ arrest:function(res){
+  var v=R.ctx.myVote;
+  entry({id:'arrest',when:'June 1793',what:v==='no'?'Voted against your own arrest.':v==='yes'?'Voted for your own arrest.':'Abstained on your own arrest.',result:resultLine(res),now:'',dam:false});
+  return [];
+ }
+};
+
+
+/* ---------- the tennis court ---------- */
+function floatEmojis(ch,n,filter){
+  if(!VIEW.deps)return;var lay=layoutFor(VIEW.deps,VIEW.layout),pool=VIEW.deps.filter(function(d){return !d.gone&&(!filter||filter(d));}),hall=$('hall');
+  for(var i=0;i<n&&pool.length;i++){var d=pool.splice(Math.floor(Math.random()*pool.length),1)[0],p=lay.map[d.key];if(!p||p.x<0)continue;
+    var e=document.createElement('span');e.className='emo';e.textContent=ch;e.style.left=p.x+'%';e.style.top=p.y+'%';e.style.animationDelay=(FAST?0:Math.random()*0.5)+'s';hall.appendChild(e);
+    (function(x){setTimeout(function(){x.remove();},FAST?50:2300);})(e);}
+}
+var COURT_OPTS=[['petition','Sign a petition asking the King for more rights'],['complaint','Write an anonymous complaint'],['govt','Form a new government: write a constitution that is fair to everyone']];
+var COURT_SAY={petition:'Kerlégan: “A petition? We have petitioned for six weeks. He answered by locking the doors.”',complaint:'Dufour: “Anonymous? We are the representatives of the nation. We sign our names.”'};
+function renderCourtPanel(msg,done){
+  var h='<div class="kicker">Versailles · June 20, 1789</div><h2>In the tennis court</h2><p class="intro">Hundreds of deputies crowd onto the court floor. Everyone is shouting at once. The deputies of Paris want an answer. What do you call for?</p><div class="clauses">'+COURT_OPTS.map(function(o){return '<button type="button" class="clause'+(done&&o[0]==='govt'?' on':'')+'" data-court="'+o[0]+'"'+(done?' disabled':'')+'><span class="ct"><b>'+esc(o[1])+'</b></span></button>';}).join('')+'</div>'+(msg?'<div class="bubble">'+esc(msg)+'</div>':'');
+  $('panel').innerHTML=h;
+}
+function doCourt(){
+  HUD.act='I';HUD.date='Versailles · June 20, 1789';HUD.rule='by head, those present';
+  showApp();setView(W.estates,'orders');renderHall();renderWbar();panelCaption('');hud();
+  showCards([{kicker:'June 20, 1789',title:'The doors are locked.',body:'Three days later, the deputies of the Third Estate arrive at their hall and find it locked, with soldiers at the doors. Rumor says the King means to shut them down. Someone remembers an indoor tennis court nearby.',btn:'Follow them'}],function(){
+    try{window.scrollTo({top:0,behavior:FAST?'auto':'smooth'});}catch(e){}
+    setView(W.estates,'court');
+    var mem=W.estates.filter(inCourt).sort(function(a,b){return (b.p-a.p)||(a.id-b.id);});
+    mem.forEach(function(d,i){var e=dotEls[d.key];if(e)e.style.transitionDelay=(FAST?0:i*22)+'ms';});
+    renderHall();renderWbar();
+    setTimeout(function(){Object.keys(dotEls).forEach(function(k){dotEls[k].style.transitionDelay='';});},T(3200));
+    renderCourtPanel('');
+  });
+}
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest&&ev.target.closest('[data-court]');if(!t||t.disabled)return;var k=t.getAttribute('data-court');
+  if(k==='govt'){floatEmojis('👏',24,inCourt);setTimeout(function(){floatEmojis('🎉',10,inCourt);},T(400));renderCourtPanel('The room roars. Someone climbs on a chair and begins to read an oath.',true);setTimeout(function(){showOath(next);},T(2200));}
+  else{floatEmojis(k==='petition'?'😠':'😤',16,inCourt);renderCourtPanel(COURT_SAY[k]);}
+});
+
+/* ---------- special steps ---------- */
+function showTitle(){
+  $('app').hidden=true;$('actionbar').hidden=true;
+  var sv=loadSave();
+  var h='<div class="bigtri tri"></div><div class="kicker">A vote-counting game · France, 1789–1793</div><h1>One Vote, One Head</h1><p class="sub">From the Estates-General to the fall of the Girondins</p><p class="lede">You are a deputy. Build bills, count votes, and win over the deputies who are on the fence. Try to keep France solvent — and yourself in your seat.</p><div class="tbtns"><button type="button" class="btn primary" data-go>Begin</button>'+(sv?'<button type="button" class="btn" id="btnResume">Continue where you left off</button>':'')+'</div><details class="teach"><summary>Teachers: start at a later act</summary><div class="acts">'+['I','II','III','IV','V'].map(function(a){return '<button type="button" class="btn small" data-jump="'+a+'">Act '+a+' · '+ACTS[a]+'</button>';}).join('')+'</div></details>';
+  openCard(h,'titlecard');$('overlay').classList.add('titlemode');
+  $('card').querySelector('[data-go]').onclick=function(){clearSave();S=fresh();buildWorld();closeCard();$('overlay').classList.remove('titlemode');go(1);};
+  if(sv)$('btnResume').onclick=function(){S=sv;restoreWorld();closeCard();$('overlay').classList.remove('titlemode');var a='I';for(var i=0;i<=S.step&&i<STEPS.length;i++){if(STEPS[i].act)a=STEPS[i].act;}HUD.act=a;go(S.step);};
+  Array.prototype.forEach.call($('card').querySelectorAll('[data-jump]'),function(b){b.onclick=function(){startAt(b.getAttribute('data-jump'));};});
+}
+function startAt(act){
+  clearSave();S=fresh();buildWorld();$('overlay').classList.remove('titlemode');
+  var idx=1;for(var i=0;i<STEPS.length;i++)if(STEPS[i].jump===act){idx=i;break;}
+  if(act==='I'){closeCard();go(idx);return;}
+  HUD.act=act;
+  if(act==='IV'||act==='V'){setSeat('susp');departTo(10);}
+  if(act==='II'||act==='III'){HUD.rule='by head';}
+  showOath(function(){go(idx);},true);
+}
+function showOath(cb,register){
+  var h='<div class="kicker">'+(register?'Before you begin':'June 20, 1789 · The Tennis Court Oath')+'</div><h2>'+(register?'Sign the register':'Sign the oath')+'</h2>'+(register?'<p>Every deputy signs in. Type the name you will play under.</p>':'<blockquote>“We swear never to separate, and to meet wherever circumstances require, until the constitution of the kingdom is established on firm foundations.”</blockquote>')+'<label class="lbl" for="nm">Your name</label><input id="nm" class="nm" maxlength="28" autocomplete="off" autocapitalize="words" placeholder="Your name"><div class="cardnav"><span></span><button type="button" class="btn primary" data-sign disabled>Sign</button></div>';
+  openCard(h);
+  var inp=$('nm'),b=$('card').querySelector('[data-sign]');
+  inp.value=S.name||'';b.disabled=!inp.value.trim();
+  inp.oninput=function(){b.disabled=!inp.value.trim();};
+  inp.onkeydown=function(e){if(e.key==='Enter'&&inp.value.trim())b.click();};
+  b.onclick=function(){
+    S.name=inp.value.trim().slice(0,28);save();
+    if(register){closeCard();cb();return;}
+    $('card').innerHTML='<div class="kicker">June 20, 1789</div><h2>Signed.</h2><p class="sig">'+esc(S.name)+'</p><p>Almost every deputy in the tennis court signs. You will see this name again.</p><div class="cardnav"><span></span><button type="button" class="btn primary" data-go>Continue</button></div>';
+    $('card').querySelector('[data-go]').onclick=function(){closeCard();cb();};
+  };
+  setTimeout(function(){try{inp.focus();}catch(e){}},60);
+}
+function showSeat(){
+  HUD.act='III';HUD.date='Versailles · September 1789';hud();
+  var h='<div class="kicker">September 1789</div><h2>Where do you sit?</h2><p>Pick your position on the King’s veto. Your seat goes with it. <b>You will keep this seat for the rest of the game.</b></p>'+(hasGoal('noveto')?'<p class="hint">Your list from August 4 says: no veto.</p>':'')+'<div class="seats">'+['none','susp','abs'].map(function(k){var s=SEATTXT[k];return '<button type="button" class="seatbtn" data-seat="'+k+'"><span class="sl">'+s.label+'</span><b>'+s.motto+'</b><small>'+s.why+'</small></button>';}).join('')+'</div>';
+  openCard(h);
+  Array.prototype.forEach.call($('card').querySelectorAll('[data-seat]'),function(b){b.onclick=function(){setSeat(b.getAttribute('data-seat'));save();closeCard();next();};});
+}
+function doDepart(total,msg){
+  showApp();setView(W.constituent,'hemi');renderHall();renderWbar();panelCaption(msg);hud();
+  setTimeout(function(){
+    var list=W.constituent.filter(function(d){return !d.me&&!d.gone;}).sort(L.byP),k=total-W.constituent.filter(function(d){return d.gone;}).length;
+    list.slice(0,Math.max(0,k)).forEach(function(d){var e=dotEls[d.key];if(e)e.classList.add('leaving');});
+    toast(msg);
+    setTimeout(function(){departTo(total);save();renderHall();renderWbar();setTimeout(next,T(1800));},T(1300));
+  },T(600));
+}
+function doDrift(){
+  HUD.act='IV';HUD.date='Paris · Autumn 1792';HUD.rule='roll call';
+  showApp();setView(W.constituent,'hemi');renderHall();renderWbar();panelCaption('');hud();
+  showCards([{kicker:'Paris · Autumn 1792',title:'The same hall',body:'You walk back into the hall where you sat in 1791. You take your old place, beside your friends. You haven’t changed your mind about anything.',btn:'Look around'}],function(){
+    setView(W.convention,'hemi');renderHall();renderWbar();panelCaption('Watch your seat.');
+    setTimeout(function(){
+      pushHist('Sep ’92',W.convention,{rule:'head'});save();
+      var c1=S.seat==='abs'?{title:'Same seat.',body:'In 1789 you sat on the right. Now there is nobody to your right at all. The deputies on the high benches of the left call themselves the Mountain. The crowded middle is called the Plain.'}:{title:'Same seat.',body:'In 1791 your seat was on the left. Today it is on the right. The deputies on the high benches of the left call themselves the Mountain. The crowded middle is called the Plain.'};
+      showCards([c1,
+       {kicker:'How votes are counted now',title:'Out loud',body:'Big votes are taken by roll call. One by one, each deputy climbs to the speaker’s platform and announces his vote. The votes are printed in the newspapers. The public galleries are packed, and the crowd lets everyone know what it thinks.'},
+       {kicker:'How votes are counted now',title:'The galleries',body:'The crowd pushes the deputies of the Plain, the undecided middle, toward the left. A man of the Plain will tell you one thing in the corridor and vote another way out loud. From now on a captain’s count is a guess, and pressing him can fail.'}],next);
+    },T(2600));
+  });
+}
+var CHARGE_PRIO=['veto','appeal','death','varennes','budget','marat','aug4','byhead','guilt','reprieve','church'];
+function showCharges(){
+  HUD.act='V';HUD.date='Paris · June 2, 1793';hud();
+  var dam=S.ledger.filter(function(e){return e.dam&&e.now;});
+  dam.sort(function(a,b){return CHARGE_PRIO.indexOf(a.id)-CHARGE_PRIO.indexOf(b.id);});
+  var pickd=dam.slice(0,4);
+  pickd.sort(function(a,b){return S.ledger.indexOf(a)-S.ledger.indexOf(b);});
+  var lines=pickd.map(function(e){return e.now;});
+  if(lines.length<2)lines.push('You vote with the Mountain now. But everyone remembers where you sat.');
+  lines.push('You are a deputy of the Gironde, a friend of Brissot and Vergniaud.');
+  var h='<ul class="charges">'+lines.map(function(l,i){return '<li style="animation-delay:'+(FAST?0:0.5+i*0.9)+'s">'+esc(l)+'</li>';}).join('')+'</ul><p class="recline">Every vote you cast is in the record.</p>';
+  showCards([{kicker:'In the clubs and the papers',title:'Your record, read back to you',html:h}],next);
+}
+function showList(){
+  S.susp=100;hud();
+  var names=['Brissot','Vergniaud','Gensonné','Guadet','Pétion','Buzot','Barbaroux','Gorsas','Lanjuinais','Louvet'];
+  var h='<ol class="names">'+names.map(function(n){return '<li>'+n+'</li>';}).join('')+'<li class="dots">…</li><li class="you" value="29">Citizen '+esc(S.name||'Deputy')+'</li></ol>';
+  showCards([{kicker:'June 2, 1793',title:'The list',body:'Couthon moves the arrest of the Girondin deputies. The list runs to twenty-nine names. One of them is yours.',html:h,btn:'To the vote'}],next);
+}
+function showEnding(){
+  $('actionbar').hidden=true;closeCard();
+  var e=$('ending');e.hidden=false;
+  e.innerHTML='<div class="endwrap"><p>October 31, 1793.</p><p>Citizen '+esc(S.name||'Deputy')+' was executed by the Revolutionary Tribunal.</p><p>No vote was taken.</p><button type="button" class="endbtn">The record</button></div>';
+  var ps=e.querySelectorAll('p'),btn=e.querySelector('.endbtn'),times=[1300,3900,6900,10000];
+  for(var i=0;i<3;i++)(function(p,t){setTimeout(function(){p.classList.add('show');},T(t));})(ps[i],times[i]);
+  setTimeout(function(){btn.classList.add('show');},T(times[3]));
+  btn.onclick=showRecord;
+}
+function chartSvg(h){
+  var n=h.length;if(n<2)return '';
+  var Wd=560,Ht=300,pl=74,pr=34,pt=18,pb=44;
+  function X(i){return pl+i*(Wd-pl-pr)/(n-1);}
+  function Y(v){v=Math.max(0,Math.min(100,v));return pt+(100-v)/100*(Ht-pt-pb);}
+  var top=[],bot=[],cl=[],yl=[];
+  h.forEach(function(p,i){if(p.lo!=null){top.push(X(i).toFixed(1)+','+Y(p.hi).toFixed(1));bot.unshift(X(i).toFixed(1)+','+Y(p.lo).toFixed(1));}if(p.c!=null)cl.push(X(i).toFixed(1)+','+Y(p.c).toFixed(1));if(p.you!=null)yl.push(X(i).toFixed(1)+','+Y(p.you).toFixed(1));});
+  var f='font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif"';
+  var s='<svg class="chart" viewBox="0 0 '+Wd+' '+Ht+'" role="img" aria-label="Your seat stayed in one place while what the hall would pass moved left">';
+  [0,25,50,75,100].forEach(function(v){s+='<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e5dcc7" stroke-width="1"/>';});
+  if(top.length)s+='<polygon points="'+top.concat(bot).join(' ')+'" fill="rgba(36,64,142,.18)" stroke="rgba(36,64,142,.55)" stroke-width="1.5"/>';
+  s+='<polyline points="'+cl.join(' ')+'" fill="none" stroke="#3b342a" stroke-width="2.5" stroke-linejoin="round"/>';
+  s+='<polyline points="'+yl.join(' ')+'" fill="none" stroke="#b98410" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  h.forEach(function(p,i){if(p.you!=null)s+='<circle cx="'+X(i)+'" cy="'+Y(p.you)+'" r="5" fill="#b98410"/>';s+='<text x="'+X(i)+'" y="'+(Ht-pb+22)+'" font-size="14" '+f+' text-anchor="middle" fill="#5b5244">'+esc(p.label)+'</text>';});
+  s+='<text x="8" y="'+(pt+6)+'" font-size="13" '+f+' fill="#a8263b" font-weight="700">more</text><text x="8" y="'+(pt+21)+'" font-size="13" '+f+' fill="#a8263b" font-weight="700">radical</text>';
+  s+='<text x="8" y="'+(Ht-pb-18)+'" font-size="13" '+f+' fill="#24408e" font-weight="700">more</text><text x="8" y="'+(Ht-pb-3)+'" font-size="13" '+f+' fill="#24408e" font-weight="700">cautious</text>';
+  var last=h[n-1];if(last.you!=null)s+='<text x="'+(X(n-1)-8)+'" y="'+(Y(last.you)+22)+'" font-size="14" '+f+' text-anchor="end" fill="#b98410" font-weight="800">you</text>';
+  if(last.c!=null)s+='<text x="'+(X(n-1)-8)+'" y="'+(Y(last.c)-9)+'" font-size="13" '+f+' text-anchor="end" fill="#3b342a" font-weight="700">center of the hall</text>';
+  return s+'</svg>';
+}
+function showRecord(){
+  $('ending').hidden=true;var r=$('record');r.hidden=false;
+  var h='<div class="recwrap"><div class="kicker">One Vote, One Head · The record of Citizen '+esc(S.name||'Deputy')+'</div><h1>You never moved.</h1><p class="lede">The gold line is your seat. The shaded band is what the hall would pass at each point. The dark line is the center of the hall.</p>'+chartSvg(S.hist);
+  h+='<h2>Your votes, then and now</h2><ol class="ledger">';
+  S.ledger.forEach(function(e){if(e.id==='arrest')return;h+='<li><span class="when">'+esc(e.when)+'</span><b>'+esc(e.what)+'</b><small>'+esc(e.result)+'</small>'+(e.now?'<em>By June 1793: “'+esc(e.now)+'”</em>':'')+'</li>';});
+  h+='</ol>';
+  if(S.goals&&S.goals.length){h+='<h2>Your list from August 4</h2><p class="lede">At 2 a.m. you tore up the list you walked in with and wrote this one.</p><ol class="ledger">';S.goals.forEach(function(k){var g=goalText(k);if(g)h+='<li><b>'+esc(g.t)+'</b><em>'+esc(g.out)+'</em></li>';});h+='</ol>';}
+  h+='<h2>What happened next</h2><p>On October 31, 1793, twenty-one Girondin deputies were guillotined together in Paris. A twenty-second, Valazé, had stabbed himself in the courtroom when the verdict was read. His body went to the guillotine with them.</p><p>Many who escaped were hunted down. Pétion and Buzot killed themselves in hiding in June 1794.</p><p>In July 1794 the Convention turned on Robespierre. He was guillotined the next day. Couthon and Hanriot went with him.</p>';
+  h+='<h2>What the game simplified</h2><ul><li>The real Estates-General never voted on a budget. Act I shows the counting rule they fought over instead.</li><li>Real deputies didn’t line up on a single left–right line. The game squeezes their views onto one line so you can watch the window move.</li><li>Each dot stands for a handful of deputies. You are invented. The people named are real.</li></ul>';
+  h+='<h2>Talk it over</h2><ol><li>Pick one vote from your record. When you cast it, was it radical, moderate, or cautious? What was it called by June 1793?</li><li>On August 4 you threw out your list and wrote a new one. What changed that night: what you wanted, or what you thought you could get?</li><li>When did the question in your head change from “Can we win?” to “Can I survive?”</li><li>In the last vote, who really decided the result?</li></ol>';
+  h+='<p style="margin-top:28px"><button type="button" class="btn primary" id="again">Play again</button></p></div>';
+  r.innerHTML=h;r.scrollTop=0;$('again').onclick=restart;
+}
+function restart(){
+  clearSave();S=fresh();R=null;VIEW={deps:null,layout:null,votes:null,preview:false,ctx:null};HUD={act:'I',date:'',rule:''};
+  $('hall').innerHTML='';dotEls={};WB.mode=null;$('wbar').innerHTML='';$('panel').innerHTML='';
+  $('record').hidden=true;$('ending').hidden=true;$('modal').hidden=true;$('actionbar').hidden=true;
+  buildWorld();go(0);
+}
+
+/* ---------- menu, toast ---------- */
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-menu]'))showMenu();});
+function showMenu(){
+  var h='<div class="kicker">One Vote, One Head</div><h2>How to play</h2><p>'+HOWTO+'</p>'+(HUD.rule?'<p><b>Counting right now:</b> '+esc(HUD.rule)+'.</p>':'')+'<h2 style="font-size:20px;margin-top:18px">Your record so far</h2>'+(S.ledger.length?'<ol class="ledger">'+S.ledger.map(function(e){return '<li><span class="when">'+esc(e.when)+'</span><b>'+esc(e.what)+'</b><small>'+esc(e.result)+'</small></li>';}).join('')+'</ol>':'<p class="hint">No votes yet.</p>')+'<div class="cardnav"><button type="button" class="btn small" id="mrestart">Start over</button><button type="button" class="btn primary" id="mclose">Close</button></div>';
+  $('mcard').innerHTML=h;$('modal').hidden=false;$('mcard').scrollTop=0;
+  $('mclose').onclick=function(){$('modal').hidden=true;};
+  var armed=false;$('mrestart').onclick=function(){if(!armed){armed=true;this.textContent='Tap again to start over';return;}$('modal').hidden=true;restart();};
+}
+function toast(msg){var t=$('toast');t.textContent=msg;t.hidden=false;t.style.animation='none';void t.offsetWidth;t.style.animation='';clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true;},FAST?60:2900);}
+
+window.__wys={state:function(){return S;},runtime:function(){return R;},go:go,steps:STEPS,select:function(ids){if(!R)return;ids.forEach(function(id){if(R.def.kind==='cascade')selectMotion(id);else if(R.sel.indexOf(id)<0)toggleClause(id);});}};
+
+buildWorld();go(0);
+})();
+</script>
+</body>
+</html>
