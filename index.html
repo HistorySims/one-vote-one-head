@@ -1312,9 +1312,9 @@ function nStage(){var p=R.night.passed;return p<3?0:p<7?1:2;}
 function faceOf(b){var n=R.night;return n.moods[b.k]?BANDS[n.moods[b.k]].e:b.faces[nStage()];}
 /* what's yours to give: the player's own stakes */
 var MINE=[
- {k:'dues',t:'Your family’s dues',what:'your family’s dues, with no buyout',note:'The peasants on your family’s land outside Bordeaux would owe you nothing. Starting tonight.'},
- {k:'job',t:'Your judge’s job',what:'the judge’s job your father bought',note:'It cost your father a fortune. It pays your family every year.'},
- {k:'city',t:'Bordeaux’s tax deal',what:'Bordeaux’s special tax deal',note:'Your city pays less tax than most. It would pay the same as everyone else.'}];
+ {k:'dues',t:'Your family’s dues',what:'your family’s dues, with no buyout',my:'my family’s dues, with no buyout',note:'The peasants on your family’s land outside Bordeaux would owe you nothing. Starting tonight.'},
+ {k:'job',t:'Your judge’s job',what:'the judge’s job your father bought',my:'the judge’s job my father bought',note:'It cost your father a fortune. It pays your family every year.'},
+ {k:'city',t:'Bordeaux’s tax deal',what:'Bordeaux’s special tax deal',my:'Bordeaux’s special tax deal',note:'Your city pays less tax than most. It would pay the same as everyone else.'}];
 function mineLeft(){var n=R.night;return MINE.filter(function(x){return !n.mine[x.k];});}
 function mineGiven(){var n=R.night;return MINE.filter(function(x){return n.mine[x.k];});}
 function eyesLevel(){var p=R.night.press;return p<2?0:p<5?1:p<8?2:3;}
@@ -1400,7 +1400,7 @@ function giveMine(k){
   addPile('You',x.what,null,true);bumpMood(3);crowdBurst(true,34);
   var gv=mineGiven().length;setGoal('home',gv===3?'old':'risk',gv===3?'All given up':gv+' of 3 given up',gv===3);
   R.busy=true;render();
-  reactions('g_'+k,'You stand up: “I give up '+x.what+'.”',function(){R.busy=false;render();});
+  reactions('g_'+k,'You stand up: “I give up '+x.my+'.”',function(){R.busy=false;render();});
 }
 function nightResult(res){
   var def=R.def,n=R.night,it=nItem(),m=nightMotion(),my=R.ctx.myVote;
