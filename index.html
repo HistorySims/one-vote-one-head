@@ -292,6 +292,9 @@ ol.ledger em{display:block;color:var(--red);margin-top:5px}
 .rx.flat .bnd{color:var(--ink3)}
 .rxrec{margin-top:8px;font-size:14px;color:var(--ink2);border-left:3px solid var(--gold);padding:4px 9px;background:#f6eedb}
 .newgoal .clause .box{border-radius:5px}
+.gl{display:flex;flex-direction:column;gap:2px;margin-top:6px;font:600 12.5px/1.35 var(--sans)}
+.gl .lo{color:var(--no)}.gl .ga{color:var(--yes)}
+.f3{background:#a88d55}.f4{background:#6f9a7c}
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}ul.charges li{opacity:1}}
 </style>
 </head>
@@ -488,8 +491,8 @@ function swing(deps,Rf,ctx,desired,reach,limit,prio){
 function lobbyEffect(it,reach){var e=reach+0.5;if(it.why==='short')return {dlo:-e};if(it.why==='far')return {dhi:e};if(it.edge==='lo')return {dlo:e};return {dhi:-e};}
 
 var BLOCS={
- estates:[{k:'bishop',name:'Bishops',cap:'Monseigneur de Rochemaure',c:'#9b7bb0'},{k:'priest',name:'Parish priests',cap:'Abbé Thomas',c:'#c9a35a'},{k:'noble',name:'Court nobles',cap:'the Comte de Vauclair',c:'#7d6b58'},{k:'libnoble',name:'Liberal nobles',cap:'the Marquis de Valcourt',c:'#8aa0b8'},{k:'thirdR',name:'Breton Club',cap:'Maître Kerlégan',c:'#5c6fa8'},{k:'thirdC',name:'Cautious lawyers',cap:'Maître Dufour',c:'#b39a6b'}],
- constituent:[{k:'aristo',name:'Aristocrats',cap:'the Comte d’Arvieux',c:'#7d6b58'},{k:'monarch',name:'Monarchiens',cap:'Maître Lacoste',c:'#c9a35a'},{k:'center',name:'Constitutionals',cap:'Maître Garnier',c:'#8aa0b8'},{k:'left',name:'Patriots',cap:'Maître Rivière',c:'#5c6fa8'}],
+ estates:[{k:'bishop',name:'Bishops',cap:'Bishop Rochemaure',c:'#9b7bb0'},{k:'priest',name:'Parish priests',cap:'Father Thomas',c:'#c9a35a'},{k:'noble',name:'Court nobles',cap:'Count Vauclair',c:'#7d6b58'},{k:'libnoble',name:'Liberal nobles',cap:'the Marquis de Valcourt',c:'#8aa0b8'},{k:'thirdR',name:'Breton Club',cap:'Kerlégan',c:'#5c6fa8'},{k:'thirdC',name:'Cautious lawyers',cap:'Dufour',c:'#b39a6b'}],
+ constituent:[{k:'aristo',name:'Aristocrats',cap:'Count d’Arvieux',c:'#7d6b58'},{k:'monarch',name:'Monarchiens',cap:'Lacoste',c:'#c9a35a'},{k:'center',name:'Constitutionals',cap:'Garnier',c:'#8aa0b8'},{k:'left',name:'Patriots',cap:'Rivière',c:'#5c6fa8'}],
  convention:[{k:'mountain',name:'The Mountain',cap:'Citizen Morel',c:'#7d6b58'},{k:'plainU',name:'Plain, Mountain side',cap:'Citizen Picard',c:'#c9a35a'},{k:'plainL',name:'Plain, your side',cap:'Citizen Bonnet',c:'#8aa0b8'},{k:'gironde',name:'The Gironde',cap:'Citizen Laroche, your friend',c:'#5c6fa8'}]
 };
 function blocOf(d,ch){if(d.me)return null;if(ch==='estates')return d.g==='third'?(d.p>=52?'thirdR':'thirdC'):d.g;if(ch==='constituent')return d.g==='right'?(d.p<18?'aristo':'monarch'):d.g;return d.g==='plain'?(d.p>=69?'plainU':'plainL'):d.g;}
@@ -527,7 +530,7 @@ var SESS={
    {id:'byhead',name:'Change to voting by head',note:'All three Estates meet as one body. One deputy, one vote.',tag:'the change',tagc:'blue',r:{b:20,noble:44,libnoble:22,bishop:44,priest:44,third:20}},
    {id:'honors',name:'Nobles and clergy keep their titles and honors',note:'Swords, coats of arms, the best pews in church.',tag:'concession',tagc:'neg',r:{b:-4,third:-6}},
    {id:'religion',name:'Matters of religion still need the clergy’s consent',note:'A special veto for the Church.',tag:'concession',tagc:'neg',r:{b:-4,priest:-10,bishop:-14,third:-8}},
-   {id:'dues',name:'Feudal dues stay protected as property',note:'What peasants owe their lords stays owed.',tag:'concession',tagc:'neg',r:{b:-6,noble:-14,libnoble:-6,third:-22,priest:-4}}
+   {id:'dues',name:'Peasants keep paying their lords',note:'What peasants owe their lords every year — called feudal dues — stays protected as property.',tag:'concession',tagc:'neg',r:{b:-6,noble:-14,libnoble:-6,third:-22,priest:-4}}
   ]},
  june17:{id:'june17',kind:'vote',act:'I',chamber:'estates',layout:'orders',rule:'head',lockVote:true,myVote:'yes',influence:0,absLabel:'Not in the room',
   date:'Versailles · June 17, 1789',title:'We Are the National Assembly',
@@ -536,41 +539,41 @@ var SESS={
   absent:function(d){return !(d.order==='third'||(d.g==='priest'&&d.p>34));}},
  aug4:{id:'aug4',kind:'night',act:'II',chamber:'estates',layout:'mixed',rule:'head',influence:0,crowd:'cheer',
   date:'Versailles · Night of August 4, 1789',title:'The Night of August 4',
-  intro:'Motions come from the floor, one after another. Three times tonight the president will look at you, and the floor will be yours. Watch the hall. What it will pass at midnight is not what it would pass at eight.',
+  intro:'Tonight you don’t write the bills. Other deputies stand up and propose things, one after another. Three times tonight the president will call on you. Watch the hall: what it will pass at midnight is not what it would pass at eight.',
   fear:{noble:20,libnoble:10,bishop:14,priest:10,third:0},momUp:4,momDown:6,momSmall:4,momCap:30,
   goals:[
-   {k:'tax',t:'Make nobles and clergy pay taxes like everyone else.'},
-   {k:'calm',t:'Calm the countryside — without touching anyone’s property.'},
-   {k:'home',t:'Protect Bordeaux: its privileges, and your father’s office.'}],
+   {k:'tax',t:'Make nobles and the Church pay taxes like everyone else.'},
+   {k:'calm',t:'Calm the peasants down — without taking anything the lords own.'},
+   {k:'home',t:'Protect Bordeaux’s tax deal and your family’s job as a judge.'}],
   seq:[
-   {t:'vote',time:1200,m:{id:'equaltax',by:'The Viscount de Noailles, a liberal noble',name:'Everyone pays the same taxes',note:'The tax privileges of nobles and clergy end.',r:{b:38,noble:50,bishop:50,priest:40}}},
-   {t:'vote',time:1230,m:{id:'dues',by:'The Duke d’Aiguillon, one of the richest lords in France',name:'Let peasants buy their way out of feudal dues',note:'The dues end once a peasant pays his lord a buyout.',stake:'Your family owns a small estate outside Bordeaux, and the peasants there owe you dues. Under this motion they would have to pay you to be free of them.',r:{b:46,noble:56}}},
-   {t:'floor',time:1260,id:'f1',lead:'The Duke sits down to a standing ovation. The president looks straight at you. <b>The floor is yours.</b> What do you ask for?',
+   {t:'vote',time:1200,m:{id:'equaltax',by:'Noailles, a young noble',name:'Everyone pays the same taxes',note:'Until now, nobles and the Church paid little or no tax. Peasants paid the most.',lose:'Nobles and the Church: their tax breaks',gain:'Everyone else: a fairer share',r:{b:38,noble:50,bishop:50,priest:40}}},
+   {t:'vote',time:1230,m:{id:'dues',by:'Aiguillon, one of the richest lords in France',name:'Peasants can buy their way out of their dues',note:'Peasants could stop paying the lord every year — but only after paying him a lump sum, about 25 years’ worth. Few peasants have that kind of money.',lose:'Lords: nothing yet — they get paid off',gain:'Peasants: a way out, if they can afford it',stake:'Your family owns land outside Bordeaux. The peasants there pay your family dues every year. Under this motion they would have to pay your family a lump sum to stop.',r:{b:46,noble:56}}},
+   {t:'floor',time:1260,id:'f1',lead:'Aiguillon sits down to a standing ovation. The president looks straight at you. <b>It’s your turn to propose something.</b> What do you ask for?',
     opts:[
-     {id:'lawtax',tier:'small',name:'Write tonight’s equal taxes into law by January',note:'The thing on your list. It passed half an hour ago.',r:{b:30,noble:34,bishop:34}},
-     {id:'courts',tier:'fit',name:'Abolish the lords’ private courts',note:'Your lord is also your judge.',r:{b:44,noble:54}},
-     {id:'serfdom',tier:'bold',name:'Abolish serfdom and the lords’ hunting rights — with no payment to the lords',note:'Some peasants are still bound to a lord. None may kill the deer that eat their crops.',r:{b:52,noble:62,libnoble:56}},
-     {id:'nobuyout',tier:'far',name:'Abolish all feudal dues tonight — and the peasants pay nothing',note:'No buyout. The dues simply end.',r:{b:84,noble:98,libnoble:96,bishop:96,priest:84,third:80}}]},
-   {t:'burst',time:1310,lead:'Now everyone wants the floor. Deputies are shouting to be recognized.',ms:[
-     {id:'courts',by:'A noble from the back benches',name:'Abolish the lords’ private courts',r:{b:44,noble:54}},
-     {id:'serfdom',by:'Another noble',name:'Abolish serfdom, with no payment to the lords',r:{b:50,noble:60}},
-     {id:'pigeons',by:'A deputy of the Third Estate',name:'End the lords’ exclusive right to keep pigeons',r:{b:30,noble:40}},
-     {id:'hunting',by:'A bishop',name:'End the lords’ exclusive hunting rights',r:{b:34,noble:46}}]},
-   {t:'vote',time:1350,m:{id:'tithe',by:'Several of the clergy',name:'Abolish the Church tithe',note:'A share of every harvest goes to the Church.',r:{b:58,bishop:74,priest:66}}},
-   {t:'floor',time:1410,id:'f2',lead:'Past eleven. The clergy just gave up the tithe. The president calls on you again. <b>The floor is yours.</b>',
+     {id:'lawtax',tier:'small',name:'Make tonight’s equal taxes official by January',note:'The first thing on your list. It already passed half an hour ago.',lose:'Nobody new',gain:'Nobody new',r:{b:30,noble:34,bishop:34}},
+     {id:'courts',tier:'fit',name:'Lords can no longer run the village courts',note:'In many villages the lord is also the judge. If you argue with him, he decides who wins.',lose:'Lords: the power to judge their peasants',gain:'Peasants: a judge who isn’t their landlord',r:{b:44,noble:54}},
+     {id:'serfdom',tier:'bold',name:'Free the last serfs and let anyone hunt — and the lords get nothing for it',note:'Serfs can’t move away or sell their land without the lord’s permission. And only lords may hunt, even when deer are eating the peasants’ crops.',lose:'Lords: their serfs and their hunting rights, with no payment',gain:'Peasants: freedom to move, and to protect their crops',r:{b:52,noble:62,libnoble:56}},
+     {id:'nobuyout',tier:'far',name:'End all the dues tonight — peasants pay the lords nothing',note:'No buyout. The yearly payments just stop.',lose:'Lords: a big part of their income, with no payment',gain:'Peasants: everything, for free',r:{b:84,noble:98,libnoble:96,bishop:96,priest:84,third:80}}]},
+   {t:'burst',time:1310,lead:'Now everyone wants a turn. Deputies are shouting to be heard.',ms:[
+     {id:'courts',by:'A noble from the back benches',name:'Lords can no longer run the village courts',r:{b:44,noble:54}},
+     {id:'serfdom',by:'Another noble',name:'Free the last serfs — the lords get nothing for it',r:{b:50,noble:60}},
+     {id:'pigeons',by:'A deputy of the Third Estate',name:'Only lords could keep pigeons, and the pigeons ate the peasants’ seed. Not anymore.',r:{b:30,noble:40}},
+     {id:'hunting',by:'A bishop',name:'Anyone may hunt on their own land, not just lords',r:{b:34,noble:46}}]},
+   {t:'vote',time:1350,m:{id:'tithe',by:'Several priests and bishops',name:'End the tithe',note:'The tithe: about one-tenth of every harvest goes to the Church. Tonight the clergy offer to give it up.',lose:'The Church: a tenth of every harvest',gain:'Peasants: a tenth more to keep',r:{b:58,bishop:74,priest:66}}},
+   {t:'floor',time:1410,id:'f2',lead:'Past eleven. The Church just gave up the tithe. The president calls on you again. <b>What do you propose?</b>',
     opts:[
-     {id:'churchtax',tier:'small',name:'The Church pays the land tax',note:'Your goal from May. The bishops refused it then.',r:{b:34,bishop:40,priest:36}},
-     {id:'jobs',tier:'fit',name:'Open every job to every citizen',note:'Officer, bishop, judge — no more nobles-only posts.',r:{b:46,noble:56}},
-     {id:'justice',tier:'bold',name:'Justice free for all — and judges paid by the nation',note:'No more fees to go to court. No more courts that belong to a family.',r:{b:60,noble:66,third:62}},
-     {id:'churchland',tier:'far',name:'Put the Church’s lands at the nation’s disposal',note:'Sell them to pay the debt.',r:{b:88,bishop:99,priest:92,noble:90,libnoble:88,third:88}}]},
-   {t:'sacrifice',time:1470,lead:'The deputies of Brittany stand together. They give up every special privilege their province ever won from a king. Provence follows. Then Dauphiné. Then Paris. Kerlégan turns around in his seat and looks at you.',
+     {id:'churchtax',tier:'small',name:'The Church pays the land tax',note:'Your goal from May. Tonight’s equal-taxes vote already covers it.',lose:'Nobody new',gain:'Nobody new',r:{b:34,bishop:40,priest:36}},
+     {id:'jobs',tier:'fit',name:'Any man can hold any job',note:'Army officer, bishop, top judge: today many jobs are for nobles only.',lose:'Nobles: the top jobs saved for them',gain:'Everyone else: a shot at those jobs',r:{b:46,noble:56}},
+     {id:'justice',tier:'bold',name:'Free courts for everyone — judges paid by the government',note:'Today you pay fees to go to court. Many judges bought their jobs and live off those fees.',lose:'Judges who bought their jobs',gain:'Anyone who needs a court',r:{b:60,noble:66,third:62}},
+     {id:'churchland',tier:'far',name:'The government takes the Church’s land and sells it',note:'The Church owns huge amounts of land. Selling it could pay off the country’s debt.',lose:'The Church: its land',gain:'The government: money to pay its debts',r:{b:88,bishop:99,priest:92,noble:90,libnoble:88,third:88}}]},
+   {t:'sacrifice',time:1470,lead:'The deputies from Brittany stand up together. Brittany has always had its own deal with the King: it pays less tax than other places. Tonight they give it up. Provence does the same. Then Dauphiné. Then Paris. Kerlégan turns around in his seat and looks at you.',
     opts:[
-     {id:'stay',name:'Stay in your seat',note:'Bordeaux keeps its tax deals. Your family keeps the office.'},
-     {id:'city',name:'Stand for Bordeaux: give up the city’s privileges',note:'Your city’s special tax deals end tonight.'},
-     {id:'office',name:'Give up your office',note:'Your father paid a fortune for it. It pays your family every year.'},
+     {id:'stay',name:'Stay in your seat',note:'Bordeaux keeps its tax deal. Your family keeps your job.'},
+     {id:'city',name:'Give up Bordeaux’s tax deal',note:'Your city will pay the same taxes as everywhere else.'},
+     {id:'office',name:'Give up your job as a judge',note:'Your father bought you a judge’s job in Bordeaux. It cost a fortune, and it pays your family every year.'},
      {id:'both',name:'Give up both',note:'Everything you were sent here to protect.'}],
-    ms:{provinces:{id:'provinces',by:'The deputies of Brittany',name:'End the special privileges of provinces and towns',r:{b:52,third:56}},venality:{id:'venality',by:'A magistrate of the Third Estate',name:'End the sale of government offices',r:{b:46,noble:56,third:50}}}},
-   {t:'vote',time:1530,m:{id:'feudal',by:'The president, summing up the night',name:'“The National Assembly abolishes the feudal system entirely.”',note:'The big one.',r:{b:70,noble:80,libnoble:72,bishop:78,priest:72,third:70},capstone:true}}
+    ms:{provinces:{id:'provinces',by:'The deputies of Brittany',name:'No more special tax deals for any province or city',r:{b:52,third:56}},venality:{id:'venality',by:'A judge from the Third Estate',name:'Government jobs can no longer be bought and sold',r:{b:46,noble:56,third:50}}}},
+   {t:'vote',time:1530,m:{id:'feudal',by:'The president of the Assembly, summing up the night',name:'“The National Assembly destroys the feudal system entirely.”',note:'The feudal system means the whole old setup: lords, their dues, their courts, their special rights over peasants. This vote says all of it is over.',lose:'Lords, all at once',gain:'Peasants — on paper, at least',r:{b:70,noble:80,libnoble:72,bishop:78,priest:72,third:70},capstone:true}}
   ]},
  veto:{id:'veto',kind:'vote',act:'III',chamber:'constituent',layout:'hemi',rule:'head',myVoteFromSeat:true,influence:2,reach:8,chart:'Sep ’89',
   date:'Versailles · September 1789',title:'The King’s Veto',
@@ -686,9 +689,10 @@ var STEPS=[
   {act:true,kicker:'Act II',title:'By Head',body:'Summer 1789'},
   {kicker:'June 27, 1789',title:'The King gives in.',body:'He orders the clergy and the nobles to sit with the National Assembly. From now on, every deputy’s vote counts the same.'},
   {kicker:'July 11–14, 1789',title:'Necker is out. The Bastille falls.',body:'The King fires Necker and moves troops toward Paris. Paris explodes. On July 14, crowds storm the Bastille, a royal fortress and prison. The King backs down and calls Necker back.'},
-  {kicker:'Late July 1789',title:'The Great Fear',body:'In the countryside, rumors spread that nobles are hiring bandits to attack the peasants. The peasants attack the manor houses instead, and burn the papers that list what they owe their lords.'},
-  {kicker:'August 4, 1789 · 8 p.m.',title:'A frightened Assembly',body:'The deputies have to calm the countryside. That evening, a liberal noble, the Viscount de Noailles, stands up with an idea: give the peasants what they want — before they take it.'},
-  {kicker:'August 4, 1789',title:'Your list',body:'You walk in with three things you want tonight. They are the right size for the Assembly you have known since May. You are about to find out that it is not that Assembly anymore.'}
+  {kicker:'Late July 1789',title:'The Great Fear',body:'In the countryside, rumors spread that nobles are hiring bandits to attack the peasants. The peasants attack the lords’ manor houses instead, and burn the papers that record what each family owes its lord.'},
+  {kicker:'Before tonight',title:'What a peasant owes',html:'<p>Most French people are peasants who farm. Here is roughly where a peasant family’s harvest goes:</p><div class="fair"><div class="fbar">'+[['The lord',12,'f1'],['The Church',8,'f0'],['The King',20,'f2'],['Seed',20,'f3'],['Left for the family',40,'f4']].map(function(x){return '<i class="'+x[2]+'" style="width:'+x[1]+'%">'+(x[1]>=12?x[1]+'%':'')+'</i>';}).join('')+'</div><div class="fkey"><span><i class="f1"></i>The lord</span><span><i class="f0"></i>The Church</span><span><i class="f2"></i>The King’s taxes</span><span><i class="f3"></i>Seed for next year</span><span><i class="f4"></i>Left for the family</span></div><p class="hint">A rough picture. It varied a lot from village to village.</p></div><p><b>The lord</b> is usually a noble. Even when peasants own their fields, they still owe him. These payments are called <b>feudal dues</b>: a share of the crop, cash fees, days of unpaid work on his land.</p><p>The lord has <b>special rights</b> too. Only he may hunt, even when deer eat the crops. In many villages he runs the court, so if you argue with him, he is also your judge.</p><p><b>The tithe</b> is the Church’s share: about a tenth of every harvest.</p><p>Tonight all of it is up for a vote. Every one of these is money or power that someone has, and someone else pays for.</p>'},
+  {kicker:'August 4, 1789 · 8 p.m.',title:'A frightened Assembly',body:'The deputies have to calm the countryside. That evening, a young noble named Noailles stands up with an idea: give the peasants what they want — before they take it.'},
+  {kicker:'August 4, 1789',title:'Your list',body:'You walk in with three things you want tonight. They are the right size for the Assembly you have known since May, where the nobles wouldn’t even agree to pay taxes. You are about to find out that it is not that Assembly anymore.'}
  ]},
  {t:'session',id:'aug4'},
  {t:'cards',act:'III',jump:'III',cards:[
@@ -1220,55 +1224,56 @@ function cascadeEnd(){
 
 /* ---------- the night of August 4: your list stops making sense ---------- */
 var NB=[
- {k:'dufour',name:'Maître Dufour',who:'cautious lawyer',faces:['😨','😳','🤯'],lines:['“They’re giving it away. Just giving it away. Is this some kind of trick?”','“Is this really happening? I keep waiting for someone to stop it.”','“What’s next? My own office? …Fine. Fine! Take it!”'],
-  on:{dues:'“A buyout. Good. Property is property, even tonight.”',equaltax:'“Nobles paying taxes. My father would not believe it.”',tithe:'“The bishops are giving up the tithe. I need to sit down.”'},
-  tier:{small:'“Safe. Very safe. I like it.”',fit:'“It will pass. Everything passes tonight. That’s what frightens me.”',bold:'“No payment at all? Tonight… maybe tonight they’d even vote for that.”',far:'“That isn’t a privilege. That’s property. Half this hall owns land — you’ll lose them.”'},
-  sac:'“Keep your head, friend. Somebody in Bordeaux has to have kept his.”'},
- {k:'thomas',name:'Abbé Thomas',who:'parish priest',faces:['😟','😲','🥹'],lines:['“Look at the bishops. I have never seen them look like that.”','“Is this really happening? Will they really touch the tithe?”','“What else? What else can we give? I feel drunk, and I haven’t had a drop.”'],
-  on:{tithe:'“The tithe pays the bishop’s carriage, not my roof. Let it go.”',feudal:'“All of it. They are ending all of it. Write down the time.”',dues:'“The peasants have to pay for it? With what?”'},
-  tier:{small:'“We are past that, my friend. Look around you.”',fit:'“Yes. My parishioners have waited their whole lives for that.”',bold:'“Ask for it. Ask! I think they’d give it to you.”',far:'“The bishops would never… although tonight I said that about the tithe.”'},
-  sac:'“Everyone is giving something. What did you bring?”'},
- {k:'kerlegan',name:'Maître Kerlégan',who:'Breton Club',faces:['😤','🤩','🥳'],lines:['“Don’t let them sit down. Keep them standing!”','“Is this really happening?! A year ago they would have hanged us for saying this.”','“What’s next?! What else can we get away with? Everything! Tonight, everything!”'],
-  on:{provinces:'“Brittany is giving up its privileges. Will Bordeaux be the one town that won’t?”',dues:'“A buyout? Peasants paying for freedom? Fine, for now. We’ll come back for the rest.”',equaltax:'“There goes your whole budget from May. Passed by a noble, in ten minutes.”'},
-  tier:{small:'“That passed already! Nobles are giving away their courts and you want a receipt?”',fit:'“Good. Good! But somebody will go further. Why not you?”',bold:'“YES. That’s tonight. Say that.”',far:'“I’d vote for it. I’m not sure the man next to me would.”'},
-  sac:'“Brittany gave up everything. Bordeaux? Stand up, friend.”'},
- {k:'vauclair',name:'the Comte de Vauclair',who:'noble, across the aisle',faces:['😰','😰','😶'],lines:['“If we don’t give it away, they’ll burn it — and the house with it.”','“My grandfather’s court. Gone. And I clapped. Why did I clap?”','“Is there anything left to give? Ask me tomorrow.”'],
-  on:{dues:'“At least they’ll pay us for the dues. At least that much.”',courts:'He stares at his hands. “My family has judged that village for three hundred years.”'},
-  tier:{small:'“Is that all the Third Estate wants from us tonight? We came ready to give more.”',fit:'“Take it. It’s already gone.”',bold:'“Take it. Take it all. I’d rather give it than watch it burn.”',far:'“Our honors, yes. Our courts, yes. But that is our income, monsieur. That, we will not give.”'},
-  sac:'“I gave up my courts tonight. What does Bordeaux give?”'},
- {k:'gallery',name:'The galleries',who:'the public, upstairs',faces:['👀','👏','🎉'],lines:['Upstairs, the public galleries are packed and very quiet.','The galleries are cheering every motion.','The galleries are stamping their feet. Nobody can hear the president.'],
+ {k:'dufour',name:'Dufour',who:'a careful lawyer',faces:['😨','😳','🤯'],lines:['“They’re just giving it away. Is this some kind of trick?”','“Is this really happening? I keep waiting for someone to stop it.”','“What’s next? My own job? …Fine. Fine! Take it!”'],
+  on:{dues:'“Good. The lords get paid. If they lost their income for nothing, any of us who owns something could be next.”',equaltax:'“Nobles paying taxes. My father would not believe it.”',tithe:'“The Church is giving up the tithe. I need to sit down.”'},
+  tier:{small:'“Safe. Very safe. I like it.”',fit:'“It will pass. Everything passes tonight. That’s what scares me.”',bold:'“The lords get nothing? Tonight… maybe tonight they’d even vote for that.”',far:'“That’s not a special right. That’s the lords’ income. If you can take it for nothing, you can take my house. Half this room will vote no.”'},
+  sac:'“Keep your head, friend. Somebody from Bordeaux has to.”'},
+ {k:'thomas',name:'Father Thomas',who:'a village priest',faces:['😟','😲','🥹'],lines:['“Look at the bishops. I have never seen them look like that.”','“Is this really happening? Will they really touch the tithe?”','“What else can we give? I feel drunk, and I haven’t had a drop.”'],
+  on:{tithe:'“The tithe pays for the bishop’s carriage, not my church roof. Let it go.”',feudal:'“All of it. They’re ending all of it. Write down the time.”',dues:'“Pay the lord 25 years at once? My parishioners can barely pay this year.”'},
+  tier:{small:'“We are past that, my friend. Look around you.”',fit:'“Yes. The people in my village have waited their whole lives for that.”',bold:'“Ask for it. Ask! I think they’d give it to you.”',far:'“The bishops would never… although an hour ago I said that about the tithe.”'},
+  sac:'“Everyone is giving something up. What will you give?”'},
+ {k:'kerlegan',name:'Kerlégan',who:'a hothead from Brittany',faces:['😤','🤩','🥳'],lines:['“Don’t let them sit down. Keep them standing!”','“Is this really happening?! A year ago they’d have hanged us for saying this.”','“What’s next?! Tonight we can get anything!”'],
+  on:{provinces:'“Brittany is giving up its tax deal. Will Bordeaux be the one city that won’t?”',dues:'“Peasants paying for their own freedom? Fine, for now. We’ll come back for the rest.”',equaltax:'“There goes your whole plan from May. Passed in ten minutes — by a noble.”'},
+  tier:{small:'“That already passed! The lords are giving away their courts and you want a receipt?”',fit:'“Good. Good! But somebody will go further. Why not you?”',bold:'“YES. That’s tonight. Say that.”',far:'“I’d vote for it. I’m not sure the man next to me would. He owns three farms.”'},
+  sac:'“Brittany gave up its deal. Bordeaux? Stand up, friend.”'},
+ {k:'vauclair',name:'Count Vauclair',who:'a noble, a lord',faces:['😰','😰','😶'],lines:['“If we don’t give it away, the peasants will burn it — and our houses with it.”','“My grandfather’s court. Gone. And I clapped. Why did I clap?”','“Is there anything left to give? Ask me tomorrow.”'],
+  on:{dues:'“At least they’ll pay us for the dues. At least that much.”',courts:'He stares at his hands. “My family has been the judge in that village for three hundred years.”'},
+  tier:{small:'“Is that all you want from us? We came ready to give more.”',fit:'“Take it. It’s already gone.”',bold:'“Take it. Take it all. I’d rather give it away than watch it burn.”',far:'“My courts, my hunting — fine. But the dues are what my peasants pay me every year. That’s how my family lives. You want it for nothing?”'},
+  sac:'“I gave up my courts tonight. What does Bordeaux give up?”'},
+ {k:'gallery',name:'The galleries',who:'the public, upstairs',faces:['👀','👏','🎉'],lines:['Upstairs, the public seats are packed and very quiet.','The crowd upstairs cheers every motion.','The crowd upstairs is stamping its feet. Nobody can hear the president.'],
   on:{},
-  tier:{small:'A man in the gallery yawns, loudly.',fit:'“Yes! Yes!”',bold:'“YES! YES!”',far:'The galleries roar for it. But the galleries don’t vote.'},
-  sac:'The galleries chant: “Bor-deaux! Bor-deaux!”'}
+  tier:{small:'Someone upstairs yawns, loudly.',fit:'“Yes! Yes!”',bold:'“YES! YES!”',far:'The crowd upstairs roars for it. But the crowd doesn’t vote.'},
+  sac:'The crowd upstairs chants: “Bor-deaux! Bor-deaux!”'}
 ];
-var BANDS={euphoric:{e:'🤩',t:'Euphoric',c:'up',r:9},cheering:{e:'🥳',t:'Cheering',c:'up',r:8},moved:{e:'🥹',t:'Moved',c:'up',r:7},approving:{e:'🙂',t:'Approving',c:'up',r:6},uneasy:{e:'😬',t:'Uneasy',c:'flat',r:4},shaken:{e:'😰',t:'Shaken',c:'flat',r:3},unimpressed:{e:'😒',t:'Unimpressed',c:'flat',r:2},angry:{e:'😠',t:'Angry',c:'hot',r:1},furious:{e:'😡',t:'Furious',c:'hot',r:0}};
+var BANDS={euphoric:{e:'🤩',t:'Thrilled',c:'up',r:9},cheering:{e:'🥳',t:'Cheering',c:'up',r:8},moved:{e:'🥹',t:'Moved',c:'up',r:7},approving:{e:'🙂',t:'Pleased',c:'up',r:6},uneasy:{e:'😬',t:'Uneasy',c:'flat',r:4},shaken:{e:'😰',t:'Shaken',c:'flat',r:3},unimpressed:{e:'😒',t:'Unimpressed',c:'flat',r:2},angry:{e:'😠',t:'Angry',c:'hot',r:1},furious:{e:'😡',t:'Furious',c:'hot',r:0}};
 var RX={
- small:{rec:'The motion passes. It changes nothing: it passed an hour ago. You asked the hall for less than it was already giving.',
-  dufour:['approving','“Sensible. Safe. Nobody will remember it.”'],thomas:['unimpressed','“We were past that at eight o’clock, my friend.”'],kerlegan:['unimpressed','“Nobles are giving away their courts, and you asked for a receipt.”'],vauclair:['unimpressed','He looks almost disappointed. “That’s all?”'],gallery:['unimpressed','Somebody in the gallery laughs. The hall cools down.']},
- fit:{rec:'It passes easily. Tonight it would have passed no matter who moved it.',
-  dufour:['uneasy','“It passed. Everything passes tonight. That’s what frightens me.”'],thomas:['moved','“The village courts. The village curé thanks you.”'],kerlegan:['approving','“Good! Now don’t sit down. Somebody will go further.”'],vauclair:['shaken','“My family has judged that village for three hundred years.” He claps anyway.'],gallery:['cheering','The galleries are on their feet.']},
- bold:{rec:'It passes. At eight o’clock this would have been unthinkable. At this hour, it was just inside what the hall would give.',
-  dufour:['shaken','“No payment. No payment at all. …They voted for it. They actually voted for it.”'],thomas:['moved','He is crying, and doesn’t seem to notice.'],kerlegan:['euphoric','“YES! That’s it! That’s tonight!” He is hugging a stranger.'],vauclair:['shaken','“My grandfather’s rights. Gone, and I raised my hand. Why did I raise my hand?”'],gallery:['euphoric','The galleries erupt. People are throwing their hats.']},
- far:{rec:'It fails. Even tonight the hall had an edge: what a lord is paid is property, and nearly every man in the room owns some. For a few minutes, the mood cools.',
-  dufour:['angry','“That isn’t a privilege. That’s property. You frightened them.”'],thomas:['uneasy','“Did you hear the hall go quiet? I heard it go quiet.”'],kerlegan:['uneasy','“Too far, friend. Tonight they’ll give away their honors. Not their income.”'],vauclair:['furious','“Our honors, yes. Our courts, yes. Now you want to rob us.”'],gallery:['cheering','The galleries loved it. The galleries don’t vote.']},
+ small:{rec:'It passes, and it changes nothing: it already passed. You asked the hall for less than it was already giving.',
+  dufour:['approving','“Sensible. Safe. Nobody will remember it.”'],thomas:['unimpressed','“We were past that at eight o’clock, my friend.”'],kerlegan:['unimpressed','“The lords are giving away their courts, and you asked for a receipt.”'],vauclair:['unimpressed','He looks almost disappointed. “That’s all?”'],gallery:['unimpressed','Someone upstairs laughs. The hall cools down.']},
+ fit:{rec:'It passes easily. Tonight it would have passed no matter who proposed it.',
+  dufour:['uneasy','“It passed. Everything passes tonight. That’s what scares me.”'],thomas:['moved','“My village thanks you.”'],kerlegan:['approving','“Good! Now don’t sit down. Somebody will go further.”'],vauclair:['shaken','“My family has been the judge in that village for three hundred years.” He claps anyway.'],gallery:['cheering','The crowd upstairs is on its feet.']},
+ bold:{rec:'It passes. At eight o’clock this would have been unthinkable. By now it was just inside what the hall would give.',
+  dufour:['shaken','“The lords get nothing for it. Nothing. …And they voted yes. They actually voted yes.”'],thomas:['moved','He is crying, and doesn’t seem to notice.'],kerlegan:['euphoric','“YES! That’s it! That’s tonight!” He is hugging a stranger.'],vauclair:['shaken','“My grandfather’s rights. Gone, and I raised my hand. Why did I raise my hand?”'],gallery:['euphoric','The crowd upstairs explodes. People are throwing their hats.']},
+ far:{rec:'It fails. Even tonight the hall had a limit. Taking away a lord’s special rights was one thing. Taking his income and paying him nothing was another — and almost everyone in this room owns land or property that could be next.',
+  dufour:['angry','“If they can take a lord’s income for nothing, they can take your house for nothing. You scared them.”'],thomas:['uneasy','“Did you hear the hall go quiet? I heard it go quiet.”'],kerlegan:['uneasy','“Too far, friend. Tonight they’ll give up their special rights. Not their money.”'],vauclair:['furious','“Those dues feed my family. You wanted to take them and give me nothing.”'],gallery:['cheering','The crowd upstairs loved it. But the crowd doesn’t vote.']},
  flop:{rec:'It fails. The mood cools.',
-  dufour:['uneasy','“Not that one. Not tonight.”'],thomas:['uneasy','“Strange. Everything else passed.”'],kerlegan:['angry','“How did we lose that one?”'],vauclair:['approving','He looks relieved.'],gallery:['angry','The galleries boo.']},
- stay:{rec:'Brittany, Provence, Dauphiné and Paris give up their privileges. You stay seated, and you vote no.',
-  dufour:['approving','He squeezes your arm. “Someone has to keep his head.”'],thomas:['unimpressed','“Tonight, of all nights.”'],kerlegan:['furious','“Brittany gave up everything. Bordeaux gave up nothing. People will remember who stayed seated.”'],vauclair:['angry','“I gave up my courts. You can’t give up a tax deal?”'],gallery:['angry','Someone in the gallery points at you. The jeering starts.']},
- city:{rec:'You stand for Bordeaux. The city’s special tax deals end tonight.',
-  dufour:['uneasy','“The city will hear about this. Not everyone at home will thank you.”'],thomas:['moved','“One France. No more deals for this town or that one.”'],kerlegan:['cheering','“Bordeaux! I knew it!”'],vauclair:['approving','“Welcome, monsieur. It gets easier.”'],gallery:['cheering','“Vive Bordeaux!” from the gallery.']},
- office:{rec:'You give up the office your father bought. The hall applauds a man giving away his own income.',
-  dufour:['shaken','“Your father paid for that office for twenty years.” He swallows. “I bought mine too.”'],thomas:['moved','“That was not easy. I saw your face.”'],kerlegan:['cheering','“His own office! That’s a patriot!”'],vauclair:['approving','“Now you know how it feels.”'],gallery:['cheering','The galleries cheer. Most of them don’t know what an office costs.']},
- both:{rec:'You give up the city’s privileges and your own office, everything you were sent here to protect.',
-  dufour:['shaken','“What will you tell your father?”'],thomas:['moved','“You came here to protect all of it. Look at you.”'],kerlegan:['euphoric','“Everything! He gave up everything!”'],vauclair:['moved','He stands up and bows to you across the aisle.'],gallery:['euphoric','The galleries chant your city’s name.']}
+  dufour:['uneasy','“Not that one. Not tonight.”'],thomas:['uneasy','“Strange. Everything else passed.”'],kerlegan:['angry','“How did we lose that one?”'],vauclair:['approving','He looks relieved.'],gallery:['angry','The crowd upstairs boos.']},
+ stay:{rec:'Brittany, Provence, Dauphiné and Paris give up their tax deals. You stay in your seat, and you vote no.',
+  dufour:['approving','He squeezes your arm. “Someone has to keep his head.”'],thomas:['unimpressed','“Tonight, of all nights.”'],kerlegan:['furious','“Brittany gave up everything. Bordeaux gave up nothing. People will remember who stayed in his seat.”'],vauclair:['angry','“I gave up my courts. You can’t give up a tax deal?”'],gallery:['angry','Someone upstairs points at you. The booing starts.']},
+ city:{rec:'You stand up for Bordeaux. Your city’s special tax deal ends tonight.',
+  dufour:['uneasy','“The city will hear about this. Not everyone back home will thank you.”'],thomas:['moved','“One France. No more special deals for this town or that one.”'],kerlegan:['cheering','“Bordeaux! I knew it!”'],vauclair:['approving','“Welcome, sir. It gets easier.”'],gallery:['cheering','“Long live Bordeaux!” from upstairs.']},
+ office:{rec:'You give up the judge’s job your father bought for you. The hall applauds a man giving away his own paycheck.',
+  dufour:['shaken','“Your father paid for that job for twenty years.” He swallows. “I bought mine too.”'],thomas:['moved','“That wasn’t easy. I saw your face.”'],kerlegan:['cheering','“His own job! That’s a patriot!”'],vauclair:['approving','“Now you know how it feels.”'],gallery:['cheering','The crowd upstairs cheers.']},
+ both:{rec:'You give up your city’s tax deal and your own job — everything you were sent here to protect.',
+  dufour:['shaken','“What will you tell your father?”'],thomas:['moved','“You came here to protect all of it. Look at you.”'],kerlegan:['euphoric','“Everything! He gave up everything!”'],vauclair:['moved','He stands up and bows to you across the aisle.'],gallery:['euphoric','The crowd upstairs chants your city’s name.']}
 };
 var NEWGOALS=[
- {k:'rights',t:'A declaration of the rights of man',n:'Written down, for every citizen.',out:'Done: the Declaration of the Rights of Man, August 26, 1789.'},
- {k:'noveto',t:'No veto: the King can’t block the nation’s laws',n:'The fight that’s coming next.',out:'Lost: in September 1789 the King got a veto that could delay laws for years.'},
- {k:'churchland',t:'Take the Church’s land to pay the debt',n:'The deficit is still there tomorrow morning.',out:'Done: November 2, 1789.'},
- {k:'onefrance',t:'One France: no more provinces, one law for all',n:'Redraw the map.',out:'Done: in 1790, 83 departments replaced the old provinces.'},
- {k:'nobuyout',t:'No buyout: peasants owe their lords nothing',n:'Tonight’s decree makes peasants pay to be free.',out:'Done in July 1793, by the Mountain — six weeks after your arrest.'}
+ {k:'rights',t:'Write down the rights of every citizen',n:'Rights no king or lord can take away.',out:'Done: the Declaration of the Rights of Man, August 26, 1789.'},
+ {k:'noveto',t:'No veto: the King can’t block the Assembly’s laws',n:'The next big fight.',out:'Lost: in September 1789 the King got a veto that could delay laws for years.'},
+ {k:'churchland',t:'Take the Church’s land and sell it to pay the debt',n:'The country is still broke tomorrow morning.',out:'Done: November 2, 1789.'},
+ {k:'onefrance',t:'One France: the same laws and taxes everywhere',n:'No more special deals for any province.',out:'Done: in 1790, 83 new departments replaced the old provinces.'},
+ {k:'nobuyout',t:'No buyout: peasants owe their lords nothing',n:'Tonight’s vote makes peasants pay to be free.',out:'Done in July 1793 — six weeks after your arrest.'}
 ];
+function glHtml(m){if(!m.lose&&!m.gain)return '';return '<div class="gl">'+(m.lose?'<span class="lo">▼ Loses: '+esc(m.lose)+'</span>':'')+(m.gain?'<span class="ga">▲ Gains: '+esc(m.gain)+'</span>':'')+'</div>';}
 function nItem(){return R.def.seq[R.night.i];}
 function optOf(it,id){for(var i=0;i<it.opts.length;i++)if(it.opts[i].id===id)return it.opts[i];return null;}
 function nightMotion(){
@@ -1297,12 +1302,12 @@ function panelNight(){
   h+=goalsHtml();
   if(it.t==='vote'){
     var m=it.m;
-    h+='<div class="floor"><div class="kicker">From the floor</div><div class="by">'+esc(m.by)+' moves:</div><div class="mname">'+esc(m.name)+'</div><small>'+esc(m.note)+'</small>'+(m.stake?'<div class="stake"><b>This one costs you.</b> '+esc(m.stake)+'</div>':'')+'</div>';
+    h+='<div class="floor"><div class="kicker">From the floor</div><div class="by">'+esc(m.by)+' moves:</div><div class="mname">'+esc(m.name)+'</div><small>'+esc(m.note)+'</small>'+glHtml(m)+(m.stake?'<div class="stake"><b>This one costs you.</b> '+esc(m.stake)+'</div>':'')+'</div>';
     h+=facesHtml()+sayHtml(function(b){return (b.on&&b.on[m.id])||b.lines[nStage()];});
     h+='<div class="yourvote"><div class="lbl">Your vote</div><div class="seg">'+segBtn('yes','For',v)+segBtn('no','Against',v)+'</div></div>';
   } else if(it.t==='floor'||it.t==='sacrifice'){
     h+='<div class="floor mine"><div class="kicker">'+(it.t==='floor'?'You have the floor':'Brittany has stood up')+'</div><p style="margin:4px 0 0;font-size:15.5px">'+it.lead+'</p></div>';
-    h+='<div class="clauses" style="margin-top:10px">'+it.opts.map(function(o){var on=n.pick===o.id;return '<button type="button" class="clause radio'+(on?' on':'')+'" data-fo="'+o.id+'"><span class="box"></span><span class="ct"><b>'+esc(o.name)+'</b><small>'+esc(o.note)+'</small></span></button>';}).join('')+'</div>';
+    h+='<div class="clauses" style="margin-top:10px">'+it.opts.map(function(o){var on=n.pick===o.id;return '<button type="button" class="clause radio'+(on?' on':'')+'" data-fo="'+o.id+'"><span class="box"></span><span class="ct"><b>'+esc(o.name)+'</b><small>'+esc(o.note)+'</small>'+glHtml(o)+'</span></button>';}).join('')+'</div>';
     if(it.t==='floor'&&!n.pick)h+='<p class="hint">Pick one. The dashed band under the hall shows how far the last motion could have gone. It keeps moving.</p>';
     var po=n.pick?optOf(it,n.pick):null;
     h+=facesHtml()+sayHtml(function(b){if(it.t==='sacrifice')return b.sac;if(po)return b.tier[po.tier];return b.lines[nStage()];});
@@ -1332,8 +1337,8 @@ function nightResult(res){
     n.votes[m.id]=my;
     if(res.pass){bumpMood(def.momUp);crowdBurst(true,22);}else{bumpMood(-def.momDown);crowdBurst(false,14);}
     var msg=res.pass?'Passed '+res.yes+'–'+res.no+'. ':'Failed '+res.yes+'–'+res.no+'. ';
-    if(m.id==='equaltax'&&res.pass){setGoal('tax','won','Won without you');msg+='First item on your list: done. By a noble, in ten minutes.';}
-    else if(m.id==='dues'&&res.pass){setGoal('calm','risk','Property is on the table');msg+='The lords’ dues are on the table — the lords will be paid for them.';}
+    if(m.id==='equaltax'&&res.pass){setGoal('tax','won','Won without you');msg+='The first thing on your list: done. By a noble, in ten minutes.';}
+    else if(m.id==='dues'&&res.pass){setGoal('calm','risk','Lords’ income is on the table');msg+='Peasants can now buy their way out of their dues — if they can pay.';}
     else if(res.pass&&my==='no')msg+=pickR(['Kerlégan: “You voted no? Tonight? People are watching, friend.”','Dufour stares at you. “Are you sure about that?”']);
     else msg+=res.pass?pickR(['The hall is on its feet.','Deputies are hugging in the aisles.','Another noble asks for the floor.','The applause won’t stop.']):'The mood sours.';
     toast(msg);
@@ -1360,7 +1365,7 @@ function nightResult(res){
     n.si++;
     if(n.si<n.sq.length){R.ctx.myVote=n.sq[n.si].my;R.revealed=false;render();R.busy=true;setTimeout(callVote,T(500));return;}
     var p=n.pick;
-    if(p==='stay')setGoal('home','won','Kept');else setGoal('home','old',p==='both'?'Given up':p==='city'?'City: given up':'Office: given up',true);
+    if(p==='stay')setGoal('home','won','Kept');else setGoal('home','old',p==='both'?'Given up':p==='city'?'Tax deal: given up':'Job: given up',true);
     reactions(p,'Your answer to Brittany',advanceNight);return;
   }
 }
@@ -1400,18 +1405,18 @@ function reactions(key,head,done){
 }
 function nightEnd(){
   var n=R.night,v=n.votes,now,dam=true;
-  if(v.provinces==='no')now='On the night of August 4, you voted to keep Bordeaux’s special privileges. A federalist then, a federalist now.';
-  else if(v.venality==='no')now='On the night of August 4, you voted to keep the office your father bought.';
-  else if(v.dues==='yes')now='On the night of August 4, you voted to make peasants pay their lords to be free of feudal dues.';
+  if(v.provinces==='no')now='On the night of August 4, you voted to keep Bordeaux’s special tax deal. Bordeaux first, then and now.';
+  else if(v.venality==='no')now='On the night of August 4, you voted to keep the judge’s job your father bought you.';
+  else if(v.dues==='yes')now='On the night of August 4, you voted to make peasants pay their lords to be free.';
   else{now='You were there the night feudalism died. That was four years ago.';dam=false;}
   var said=['f1','f2'].filter(function(k){return n.picks[k];}).map(function(k){var p=n.picks[k];return 'you moved “'+p.name+'” ('+(p.pass?'passed':'failed')+')';});
-  var mine=[];if(v.dues)mine.push(v.dues==='yes'?'for the buyout that pays your family':'against the buyout that would pay your family');if(v.venality)mine.push(v.venality==='yes'?'to give up your own office':'to keep your own office');if(v.provinces)mine.push(v.provinces==='yes'?'to give up Bordeaux’s privileges':'to keep Bordeaux’s privileges');
+  var mine=[];if(v.dues)mine.push(v.dues==='yes'?'for the buyout that pays your family':'against the buyout that would pay your family');if(v.venality)mine.push(v.venality==='yes'?'to give up your own job':'to keep your own job');if(v.provinces)mine.push(v.provinces==='yes'?'to give up Bordeaux’s tax deal':'to keep Bordeaux’s tax deal');
   S.aug4={picks:n.picks};
   entry({id:'aug4',when:'August 1789',what:'The night of August 4: '+said.join('; ')+(mine.length?'. You voted '+mine.join(', ')+'.':'.'),result:n.passed+' motions passed before 2 a.m.',now:now,dam:dam});
   save();hud();
   var gone=v.venality==='yes'||v.provinces==='yes';
-  showCards([{kicker:'2:00 a.m.',title:'“Entirely.”',body:'By 2 a.m. the Assembly had voted that it “abolishes the feudal system entirely.” In May you couldn’t get the nobility to pay a land tax. Tonight nobles stood up, one after another, to give away their own privileges'+(gone?', and you gave away yours.':'.')}],function(){rewriteList(function(){
-    showCards([{kicker:'August 11, 1789',title:'The fine print',body:'A week later the decrees are written up. The lords’ courts, the serfdom, the pigeons: gone. But the dues that peasants pay on their land are “redeemable.” A peasant is free of them once he pays his lord a buyout — about twenty to twenty-five years’ worth of dues. Almost none of them can.'},
+  showCards([{kicker:'2:00 a.m.',title:'“Entirely.”',body:'By 2 a.m. the Assembly had voted that it “destroys the feudal system entirely.” In May you couldn’t get the nobles to pay a land tax. Tonight nobles stood up, one after another, and gave away their own special rights'+(gone?' — and so did you.':'.')}],function(){rewriteList(function(){
+    showCards([{kicker:'August 11, 1789',title:'The fine print',body:'A week later the night’s votes are written up as laws. The lords’ courts, serfdom, the hunting and the pigeons: gone. But the yearly dues stay — until a peasant pays his lord the buyout, about 25 years’ worth at once. Almost no peasant can. Many simply stop paying, and wait to see what happens.'},
      {kicker:'August 26, 1789',title:'The Rights of Man',body:'The Assembly adopts the Declaration of the Rights of Man and of the Citizen. Article 1: “Men are born and remain free and equal in rights.”'}],next);
   });});
 }
@@ -1473,7 +1478,7 @@ var RESULT={
  byhead:function(res){
   var now,dam=true;
   if(res.pass)S.passed++;
-  if(has('dues'))now='You offered to protect feudal dues as “property.”';
+  if(has('dues'))now='You offered to protect what peasants pay their lords as “property.”';
   else if(has('honors')&&has('religion'))now='You bargained to let bishops and nobles keep their honors — and gave the Church a veto.';
   else if(has('honors'))now='You bargained to let bishops and nobles keep their titles and honors.';
   else if(has('religion'))now='You offered the bishops a veto over religion.';
@@ -1562,7 +1567,7 @@ function floatEmojis(ch,n,filter){
     (function(x){setTimeout(function(){x.remove();},FAST?50:2300);})(e);}
 }
 var COURT_OPTS=[['petition','Sign a petition asking the King for more rights'],['complaint','Write an anonymous complaint'],['govt','Form a new government: write a constitution that is fair to everyone']];
-var COURT_SAY={petition:'Maître Kerlégan: “A petition? We have petitioned for six weeks. He answered by locking the doors.”',complaint:'Maître Dufour: “Anonymous? We are the representatives of the nation. We sign our names.”'};
+var COURT_SAY={petition:'Kerlégan: “A petition? We have petitioned for six weeks. He answered by locking the doors.”',complaint:'Dufour: “Anonymous? We are the representatives of the nation. We sign our names.”'};
 function renderCourtPanel(msg,done){
   var h='<div class="kicker">Versailles · June 20, 1789</div><h2>In the tennis court</h2><p class="intro">Hundreds of deputies crowd onto the court floor. Everyone is shouting at once. The deputies of Paris want an answer. What do you call for?</p><div class="clauses">'+COURT_OPTS.map(function(o){return '<button type="button" class="clause'+(done&&o[0]==='govt'?' on':'')+'" data-court="'+o[0]+'"'+(done?' disabled':'')+'><span class="ct"><b>'+esc(o[1])+'</b></span></button>';}).join('')+'</div>'+(msg?'<div class="bubble">'+esc(msg)+'</div>':'');
   $('panel').innerHTML=h;
